@@ -1,0 +1,24 @@
+# Pilot gazetteer: Newport and towns of the old county of Monmouthshire.
+# Coordinates are approximate town centres (WGS84).
+# local_unit: the Territorial battalion with a drill hall in or nearest the
+# town, used to pick the default Army path for men of service age.
+pilot:
+  centre: newport
+  radius_km: 40
+  local_km: 10   # Newport's air raids are forks only for towns this close
+  name: Newport and the old county of Monmouthshire
+places:
+  - {id: newport, name: Newport, county: Monmouthshire, lat: 51.5842, lon: -2.9977, local_unit: mons2, aliases: [casnewydd]}
+  - {id: caerleon, name: Caerleon, county: Monmouthshire, lat: 51.6100, lon: -2.9550, local_unit: mons2}
+  - {id: rogerstone, name: Rogerstone, county: Monmouthshire, lat: 51.5940, lon: -3.0540, local_unit: mons2}
+  - {id: risca, name: Risca, county: Monmouthshire, lat: 51.6080, lon: -3.1000, local_unit: mons2}
+  - {id: cwmbran, name: Cwmbran, county: Monmouthshire, lat: 51.6540, lon: -3.0210, local_unit: mons2}
+  - {id: pontypool, name: Pontypool, county: Monmouthshire, lat: 51.7010, lon: -3.0440, local_unit: mons2}
+  - {id: blaenavon, name: Blaenavon, county: Monmouthshire, lat: 51.7740, lon: -3.0850, local_unit: mons2}
+  - {id: abertillery, name: Abertillery, county: Monmouthshire, lat: 51.7300, lon: -3.1350, local_unit: mons2}
+  - {id: ebbw_vale, name: Ebbw Vale, county: Monmouthshire, lat: 51.7770, lon: -3.2110, local_unit: mons2}
+  - {id: tredegar, name: Tredegar, county: Monmouthshire, lat: 51.7720, lon: -3.2470, local_unit: mons2}
+  - {id: usk, name: Usk, county: Monmouthshire, lat: 51.7030, lon: -2.9030, local_unit: mons3}
+  - {id: abergavenny, name: Abergavenny, county: Monmouthshire, lat: 51.8240, lon: -3.0170, local_unit: mons3}
+  - {id: monmouth, name: Monmouth, county: Monmouthshire, lat: 51.8110, lon: -2.7160, local_unit: mons3}
+  - {id: chepstow, name: Chepstow, county: Monmouthshire, lat: 51.6410, lon: -2.6740, local_unit: mons3}

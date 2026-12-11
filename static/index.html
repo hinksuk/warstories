@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A likely war: WW2 story maker (Newport pilot)</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="brand">A likely war</a>
+    <span class="tagline">The Second World War for someone like you · Newport pilot</span>
+  </header>
+
+  <main id="start" class="start" hidden>
+    <section class="intro">
+      <h1>What might your war have been?</h1>
+      <p>Tell us where you lived, how old you were and whether you were a man or a woman
+        when war broke out in September 1939. We'll tell you a likely story, built from
+        real, sourced history of that place.</p>
+      <p class="pilot-note">This pilot covers <strong>Newport and the old county of
+        Monmouthshire</strong>. Places elsewhere get the Newport story for now.</p>
+    </section>
+
+    <form id="profile-form" class="profile-form" autocomplete="off">
+      <label>Where did you live in 1939?
+        <input name="place" list="place-list" placeholder="Town or postcode, e.g. Newport or NP20 1AA" required maxlength="80">
+        <datalist id="place-list"></datalist>
+      </label>
+      <label>Your age in September 1939
+        <input name="age" type="number" min="0" max="100" value="19" required>
+      </label>
+      <fieldset>
+        <legend>You were</legend>
+        <label class="radio"><input type="radio" name="sex" value="m" checked> Male</label>
+        <label class="radio"><input type="radio" name="sex" value="f"> Female</label>
+      </fieldset>
+      <div class="content-note" role="note">
+        <strong>Content note.</strong> Stories include air raids and battles where people
+        were wounded, captured or killed. At each of these moments you choose what happens
+        to you, or let fate decide using the real losses.
+      </div>
+      <button type="submit">Tell my story</button>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </form>
+
+    <section class="try">
+      <h2>Or try one</h2>
+      <ul>
+        <li><a href="/?place=Newport&age=19&sex=m">A 19-year-old man from Newport</a></li>
+        <li><a href="/?place=Newport&age=22&sex=f">A 22-year-old woman from Newport</a></li>
+        <li><a href="/?place=Newport&age=45&sex=m">A 45-year-old man from Newport</a></li>
+        <li><a href="/?place=Pontypool&age=15&sex=m">A 15-year-old boy from Pontypool</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="story" class="story" hidden>
+    <nav class="pathbar" aria-label="Your path">
+      <div class="pathbar-profile" id="pathbar-profile"></div>
+      <ol class="pathbar-forks" id="pathbar-forks"></ol>
+      <a href="/" class="pathbar-restart">Start again</a>
+    </nav>
+    <div class="story-grid">
+      <div class="story-text" id="story-text"></div>
+      <aside class="story-map" aria-label="Map">
+        <div id="map"></div>
+        <div class="map-tools" id="map-tools"></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>A not-for-profit prototype. Every story is "a likely war for someone like you",
+      put together from sourced history. It is not the record of a real person.
+      Photographs © IWM, public domain via Wikimedia Commons, credited under each one.</p>
+  </footer>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

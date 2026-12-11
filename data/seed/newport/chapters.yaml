@@ -1,0 +1,954 @@
+# Chapters of the knowledge base. Text is second person and uses only the facts
+# in the cited sources. Placeholders filled in at read time:
+#   {town}        the reader's town        {age}   their age on the chapter date
+#   {join_month}  month they joined (late-join chapters only)
+#   {event}       the fork event's name (outcome chapters only)
+#   {remembered}  where the dead of that event are buried or remembered
+# text_child replaces text when the reader is under 14 on the chapter date.
+# A chapter with "fork" stops the story until the reader picks an outcome.
+
+# ---------------------------------------------------------------- home front
+- id: home_1939
+  title: Home, 1939
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    You are {age} and living in {town}, in the county of Monmouthshire. Newport
+    has been getting ready for a year: gas masks were handed out in 1938, the
+    first public air raid shelter went up in Brunel Street, and trenches were
+    dug in parks and the Capitol car park. By 1939 there were about two miles
+    of trench, enough for 10,000 people, and the first 2,000 of around 11,500
+    shelters for back gardens were going in. In June, young men aged 20 and 21
+    had registered under the Military Training Act. On Sunday 3 September 1939
+    Britain declared war on Germany.
+  text_child: >-
+    You are {age} and living in {town}, in the county of Monmouthshire. You will
+    remember the gas masks that were handed out in 1938, and the trenches dug in
+    parks and the Capitol car park. Shelters were going into back gardens: the
+    first 2,000 of around 11,500. On Sunday 3 September 1939 Britain declared
+    war on Germany.
+  images: [img_anti_gas]
+  sources: [npast]
+
+- id: hf_1940
+  title: Rationing, evacuees and the first bombs
+  date: 1940-02-01
+  until: 1940-12-31
+  date_label: 1940
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  text: >-
+    Ration books arrived in February 1940. In May, when the government asked
+    for Local Defence Volunteers, 336 Newport men came forward on the first
+    day. About 7,000 evacuee children came to the town that year, and in June
+    alone the sirens sounded 50 times. The first bombs fell on 26 June 1940, on
+    St Julians and Dewstow Street. In September seven Newport children were
+    lost when the evacuee ship City of Benares was torpedoed, and in October
+    the landlady of the Alexandra Dock Hotel was killed when bombs fell on
+    Pillgwenlly.
+  text_child: >-
+    Ration books arrived in February 1940. About 7,000 evacuee children came to
+    Newport that year, so your classes and streets filled with new faces. In
+    June the sirens sounded 50 times, and the first bombs fell on 26 June 1940,
+    on St Julians and Dewstow Street. In September seven Newport children were
+    lost when the evacuee ship City of Benares was torpedoed.
+  sources: [npast]
+
+- id: raid_1941_05_31
+  title: The raid of 31 May 1941
+  date: 1941-05-31
+  date_label: 31 May 1941
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  text: >-
+    On 31 May 1941 a single German bomber attacked Newport. It killed 23 people
+    and injured 24. You are {age}, at home in {town} when the bombs fall.
+  images: [img_bomb_damage]
+  local_only: true
+  sources: [npast, vob_newport]
+  fork:
+    kind: raid
+    event: the raid of 31 May 1941
+    remembered: >-
+      Civilians killed by enemy action are listed in the Civilian War Dead Roll
+      of the Commonwealth War Graves Commission, which records each person by
+      the town where they died.
+    deaths: 23 killed, 24 injured
+    odds_basis: >-
+      Town-wide odds: 23 killed and 24 injured out of Newport's 89,203 people at
+      the 1931 census. No count of people bombed out was found, so fate never
+      picks that outcome here. Someone living near where the bombs fell faced
+      far higher odds.
+    odds_source: [npast, vob_newport]
+    odds: {unharmed: 0.99947, injured: 0.00027, bombed_out: 0, killed: 0.00026}
+
+- id: raid_1941_07_01
+  title: Parachute mines on Maindee, 1 July 1941
+  date: 1941-07-01
+  date_label: 1 July 1941
+  place_name: Maindee, Newport
+  lat: 51.5900
+  lon: -2.9820
+  text: >-
+    In the early hours of Monday 1 July 1941, parachute mines came down on
+    Maindee. Eveswell Street, Archibald Street and Kensington Place were hit,
+    and whole families were killed. It was Newport's worst raid of the war:
+    35 people died, many of them women and children, and 46 were injured. You
+    are {age}.
+  images: [img_bomb_damage]
+  local_only: true
+  sources: [npast, ndead_raid, vob_newport]
+  fork:
+    kind: raid
+    event: the Maindee raid of 1 July 1941
+    remembered: >-
+      Civilians killed by enemy action are listed in the Civilian War Dead Roll
+      of the Commonwealth War Graves Commission, which records each person by
+      the town where they died.
+    deaths: 35 killed, 46 injured
+    odds_basis: >-
+      Town-wide odds: 35 killed and 46 injured out of Newport's 89,203 people at
+      the 1931 census. No count of people bombed out was found, so fate never
+      picks that outcome here. For someone living in the streets around
+      Eveswell Street the odds were far higher.
+    odds_source: [npast, ndead_raid, vob_newport]
+    odds: {unharmed: 0.99909, injured: 0.00052, bombed_out: 0, killed: 0.00039}
+
+- id: hf_1941
+  title: Making do, late 1941
+  date: 1941-08-29
+  until: 1942-12-31
+  date_label: Late 1941
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  text: >-
+    The raids went on: bombs hit Beaufort Road on 29 August and St Paul's
+    Vicarage on 26 September. On 7 October bombs on Rogerstone left 130 houses
+    unfit to live in. With so many men away, women now worked as conductors on
+    Newport's buses and trams. In March the town had raised money to buy a
+    destroyer for the Navy.
+  text_child: >-
+    The raids went on: bombs hit Beaufort Road on 29 August and St Paul's
+    Vicarage on 26 September, and on 7 October bombs on Rogerstone left 130
+    houses unfit to live in. With so many men away, women now took the fares on
+    Newport's buses and trams.
+  sources: [npast]
+
+- id: hf_1943
+  title: A royal visit
+  date: 1943-03-31
+  until: 1943-12-31
+  date_label: 31 March 1943
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  text: >-
+    On 31 March 1943 the King and Queen came to Newport with Princess
+    Elizabeth. It was the Princess's first official visit outside London. The
+    year before, in July 1942, even beer had been rationed.
+  sources: [npast]
+
+- id: hf_1944
+  title: D-Day ships in the docks
+  date: 1944-05-28
+  until: 1944-12-31
+  date_label: 1944
+  place_name: Alexandra Dock, Newport
+  lat: 51.5600
+  lon: -2.9900
+  text: >-
+    On 28 May 1944 the Alexandra Dock was packed with shipping for the invasion
+    of France. By 4 June it was empty. Over the summer wounded servicemen and
+    civilians came to Newport for treatment, and about 1,800 evacuees arrived
+    to escape the flying bombs and rockets falling on London and the south
+    east. On 17 September the blackout was lifted and the Home Guard stood
+    down.
+  sources: [npast]
+
+- id: end_ve_newport
+  title: VE Day
+  date: 1945-05-08
+  date_label: 8 May 1945
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  text: >-
+    On Tuesday 8 May 1945 the war in Europe ended, and Newport celebrated VE
+    Day with the rest of the country. You are {age}. The war against Japan went
+    on until August.
+  images: [img_ve_day]
+  sources: [npast]
+
+- id: end_after
+  title: Afterwards
+  date: 1945-09-29
+  date_label: 1945 to 1946
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  text: >-
+    On 29 September 1945 Field Marshal Montgomery was given the freedom of
+    Newport. On 17 January 1946 the first bananas for six years were unloaded at
+    the Alexandra Dock, and in June the town held Victory Week. The US Army left
+    its camp at Malpas Court that year.
+  sources: [npast]
+
+# ---------------------------------------------------------- call-up chapters
+- id: callup_army_mons2
+  title: Called up
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month} you turned 18, and your call-up papers came. Men aged 18 to
+    41 could be called up under the National Service (Armed Forces) Act 1939.
+    After basic and infantry training you were sent as a reinforcement to the
+    2nd Battalion, The Monmouthshire Regiment, in the 53rd (Welsh) Division.
+  sources: [wp_nsa1939, wp_mons]
+
+- id: callup_army_mons3
+  title: Called up
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month} you turned 18, and your call-up papers came. Men aged 18 to
+    41 could be called up under the National Service (Armed Forces) Act 1939.
+    After basic and infantry training you were sent as a reinforcement to the
+    3rd Battalion, The Monmouthshire Regiment, by now the infantry of the 11th
+    Armoured Division.
+  sources: [wp_nsa1939, wp_mons]
+
+- id: callup_army_sl68
+  title: Called up
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month} you turned 18, and your call-up papers came. Men aged 18 to
+    41 could be called up under the National Service (Armed Forces) Act 1939.
+    After training you were posted to the 68th (Monmouthshire Regiment)
+    Searchlight Regiment, Royal Artillery, which had been Newport's 1st
+    Battalion of the Monmouthshire Regiment before the war.
+  sources: [wp_nsa1939, wp_68sl]
+
+- id: start_work_rofn
+  title: Starting at the gun factory
+  date: join
+  date_label: "{join_month}"
+  place_name: ROF Newport, Corporation Road
+  lat: 51.5750
+  lon: -2.9750
+  text: >-
+    In {join_month}, at 18, you started work at ROF Newport, the Royal Ordnance
+    Factory built on old allotments near Corporation Road. It made anti-tank
+    and anti-aircraft guns, above all the Bofors 40 mm gun. About 2,000 men and
+    women worked there, on ten-hour shifts that switched between days and
+    nights every fortnight.
+  images: [img_rof_welfare]
+  sources: [wp_rofn]
+
+- id: start_work_rofg
+  title: Starting at Glascoed
+  date: join
+  date_label: "{join_month}"
+  place_name: ROF Glascoed, near Usk
+  lat: 51.7090
+  lon: -2.9430
+  text: >-
+    In {join_month}, at 18, you started work at ROF Glascoed, the filling
+    factory hidden in a valley between Pontypool and Usk. Workers came in on
+    the factory's own railway, which could carry up to 13,000 people in and out
+    three times a day. Inside, earth banks and concrete walls were built to
+    send any blast upwards.
+  images: [img_rof_welfare]
+  sources: [wp_rofg]
+
+# ------------------------------------------------- 2nd Monmouths (53rd Div)
+- id: m2_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Pontypool
+  lat: 51.7010
+  lon: -3.0440
+  text: >-
+    The 2nd Battalion, The Monmouthshire Regiment, a Territorial battalion based
+    in Pontypool, was mobilised in September 1939. It was part of the 160th
+    Infantry Brigade in the 53rd (Welsh) Division, under Western Command. You
+    are {age}.
+  sources: [wp_mons, wp_53div]
+
+- id: m2_ulster
+  title: Guarding Ulster
+  date: 1939-10-01
+  until: 1941-10-31
+  date_label: October 1939 to 1941
+  place_name: Northern Ireland
+  lat: 54.3500
+  lon: -6.6500
+  text: >-
+    From October 1939 most of the division moved to Northern Ireland. From the
+    middle of 1940 it defended the south of Ulster in case of a German
+    landing. Then came long months of training.
+  sources: [wp_53div]
+
+- id: m2_kent
+  title: Waiting in Kent
+  date: 1941-11-01
+  until: 1944-05-31
+  date_label: 1941 to May 1944
+  place_name: Kent
+  lat: 51.3730
+  lon: 1.1280
+  text: >-
+    In November 1941 the division came back to the Welsh border, and from April
+    1942 it defended Kent, under South-Eastern Command. In the spring of 1944
+    came big exercises, Shudder in March, Henry on the South Downs in April and
+    Bud in May. In the last week of May the division moved to Herne Bay to wait
+    for the invasion of France.
+  sources: [wp_53div]
+
+- id: m2_normandy
+  title: Landing in Normandy
+  date: 1944-06-28
+  date_label: 28 June 1944
+  place_name: Normandy
+  lat: 49.3350
+  lon: -0.4600
+  text: >-
+    The battalion landed in Normandy on 28 June 1944, three weeks after D-Day.
+    The 53rd (Welsh) was the second-last British infantry division to land. It
+    took over positions in the Odon valley, south west of Caen. You are {age}.
+  sources: [wp_mons, wp_53div]
+
+- id: m2_odon_falaise
+  title: The Odon valley and Falaise
+  date: 1944-07-15
+  until: 1944-08-31
+  date_label: July and August 1944
+  place_name: Odon valley, Normandy
+  lat: 49.1000
+  lon: -0.5000
+  text: >-
+    In the Second Battle of the Odon in mid July, the division attacked towards
+    Évrecy and took Cahier, then held off counter-attacks. In August it pushed
+    beyond the Odon, crossed the Orne and helped close the Falaise Pocket. The
+    battalion lost so many men that its A and B Companies were merged. To the
+    end of August the division lost 3,819 men killed, wounded or missing.
+  sources: [wp_mons, wp_53div, wp_greenline]
+  fork:
+    kind: battle
+    event: the fighting in Normandy
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy.
+    deaths: "53rd (Welsh) Division, to 31 August 1944: 585 killed, 2,856 wounded, 378 missing"
+    odds_basis: >-
+      Division-wide odds: 585 killed, 2,856 wounded and 378 missing out of a
+      division of 18,347 men. Most losses fell on the rifle companies, so for an
+      infantryman the real odds were higher. Missing men are shown as taken
+      prisoner.
+    odds_source: [wp_53div, bmh_infdiv]
+    odds: {survived: 0.7918, wounded: 0.1557, prisoner: 0.0206, killed: 0.0319}
+
+- id: m2_low_countries
+  title: Into the Low Countries
+  date: 1944-09-15
+  until: 1944-10-20
+  date_label: September 1944
+  place_name: south of Eindhoven
+  lat: 51.4400
+  lon: 5.4700
+  text: >-
+    After Normandy the battalion advanced through northern France and Belgium
+    into the Netherlands. When Operation Market Garden failed at Arnhem in late
+    September, the division widened the corridor south of Eindhoven.
+  sources: [wp_mons, wp_53div]
+
+- id: m2_hertogenbosch
+  title: "'s-Hertogenbosch"
+  date: 1944-10-24
+  date_label: 24 to 27 October 1944
+  place_name: "'s-Hertogenbosch, Netherlands"
+  lat: 51.6978
+  lon: 5.3037
+  text: >-
+    From 24 October 1944 the division fought for the Dutch city of
+    's-Hertogenbosch, and freed it after four days of heavy fighting in the
+    streets. You are {age}.
+  sources: [wp_mons, wp_53div]
+  fork:
+    kind: battle
+    event: the battle for 's-Hertogenbosch
+    remembered: >-
+      The dead of the fighting in the Netherlands lie in Commonwealth War Graves
+      Commission cemeteries in the Netherlands.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no casualty figure for this battle was found. The
+      division lost 9,849 men in about ten months of fighting, so we use one
+      month's average share of a division of 18,347 (about 5 in 100), split in
+      the division's overall proportions of killed, wounded and missing.
+    odds_source: [wp_53div, bmh_infdiv]
+    odds: {survived: 0.9463, wounded: 0.0415, prisoner: 0.0040, killed: 0.0082}
+
+- id: m2_ardennes
+  title: The Ardennes
+  date: 1944-12-20
+  until: 1945-01-31
+  date_label: December 1944 to January 1945
+  place_name: Ardennes, Belgium
+  lat: 50.1828
+  lon: 5.5756
+  text: >-
+    When the Germans attacked in the Ardennes in December 1944, the division was
+    sent south under XXX Corps and helped cut off the northern tip of the German
+    salient in the Battle of the Bulge. It was winter, in hills and forest.
+  sources: [wp_mons, wp_53div]
+
+- id: m2_reichswald
+  title: The Reichswald
+  date: 1945-02-08
+  date_label: February 1945
+  place_name: Reichswald forest, Germany
+  lat: 51.7500
+  lon: 6.0500
+  text: >-
+    On 8 February 1945 Operation Veritable began, and the division attacked into
+    the Reichswald, a forest on the German border, with Churchill tanks of the
+    34th Armoured Brigade. The thaw turned the ground to mud, and the Germans
+    flooded the river valleys. The battalion had about 300 casualties in the
+    Reichswald; the division had almost 2,500. You are {age}.
+  sources: [wp_mons, wp_53div, wp_veritable]
+  fork:
+    kind: battle
+    event: the battle of the Reichswald
+    remembered: >-
+      Most British soldiers killed in this fighting are buried in the Reichswald
+      Forest War Cemetery, the largest Commonwealth war cemetery in Germany.
+    deaths: 2nd Monmouths about 300 casualties; 53rd Division almost 2,500
+    odds_basis: >-
+      Battalion odds: about 300 casualties in a battalion we estimate at 800
+      men, split in the division's overall proportions of killed, wounded and
+      missing.
+    odds_source: [wp_mons, wp_53div]
+    odds: {survived: 0.6250, wounded: 0.2897, prisoner: 0.0279, killed: 0.0574}
+
+- id: m2_bocholt
+  title: Over the Rhine
+  date: 1945-03-29
+  date_label: March 1945
+  place_name: Bocholt, Germany
+  lat: 51.8380
+  lon: 6.6150
+  text: >-
+    The division crossed the Rhine in Operation Plunder and pushed into Germany.
+    On 29 March 1945 an Army photographer caught men of the 2nd Monmouths in the
+    German town of Bocholt, in front of a wall painted with a Nazi slogan.
+  images: [img_2nd_mons_bocholt]
+  sources: [wp_53div, iwm_bu2783]
+
+- id: m2_aller
+  title: The River Aller
+  date: 1945-04-11
+  date_label: 11 April 1945
+  place_name: Rethem, Germany
+  lat: 52.7860
+  lon: 9.3830
+  text: >-
+    On 11 April 1945 the battalion crossed the River Aller at Rethem, deep in
+    northern Germany.
+  sources: [wp_mons]
+
+- id: m2_hamburg
+  title: Hamburg
+  date: 1945-05-03
+  date_label: May 1945
+  place_name: Hamburg, Germany
+  lat: 53.5511
+  lon: 9.9937
+  text: >-
+    The war in Europe ended with the battalion in Hamburg. In ten months of
+    fighting the 53rd (Welsh) Division had lost 1,509 men killed, and took some
+    35,000 prisoners. You are {age}.
+  sources: [wp_mons, wp_53div]
+
+# ------------------------------------------- 3rd Monmouths (11th Armoured Div)
+- id: m3_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Abergavenny
+  lat: 51.8240
+  lon: -3.0170
+  text: >-
+    The 3rd Battalion, The Monmouthshire Regiment, a Territorial battalion based
+    in Abergavenny, was mobilised in 1939 with the 159th Infantry Brigade in the
+    53rd (Welsh) Division. You are {age}.
+  sources: [wp_mons]
+
+- id: m3_armoured
+  title: Joining the armour
+  date: 1942-05-01
+  until: 1944-06-13
+  date_label: 1942 to 1944
+  place_name: England
+  lat: 51.3000
+  lon: -1.0000
+  text: >-
+    In May 1942 the 159th Brigade moved, with the battalion, to the 11th
+    Armoured Division. From now on your battalion would fight alongside tanks.
+  sources: [wp_mons, wp_11armd]
+
+- id: m3_normandy
+  title: Normandy
+  date: 1944-06-14
+  until: 1944-08-01
+  date_label: June and July 1944
+  place_name: Normandy
+  lat: 49.1500
+  lon: -0.4800
+  text: >-
+    The battalion landed in Normandy on 14 June 1944. In Operation Epsom, from
+    26 June, the division fought for Hill 112, though the 159th Brigade was held
+    up at Mouen. In July came Operation Goodwood, east of Caen, where the
+    division lost 126 tanks in two days. You are {age}.
+  sources: [wp_mons, wp_11armd]
+
+- id: m3_bas_perrier
+  title: Bas Perrier ridge
+  date: 1944-08-05
+  date_label: 5 August 1944
+  place_name: Bas Perrier, Normandy
+  lat: 48.8700
+  lon: -0.7900
+  text: >-
+    In Operation Bluecoat the division drove south through the Normandy bocage.
+    On 5 August 1944 the battalion was nearly surrounded on Bas Perrier ridge
+    and was cut to half its strength. It was joined for a time with the 1st
+    Battalion of the Royal Norfolk Regiment.
+  sources: [wp_mons, wp_bluecoat]
+  fork:
+    kind: battle
+    event: the fighting on Bas Perrier ridge
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy.
+    deaths: Battalion reduced to half strength
+    odds_basis: >-
+      Battalion odds: "reduced to half strength" is read as half the men
+      becoming casualties, split in the 53rd Division's overall proportions of
+      killed, wounded and missing. This is an upper estimate, because the loss
+      may include men lost earlier in Normandy.
+    odds_source: [wp_mons, wp_53div]
+    odds: {survived: 0.5000, wounded: 0.3863, prisoner: 0.0371, killed: 0.0766}
+
+- id: m3_antwerp
+  title: Antwerp and the Dutch border
+  date: 1944-09-04
+  until: 1944-11-29
+  date_label: September 1944
+  place_name: Antwerp, Belgium
+  lat: 51.2194
+  lon: 4.4025
+  text: >-
+    After Normandy the division raced north and freed Antwerp on 4 September
+    1944. Later that month it guarded the flank of Operation Market Garden in
+    the Netherlands. On 25 September the battalion's commanding officer was
+    killed at Sint Anthonis.
+  sources: [wp_mons, wp_11armd]
+
+- id: m3_broekhuizen
+  title: Broekhuizen
+  date: 1944-11-30
+  date_label: 30 November to 5 December 1944
+  place_name: Broekhuizen, Netherlands
+  lat: 51.4867
+  lon: 6.1611
+  text: >-
+    In the winter fighting to clear the west bank of the River Maas, the 159th
+    Brigade attacked the village of Broekhuizen on 30 November 1944. The German
+    garrison gave up on 5 December. You are {age}.
+  sources: [wp_mons, wp_11armd]
+  fork:
+    kind: battle
+    event: the battle of Broekhuizen
+    remembered: >-
+      The dead of the fighting in the Netherlands lie in Commonwealth War Graves
+      Commission cemeteries in the Netherlands.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no casualty figure for this battle was found. We use
+      the same one-month average as for an infantry division in North West
+      Europe: about 5 in 100 men, split in the 53rd Division's overall
+      proportions of killed, wounded and missing.
+    odds_source: [wp_53div, bmh_infdiv]
+    odds: {survived: 0.9463, wounded: 0.0415, prisoner: 0.0040, killed: 0.0082}
+
+- id: m3_rhine
+  title: Over the Rhine
+  date: 1945-03-28
+  date_label: 28 March 1945
+  place_name: Wesel, Germany
+  lat: 51.6580
+  lon: 6.6170
+  text: >-
+    On 28 March 1945 the division crossed the Rhine at Wesel and pushed into
+    Germany.
+  sources: [wp_11armd]
+
+- id: m3_teutoburg
+  title: The Teutoburg Forest
+  date: 1945-04-01
+  date_label: 1 to 3 April 1945
+  place_name: Teutoburger Wald, Germany
+  lat: 52.2200
+  lon: 7.8100
+  text: >-
+    On 1 April 1945 the division crossed the Dortmund-Ems canal, and the
+    battalion attacked up the wooded heights of the Teutoburger Wald towards
+    Ibbenbüren. It did not reach its objective. The battalion lost 40 men
+    killed and 80 wounded. You are {age}.
+  sources: [wp_mons, wp_11armd]
+  fork:
+    kind: battle
+    event: the attack on the Teutoburger Wald
+    remembered: >-
+      Most British soldiers killed in this part of Germany were later buried in
+      Commonwealth War Graves Commission cemeteries in Germany, such as the
+      Reichswald Forest War Cemetery.
+    deaths: 3rd Monmouths 40 killed, 80 wounded
+    odds_basis: >-
+      Battalion odds: 40 killed and 80 wounded in a battalion we estimate at
+      800 men. No figure for men taken prisoner was found, so fate never picks
+      that outcome here.
+    odds_source: [wp_mons]
+    odds: {survived: 0.8500, wounded: 0.1000, prisoner: 0, killed: 0.0500}
+
+- id: m3_after
+  title: Out of the line
+  date: 1945-04-03
+  date_label: April 1945 onwards
+  place_name: Germany
+  lat: 52.2200
+  lon: 7.8100
+  text: >-
+    On 3 April 1945 the battalion left the 11th Armoured Division, worn down by
+    its losses, and the 1st Cheshire Regiment took its place. It took no further
+    part in the fighting, moved to the 115th Independent Infantry Brigade, and
+    was disbanded in January 1946.
+  sources: [wp_mons, wp_11armd]
+
+# ------------------------------------------------ 68th Searchlight Regiment
+- id: sl_1939
+  title: Searchlights over Bristol
+  date: 1939-09-01
+  until: 1940-04-30
+  date_label: 1939
+  place_name: Bristol
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    In November 1938 Newport's 1st Battalion of the Monmouthshire Regiment, with
+    its headquarters at Stow Hill, became a searchlight regiment. When war came
+    it was in the 45th Anti-Aircraft Brigade in South Wales, and at the end of
+    September 1939 it was ordered to the Bristol defences. Some men guarded the
+    Parnall aircraft works at Yate. You are {age}.
+  images: [img_searchlight]
+  sources: [wp_68sl, wp_mons]
+
+- id: sl_1940
+  title: Invasion summer
+  date: 1940-05-01
+  until: 1941-04-30
+  date_label: 1940
+  place_name: Gloucester
+  lat: 51.8642
+  lon: -2.2382
+  text: >-
+    In the invasion scare of 1940 companies were spread from Portsmouth to RAF
+    Tangmere and Weyhill in Hampshire. In July the regiment joined the 5th
+    Anti-Aircraft Brigade around Gloucester, and on 1 August 1940 it became part
+    of the Royal Artillery, its companies now called batteries.
+  images: [img_searchlight]
+  sources: [wp_68sl]
+
+- id: sl_1941
+  title: Back to Bristol
+  date: 1941-05-01
+  until: 1942-03-31
+  date_label: 1941
+  place_name: Bristol
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    In May 1941 the regiment went back to the Bristol area. From September,
+    with new radar arriving, the lights were spread out to single-light sites
+    across the countryside, each a small crew in a lonely field.
+  sources: [wp_68sl]
+
+- id: sl_1942
+  title: The Baedeker raids
+  date: 1942-04-25
+  until: 1944-02-29
+  date_label: 1942 to 1943
+  place_name: Bath
+  lat: 51.3811
+  lon: -2.3590
+  text: >-
+    In April 1942 the German raids on Bath spilled over onto the Bristol area.
+    In October the regiment came under 3 Anti-Aircraft Group. In 1942 it got
+    back its Monmouthshire title.
+  sources: [wp_68sl]
+
+- id: sl_1944_raids
+  title: The Little Blitz
+  date: 1944-03-01
+  until: 1944-09-30
+  date_label: 1944
+  place_name: Bristol
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    In March 1944 the Luftwaffe made brief raids on the Bristol area in what was
+    called the Little Blitz. By September the threat had passed: the sites were
+    left empty and the men gathered at Bristol, expecting the regiment to be
+    put into suspended animation. You are {age}.
+  sources: [wp_68sl]
+
+- id: sl_1944_garrison
+  title: Garrison duty in Europe
+  date: 1944-11-01
+  date_label: November 1944 to 1945
+  place_name: North West Europe
+  lat: 50.8500
+  lon: 4.3500
+  text: >-
+    Instead, in November 1944 the regiment became the 68th (Monmouthshire
+    Regiment) Garrison Regiment, Royal Artillery, and joined 21st Army Group in
+    North West Europe for duties behind the front line. On 13 February 1945 it
+    was renamed 609 (Monmouthshire) Regiment, Royal Artillery.
+  sources: [wp_68sl, wp_mons]
+
+# ---------------------------------------------------------------- war work
+- id: hg_1940
+  title: The Home Guard
+  date: 1940-05-15
+  until: 1944-09-17
+  date_label: May 1940
+  place_name: Newport
+  lat: 51.5842
+  lon: -2.9977
+  only_sex: m
+  text: >-
+    In May 1940, as German armies swept through France, the government asked for
+    Local Defence Volunteers, soon renamed the Home Guard. 336 Newport men
+    volunteered on the first day. At {age}, after your shifts, you might drill,
+    guard and patrol with them until the Home Guard stood down in September
+    1944.
+  images: [img_home_guard]
+  sources: [npast]
+
+- id: rofn_open
+  title: Newport's gun factory
+  date: 1940-11-07
+  date_label: 7 November 1940
+  place_name: ROF Newport, Corporation Road
+  lat: 51.5750
+  lon: -2.9750
+  text: >-
+    Royal Ordnance Factory No. 11 opened on 7 November 1940 on old allotments
+    near Corporation Road. When it opened, 120 women applied and 75 were taken
+    on. Shifts were ten hours long and switched between days and nights every
+    fortnight. You are {age}.
+  images: [img_rof_welfare]
+  sources: [wp_rofn]
+
+- id: rofn_guns
+  title: Bofors guns
+  date: 1941-01-15
+  until: 1941-05-30
+  date_label: 1941
+  place_name: ROF Newport, Corporation Road
+  lat: 51.5750
+  lon: -2.9750
+  text: >-
+    The first gun was finished in January 1941. The factory made anti-tank and
+    anti-aircraft guns, above all the Bofors 40 mm anti-aircraft gun, and about
+    2,000 men and women worked there between 1941 and 1945.
+  sources: [wp_rofn]
+
+- id: rofg_open
+  title: The factory in the valley
+  date: 1940-04-01
+  date_label: April 1940
+  place_name: ROF Glascoed, near Usk
+  lat: 51.7090
+  lon: -2.9430
+  text: >-
+    Royal Ordnance Factory Glascoed opened in April 1940 in a quiet valley
+    between Pontypool and Usk, on about 1,000 acres of farmland. It was built
+    with earth banks and concrete walls to send any blast upwards. Workers came
+    in on the factory's own railway, which could carry up to 13,000 people in
+    and out three times a day. You are {age}.
+  images: [img_rof_welfare]
+  sources: [wp_rofg]
+
+- id: rofg_raid
+  title: A lone raider
+  date: 1940-10-31
+  date_label: 31 October 1940
+  place_name: ROF Glascoed, near Usk
+  lat: 51.7090
+  lon: -2.9430
+  text: >-
+    On 31 October 1940 a single Heinkel bomber attacked the factory in daylight.
+    One worker was killed and several were injured, but the factory itself was
+    hardly damaged.
+  sources: [wp_rofg]
+
+- id: rofg_bombs
+  title: Filling the big bombs
+  date: 1941-09-01
+  until: 1944-12-31
+  date_label: 1941 to 1944
+  place_name: ROF Glascoed, near Usk
+  lat: 51.7090
+  lon: -2.9430
+  text: >-
+    By 1941 and 1942 the factory was in full production. It filled heavy bombs
+    for RAF Bomber Command, including the 8,000 lb "cookie", and the Highball
+    bouncing bomb, as well as target indicators and sky markers. You are {age}.
+  sources: [wp_rofg]
+
+# ------------------------------------------------------------------- ATS
+- id: ats_join
+  title: Joining the ATS
+  date: 1941-12-18
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In December 1941 the National Service Act made unmarried women aged 20 to
+    30 liable to be called up into one of the women's services or war work.
+    You joined the Auxiliary Territorial Service, the women's branch of the
+    Army. It had 65,000 women in September 1941 and would have over 190,000 by
+    VE Day. You are {age}.
+  sources: [wp_ats]
+
+- id: ats_aa
+  title: On the gun site
+  date: 1942-06-01
+  until: 1944-12-31
+  date_label: 1942 to 1944
+  place_name: Anti-aircraft gun site, Britain
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    The first mixed anti-aircraft battery, where women of the ATS served
+    alongside men of the Royal Artillery, formed in June 1941. By 1943 three
+    quarters of the heavy batteries in Anti-Aircraft Command were mixed. Women
+    worked the predictors, rangefinders and radar that aimed the guns. The pin
+    on the map is only an example site.
+  images: [img_ats_aa]
+  sources: [wp_ats]
+
+- id: ats_1945
+  title: The end in Europe
+  date: 1945-05-08
+  date_label: May 1945
+  place_name: Britain
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    By VE Day over 190,000 women were serving in the ATS. You are {age}.
+  images: [img_ve_day]
+  sources: [wp_ats]
+
+- id: end_demob
+  title: Home again
+  date: 1945-05-08
+  date_label: 1945 to 1946
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    The war in Europe ended on 8 May 1945. Men and women were released from the
+    forces in turn over the next year or so, and at some point in 1945 or 1946
+    you came home to {town}, aged about {age}.
+  sources: [npast]
+
+# -------------------------------------------------------- outcome chapters
+- id: out_battle_wounded
+  title: Wounded
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were wounded in {event}. Wounded men went back from the front through
+    first aid posts and field hospitals, and the worst cases were taken home to
+    hospitals in Britain. For you, the fighting was over. This story ends with
+    you back in Britain.
+  ends_with: [end_ve_newport, end_after]
+
+- id: out_battle_pow
+  title: Taken prisoner
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were posted missing in {event}. Many missing men had been taken
+    prisoner, and were moved into prisoner of war camps in Germany. The sources
+    used here do not name the camps where Monmouthshire men were held. Camps
+    were freed as the Allied armies advanced in spring 1945, and prisoners were
+    flown or shipped home.
+  ends_with: [end_demob, end_after]
+
+- id: out_battle_killed
+  title: Killed in action
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were killed in {event}, aged {age}. {remembered} Your name would be on
+    a war memorial in or near {town}. Your story ends here.
+  ends_with: []
+
+- id: out_raid_injured
+  title: Injured in the raid
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were injured in {event}. Air raid wardens and rescue parties dug people
+    out and first aid parties treated them, and the badly hurt went to
+    hospital. You recovered, and life went on.
+  continues: true
+
+- id: out_raid_bombed_out
+  title: Bombed out
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You came through {event} unhurt, but your home did not. People who were
+    bombed out went first to a rest centre, then were found somewhere to live
+    while houses were patched up or rebuilt. You started again.
+  continues: true
+
+- id: out_raid_killed
+  title: Killed in the raid
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were killed in {event}, aged {age}. {remembered} Your story ends here.
+  ends_with: []

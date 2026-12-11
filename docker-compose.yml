@@ -1,0 +1,54 @@
+# Local stack: PostGIS knowledge base, the web app, and on-demand data scripts.
+#   docker compose up --build              -> http://localhost:8000
+#   docker compose run --rm data verify-images
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: warstories
+      POSTGRES_USER: warstories
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-warstories}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warstories -d warstories"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Loads data/seed into PostGIS, then exits. Re-run after editing the YAML:
+  #   docker compose run --rm data load-seed && docker compose restart web
+  data:
+    build: .
+    entrypoint: ["python", "-m", "warstories.cli"]
+    command: ["load-seed"]
+    environment:
+      DATABASE_URL: postgresql://warstories:${POSTGRES_PASSWORD:-warstories}@db:5432/warstories
+      IMAGE_DIR: /app/data/images
+    volumes:
+      - images:/app/data/images
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: .
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql://warstories:${POSTGRES_PASSWORD:-warstories}@db:5432/warstories
+      IMAGE_DIR: /app/data/images
+      STORY_WRITER: ${STORY_WRITER:-}
+      STORY_MODEL: ${STORY_MODEL:-claude-opus-5-5}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MAP_TILE_URL: ${MAP_TILE_URL:-}
+      HISTORIC_TILE_URL: ${HISTORIC_TILE_URL:-}
+    volumes:
+      - images:/app/data/images:ro
+    depends_on:
+      data:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  images:
