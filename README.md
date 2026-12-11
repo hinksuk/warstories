@@ -43,6 +43,15 @@ docker compose run --rm data load-seed   # load it into PostGIS
 docker compose restart web
 ```
 
+### Published image
+
+The `image` workflow (`.github/workflows/image.yml`) runs the tests and publishes the
+image to GitHub Container Registry. A version tag such as `v0.1.0` publishes
+`ghcr.io/hinksuk/warstories:0.1.0` and `:latest`; every push to `main` publishes `:main`.
+To run the published image instead of building locally, set `image:
+ghcr.io/hinksuk/warstories:latest` on the `web` and `data` services in
+`docker-compose.yml` (and `docker login ghcr.io` first while the package is private).
+
 ## What a reader sees
 
 1. A form: town or postcode, age in September 1939, male or female, with a content note.
