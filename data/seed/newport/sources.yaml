@@ -1,0 +1,82 @@
+# Every source a chapter can cite. Facts in chapters.yaml point at these ids.
+# "checked" is the date the page was read for this knowledge base.
+- id: wp_mons
+  title: Monmouthshire Regiment (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Monmouthshire_Regiment
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_53div
+  title: 53rd (Welsh) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/53rd_(Welsh)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_11armd
+  title: 11th Armoured Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/11th_Armoured_Division_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_68sl
+  title: 68th (Monmouthshire Regiment) Searchlight Regiment, Royal Artillery (Wikipedia)
+  url: https://en.wikipedia.org/wiki/68th_(Monmouthshire_Regiment)_Searchlight_Regiment,_Royal_Artillery
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_greenline
+  title: Second Battle of the Odon (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Greenline
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_bluecoat
+  title: Operation Bluecoat (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Bluecoat
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_veritable
+  title: Operation Veritable (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Veritable
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_rofn
+  title: ROF Newport (Wikipedia)
+  url: https://en.wikipedia.org/wiki/ROF_Newport
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_rofg
+  title: ROF Glascoed (Wikipedia)
+  url: https://en.wikipedia.org/wiki/ROF_Glascoed
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_ats
+  title: Auxiliary Territorial Service (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Auxiliary_Territorial_Service
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_nsa1939
+  title: National Service (Armed Forces) Act 1939 (Wikipedia)
+  url: https://en.wikipedia.org/wiki/National_Service_(Armed_Forces)_Act_1939
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: npast
+  title: Newport Past, chronology of Newport
+  url: https://www.newportpast.com/hd/chronology.htm
+  licence: Facts only; text not reused (reuse terms not yet checked)
+  checked: 2026-12-11
+- id: ndead_raid
+  title: Newport's Dead, the air raid of 1 July 1941
+  url: https://newportsdead.shaunmcguire.co.uk/air_raid1.htm
+  licence: Facts only; names of the dead deliberately not copied
+  checked: 2026-12-11
+- id: vob_newport
+  title: Vision of Britain, Newport County Borough total population
+  url: https://www.visionofbritain.org.uk/unit/10287960/cube/TOT_POP
+  licence: Facts only
+  checked: 2026-12-11
+- id: bmh_infdiv
+  title: British Military History, War Establishment of the Infantry Division 1944-45 (PDF)
+  url: https://www.britishmilitaryhistory.co.uk/wp-content/uploads/sites/124/2017/10/War-Establishment-The-Infantry-Division-1944-1945.pdf
+  licence: Facts only
+  checked: 2026-12-11
+- id: iwm_bu2783
+  title: IWM (BU 2783), men of the 2nd Monmouthshire Regiment in Bocholt, 29 March 1945
+  url: https://www.iwm.org.uk/collections/item/object/205207009
+  licence: Catalogue record
+  checked: 2026-12-11
