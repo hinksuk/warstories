@@ -1,0 +1,51 @@
+# Dev mode: live reload, no image rebuilds when you change code or data.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build   (first time)
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up            (after that)
+#
+# Your working copy is mounted into the containers, so:
+#   - a change to warstories/*.py restarts the server in a second or two
+#   - a change to data/seed/**/*.yaml restarts it and reloads the seed into PostGIS
+#   - a change to static/ (HTML, CSS, JS) shows on the next browser refresh
+# Rebuild (add --build) only after changing requirements*.txt or the Dockerfile.
+#
+# Run the tests in the same container:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm --no-deps web pytest -q
+x-dev-mounts: &dev-mounts
+  - ./warstories:/app/warstories
+  - ./data/seed:/app/data/seed
+  - ./data/schema.sql:/app/data/schema.sql
+  - ./static:/app/static
+  - ./tests:/app/tests
+  - ./pyproject.toml:/app/pyproject.toml
+  - images:/app/data/images
+
+services:
+  data:
+    build:
+      context: .
+      target: dev
+    image: warstories:dev
+    volumes: *dev-mounts
+
+  web:
+    build:
+      context: .
+      target: dev
+    image: warstories:dev
+    environment:
+      SEED_ON_START: "1"
+      PYTEST_ADDOPTS: "-p no:cacheprovider"
+      # Docker Desktop on Windows sometimes misses file change events on mounted
+      # folders. If edits don't trigger a reload, set WATCHFILES_FORCE_POLLING=true in .env.
+      WATCHFILES_FORCE_POLLING: ${WATCHFILES_FORCE_POLLING:-}
+    command:
+      - uvicorn
+      - warstories.web:app
+      - --host=0.0.0.0
+      - --port=8000
+      - --reload
+      - --reload-dir=warstories
+      - --reload-dir=data/seed
+      - --reload-include=*.yaml
+    volumes: *dev-mounts

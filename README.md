@@ -43,6 +43,41 @@ docker compose run --rm data load-seed   # load it into PostGIS
 docker compose restart web
 ```
 
+In dev mode (below) this happens by itself when you save the file.
+
+## Develop without rebuilding
+
+`docker compose up --build` bakes your code into the image, so every change means a
+rebuild. For day-to-day work use dev mode instead. It mounts your working copy into the
+containers and runs the server with live reload:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build   # first time
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up            # after that
+```
+
+| You change | What happens | Rebuild? |
+| --- | --- | --- |
+| `warstories/*.py` | the server restarts in a second or two | no |
+| `data/seed/**/*.yaml` | the server restarts and reloads the seed into PostGIS | no |
+| `static/` (HTML, CSS, JS) | shows on the next browser refresh | no |
+| `requirements*.txt` or `Dockerfile` | | yes, add `--build` |
+
+If the YAML has a mistake, the web log says what it is and PostGIS keeps the last good
+copy. To save typing, put `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml` in
+`.env` (use `;` instead of `:` on Windows), and plain `docker compose up` then means dev
+mode. On Docker Desktop for Windows, if saving a file does not trigger a reload, also add
+`WATCHFILES_FORCE_POLLING=true` to `.env`.
+
+Run the tests in the dev container (no local Python needed), while the stack is up or not:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm --no-deps web pytest -q
+```
+
+The Dockerfile installs dependencies before it copies any code, so even a full rebuild
+only redoes the last few quick steps unless `requirements*.txt` changed.
+
 ### Published image
 
 The `image` workflow (`.github/workflows/image.yml`) runs the tests and publishes the
@@ -104,7 +139,8 @@ warstories/          Python package
   web.py             FastAPI app and API
   cli.py             data scripts: check, load-seed, verify-images
 static/              the page (plain HTML, CSS and JS, Leaflet for the map)
-tests/               pytest
+tests/               pytest (story rules, every branch of every story, the API)
+docker-compose.dev.yml  dev mode: live reload, no rebuilds
 ```
 
 API: `GET /api/story?place=Newport&age=19&sex=m&path=mons2&choices=survived,wounded`
@@ -137,16 +173,24 @@ non-commercial use). The page then shows a "1940s map" toggle.
 
 ## Run the tests
 
+The quickest check after any change, in dev mode or with Python on your machine:
+
 ```sh
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest
+pytest                              # about two seconds, no database or browser
+python -m warstories.cli check      # validate the YAML and print a summary
 ```
 
-The app also runs without Docker or a database: `uvicorn warstories.web:app` reads the
-YAML directly (Leaflet is fetched into `static/vendor` by the Docker build, so for this
-mode run `npm install leaflet@1.9.4` and copy `node_modules/leaflet/dist` to
-`static/vendor/leaflet`).
+`tests/test_branches.py` walks every fork of every story for every pilot place and a
+spread of ages, so a YAML edit that leaves a branch dangling fails here. GitHub runs the
+tests on every pull request and push to `main` (the `image` workflow), before it builds
+the image. Pull requests build for amd64 only, to keep them quick.
+
+The app also runs without Docker or a database: `uvicorn warstories.web:app --reload`
+reads the YAML directly. For the map in this mode, put Leaflet in `vendor/leaflet`:
+`npm install --prefix /tmp/leaflet leaflet@1.9.4` and copy
+`/tmp/leaflet/node_modules/leaflet/dist` to `vendor/leaflet`.
 
 ## Known gaps
 
