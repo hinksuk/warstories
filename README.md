@@ -107,6 +107,10 @@ ghcr.io/hinksuk/warstories:latest` on the `web` and `data` services in
    other branch. The URL holds the whole path, so any story can be shared or bookmarked.
 6. An ending with links to CWGC, the IWM War Memorials Register and The National
    Archives for anyone looking for a real person. Nothing is scraped from those sites.
+7. "Memories from people who were there": links to the BBC's WW2 People's War archive,
+   for the reader's county, area or unit where we have them, and always to the archive
+   itself. The stories belong to their writers, so they are linked, never copied. Add
+   links as `memories: [{title, url}]` on a county, area or path.
 
 ## Paths
 

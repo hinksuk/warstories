@@ -201,3 +201,15 @@ def test_miners_only_in_coalfield_counties(kb):
     paths = lambda pid: {a["id"] for a in build_story(kb, kb.places[pid], 30, "m")["alternatives"]}
     assert "miner" in paths("barnsley")
     assert "miner" not in paths("norwich")
+
+
+def test_peoples_war_is_links_only(kb):
+    from warstories.kb import PEOPLES_WAR, validate
+    s = build_story(kb, kb.places["leeds"], 19, "m")
+    assert s["memories"][-1]["url"] == PEOPLES_WAR + "categories/"
+    kb.counties["yorkshire_west"] = {**kb.counties.get("yorkshire_west", {}),
+                                  "memories": [{"title": "Elsewhere", "url": "https://example.com/x"}]}
+    try:
+        assert any("memories url" in e for e in validate(kb))
+    finally:
+        kb.counties["yorkshire_west"].pop("memories")

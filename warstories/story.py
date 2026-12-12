@@ -19,7 +19,7 @@ import datetime as dt
 import string
 from typing import Any
 
-from .kb import END_TOKENS, KB, NATIONS, OUTCOMES, distance_km
+from .kb import END_TOKENS, KB, NATIONS, OUTCOMES, PEOPLES_WAR, distance_km
 
 __all__ = ["StoryError", "build_story", "context", "distance_km"]
 
@@ -255,6 +255,22 @@ def age_on(age_1939: int, war_start: dt.date, day: dt.date) -> int:
     return age_1939 + max(0, int((day - war_start).days // 365.25))
 
 
+def memories(ctx: dict[str, Any], paths: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Links to People's War pages for this story: its paths, area and county.
+
+    Only links, so the stories stay with the people who wrote them.
+    The archive's own front page always comes last.
+    """
+    links: list[dict[str, str]] = []
+    for item in [*paths, ctx["area"] or {}, ctx["county"]]:
+        for link in item.get("memories") or []:
+            if link["url"] not in (l["url"] for l in links):
+                links.append({"title": link["title"], "url": link["url"]})
+    links.append({"title": "BBC WW2 People's War: browse the whole archive",
+                  "url": PEOPLES_WAR + "categories/"})
+    return links
+
+
 def coverage(ctx: dict[str, Any]) -> dict[str, Any]:
     if ctx["area"]:
         return {"level": "area", "name": ctx["area"]["name"]}
@@ -422,5 +438,6 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
         "ended": ended,
         "complete": pending is None,
         "assumptions": assumptions,
+        "memories": memories(ctx, [chosen, path]),
         "sources": [kb.sources[s] for s in used_sources],
     }

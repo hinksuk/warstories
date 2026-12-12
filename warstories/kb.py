@@ -40,6 +40,22 @@ NATIONS = {"england": "England", "wales": "Wales", "scotland": "Scotland",
 # Files that hold a list of records with an "id", merged across layers.
 LISTS = ("places", "chapters", "paths", "sources", "images", "homes", "raids",
          "workplaces", "counties")
+# Links to the BBC's WW2 People's War archive ("memories" on counties, areas and
+# paths) must point here. The stories belong to the people who wrote them, so the
+# site links to them and never copies them.
+PEOPLES_WAR = "https://www.bbc.co.uk/history/ww2peopleswar/"
+
+
+def _memories_errors(item: dict[str, Any], where: str) -> list[str]:
+    errors = []
+    for link in item.get("memories") or []:
+        if not isinstance(link, dict) or not link.get("title") or not link.get("url"):
+            errors.append(f"{where}: each memories link needs a title and a url")
+        elif not str(link["url"]).startswith(PEOPLES_WAR):
+            errors.append(f"{where}: memories url must start with {PEOPLES_WAR}")
+    return errors
+
+
 # Path ids that rules may use as stand-ins.
 TOKENS = {"local_unit"}
 # Chapter-list stand-ins, filled from the reader's home-front record.
@@ -288,6 +304,7 @@ def validate(kb: KB) -> list[str]:
                 if oid not in kb.chapters:
                     errors.append(f"chapter {cid}: unknown outcome chapter {oid}")
     for pid, path in kb.paths.items():
+        errors += _memories_errors(path, f"path {pid}")
         for key in ("title", "short", "service", "start", "chapters"):
             if key not in path:
                 errors.append(f"path {pid}: missing {key}")
@@ -329,11 +346,13 @@ def validate(kb: KB) -> list[str]:
             if sid not in kb.sources:
                 errors.append(f"workplace {wid}: unknown source {sid}")
     for cid, county in kb.counties.items():
+        errors += _memories_errors(county, f"county {cid}")
         if county.get("nation") not in NATIONS:
             errors.append(f"county {cid}: unknown nation {county.get('nation')}")
         if county.get("army") not in kb.paths:
             errors.append(f"county {cid}: unknown army path {county.get('army')}")
     for aid, area in kb.areas.items():
+        errors += _memories_errors(area, f"area {aid}")
         if area.get("centre") not in kb.places:
             errors.append(f"area {aid}: unknown centre {area.get('centre')}")
         if area.get("home") not in kb.homes:

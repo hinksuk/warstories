@@ -252,6 +252,10 @@
       box.append(el("section", { class: "ending" },
         el("h2", { text: story.ended === "killed" ? "In memory" : "The end of this story" }),
         el("p", { text: "This is one likely path. Use the bar at the top to go back to any moment of danger and try another outcome, or try another path above." }),
+        el("h3", { text: "Memories from people who were there" }),
+        el("p", { text: "Between 2003 and 2006 the BBC collected 47,000 wartime memories written by the people who lived them. They belong to their writers, so we link to them rather than copy them:" }),
+        el("ul", {}, (story.memories || []).map((m) =>
+          el("li", {}, el("a", { href: m.url, target: "_blank", rel: "noopener", text: m.title })))),
         el("h3", { text: "Looking for a real person?" }),
         el("p", { text: "This story is not anyone's record. To find real people, search these yourself:" }),
         el("ul", {},

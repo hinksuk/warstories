@@ -6,6 +6,11 @@
 #             (the path's "why" says which)
 #   coalfield true where the county had working coal mines, which offers the
 #             miners' path (a reserved occupation)
+#   memories  optional links to the BBC WW2 People's War archive for this county,
+#             e.g. memories: [{title: "People's War: memories of Norfolk",
+#             url: "https://www.bbc.co.uk/history/ww2peopleswar/categories/..."}].
+#             Links only: the stories belong to their writers and are never copied.
+#             Paths (paths.yaml) and areas (area.yaml) take the same field.
 # A town's county is set in places.yaml.
 # england
 - {id: bedfordshire, name: "Bedfordshire", nation: england, army: div18}
