@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -19,10 +20,40 @@ from .story import StoryError, build_story
 log = logging.getLogger("warstories")
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
+# Third-party browser files (Leaflet). Kept outside static/ so that static/ can be
+# bind-mounted for live editing without hiding them.
+VENDOR = Path(os.environ.get("VENDOR_DIR", ROOT / "vendor"))
 IMAGE_DIR = Path(os.environ.get("IMAGE_DIR", ROOT / "data" / "images"))
 
-app = FastAPI(title="WW2 Story Maker: Newport pilot")
 _state: dict[str, Any] = {}
+
+
+def _seed_on_start() -> None:
+    """Dev mode: reload data/seed into PostGIS each time the server (re)starts.
+
+    With `uvicorn --reload` watching the YAML, an edit to data/seed restarts the
+    server, which reloads the seed, so the next page load shows the change.
+    """
+    if not os.environ.get("SEED_ON_START") or not db.database_url():
+        return
+    seed = load_yaml()
+    if seed.errors:
+        log.error("data/seed has errors, PostGIS keeps the last good copy:\n  %s",
+                  "\n  ".join(seed.errors))
+        return
+    with db.connect() as conn:
+        db.create_schema(conn)
+        db.load_kb(conn, seed)
+    log.info("SEED_ON_START: data/seed reloaded into PostGIS")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    _seed_on_start()
+    yield
+
+
+app = FastAPI(title="WW2 Story Maker: Newport pilot", lifespan=lifespan)
 
 
 def kb() -> KB:
@@ -122,4 +153,5 @@ def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
+app.mount("/static/vendor", StaticFiles(directory=VENDOR, check_dir=False), name="vendor")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

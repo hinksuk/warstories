@@ -1,5 +1,6 @@
 # Local stack: PostGIS knowledge base, the web app, and on-demand data scripts.
 #   docker compose up --build              -> http://localhost:8000
+#   Dev mode with live reload: see docker-compose.dev.yml
 #   docker compose run --rm data verify-images
 services:
   db:
