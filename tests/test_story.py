@@ -213,3 +213,18 @@ def test_peoples_war_is_links_only(kb):
         assert any("memories url" in e for e in validate(kb))
     finally:
         kb.counties["yorkshire_west"].pop("memories")
+
+
+def test_reader_can_ask_for_a_service(kb):
+    from warstories.story import SERVICES, branch_of
+    assert all(branch_of(p) for p in kb.paths.values())
+    s = build_story(kb, kb.places["leeds"], 19, "m", service="navy")
+    assert s["path"]["id"] == "navy" and s["path"]["branch"] == "navy"
+    assert s["path"]["service_note"] is None
+    s = build_story(kb, kb.places["newport"], 22, "f", service="waaf")
+    assert s["path"]["id"] == "waaf"
+    child = build_story(kb, kb.places["leeds"], 8, "m", service="raf")
+    assert child["path"]["id"] == "home_civilian" and child["path"]["service_note"]
+    chosen = build_story(kb, kb.places["leeds"], 19, "m", "div49", service="navy")
+    assert chosen["path"]["id"] == "div49"
+    assert set(SERVICES) >= {a["branch"] for a in s["alternatives"]}

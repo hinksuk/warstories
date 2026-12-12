@@ -91,7 +91,10 @@ ghcr.io/hinksuk/warstories:latest` on the `web` and `data` services in
 
 ## What a reader sees
 
-1. A form: town or postcode, age in September 1939, male or female, with a content note.
+1. A form: town or postcode, age in September 1939, male or female, an optional branch
+   of service (Army, RAF, Navy, ATS, WAAF, Wrens, Land Army, war work, mining, home
+   front), and a content note. The emblems are simple original drawings: the services'
+   own badges carry the Crown and need Ministry of Defence permission to use.
 2. A page that picks the most likely path for that profile, says why, and offers the
    other paths someone like them might have taken.
 3. Chapters from 1939 to 1946. Each has a date, a place, a short text, photos with

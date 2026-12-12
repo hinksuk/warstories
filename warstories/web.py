@@ -104,7 +104,8 @@ def places() -> list[dict[str, Any]]:
 @app.get("/api/story")
 def story(place: str = Query("", max_length=80), age: int = Query(..., ge=0, le=100),
           sex: str = Query(..., pattern="^[mf]$"), path: str | None = Query(None, max_length=40),
-          choices: str = Query("", max_length=200)) -> dict[str, Any]:
+          choices: str = Query("", max_length=200),
+          service: str | None = Query(None, max_length=20)) -> dict[str, Any]:
     k = kb()
     nearest = None
     if db.database_url():
@@ -114,7 +115,7 @@ def story(place: str = Query("", max_length=80), age: int = Query(..., ge=0, le=
     where = geo.resolve(k, place, nearest=nearest)
     chosen = [c for c in choices.split(",") if c]
     try:
-        result = build_story(k, where["place"], age, sex, path, chosen)
+        result = build_story(k, where["place"], age, sex, path, chosen, service)
     except StoryError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     result["place_note"] = where["note"]

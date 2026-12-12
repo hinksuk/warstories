@@ -277,8 +277,27 @@ def coverage(ctx: dict[str, Any]) -> dict[str, Any]:
     return {"level": "national", "name": NATIONS[ctx["nation"]]}
 
 
+# Branches of service a reader can ask for on the form, matched on a path's
+# "service" field. "Army" also matches "Army (Royal Artillery from 1940)".
+SERVICES = {
+    "army": ("Army", "Army"), "raf": ("RAF", "RAF"), "navy": ("Royal Navy", "Royal Navy"),
+    "ats": ("ATS", "ATS"), "waaf": ("WAAF", "WAAF"), "wrns": ("WRNS", "WRNS"),
+    "land_army": ("Women's Land Army", "Women's Land Army"),
+    "war_work": ("War work", "War work"), "mining": ("Coal mining", "Coal mining"),
+    "home": ("Civilian", "The home front"),
+}
+
+
+def branch_of(path: dict[str, Any]) -> str | None:
+    for key, (prefix, _label) in SERVICES.items():
+        if path["service"].startswith(prefix):
+            return key
+    return None
+
+
 def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
-                path_id: str | None = None, choices: list[str] | None = None) -> dict[str, Any]:
+                path_id: str | None = None, choices: list[str] | None = None,
+                service: str | None = None) -> dict[str, Any]:
     if sex not in ("m", "f"):
         raise StoryError("Choose male or female.")
     if not 0 <= age <= 100:
@@ -287,6 +306,14 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
     ctx = context(kb, place)
     rule = pick_rule(ctx, sex, age)
     options = path_options(kb, ctx, rule, age)
+    service_note = None
+    if path_id not in options and service in SERVICES:
+        matches = [pid for pid in options if branch_of(kb.paths[pid]) == service]
+        if matches:
+            path_id = matches[0]
+        else:
+            service_note = (f"The {SERVICES[service][1]} was not a likely path for someone like "
+                            "you, so this is the most likely one instead.")
     path_id = path_id if path_id in options else options[0]
     chosen = kb.paths[path_id]
     p = plan(kb, ctx, chosen, rule, age, sex)
@@ -408,8 +435,8 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
             names["workplace"] = nearest_workplace(kb, ctx, alt["workplace"])[0]["name"]
         return fill(alt["title"], names)
 
-    alternatives = [{"id": pid, "title": alt_title(pid), "short": kb.paths[pid]["short"]}
-                    for pid in options]
+    alternatives = [{"id": pid, "title": alt_title(pid), "short": kb.paths[pid]["short"],
+                     "branch": branch_of(kb.paths[pid])} for pid in options]
     if path_id == options[0]:
         why = " ".join(fill(rule["why"], base).split())
         if chosen.get("why"):
@@ -429,6 +456,7 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
         "path": {"id": path_id, "title": fill(path["title"], base) if not p["switched"]
                  else fill(chosen["title"], base) + ", then " + fill(path["title"], base),
                  "short": path["short"], "service": path["service"], "why": why,
+                 "branch": branch_of(chosen), "service_note": service_note,
                  "late_join": month_label(join) if late else None,
                  "records_hint": path.get("records_hint") or chosen.get("records_hint")},
         "alternatives": alternatives,
