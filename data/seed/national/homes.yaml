@@ -1,0 +1,9 @@
+# The home front: which chapters a reader at home sees, in date order, and the
+# chapters that close a story at home. "uk" is used everywhere an area does not
+# have its own (see data/seed/areas/*/homes.yaml). Chapters marked nations or
+# not_nations show only where they apply. Air raids near the reader's town are
+# added from raids.yaml.
+- id: uk
+  chapters: [uk_home_1939, uk_rationing, uk_ldv, ni_ldv, uk_blitz_1940, uk_clothes, uk_women_callup, ni_volunteers, uk_dday, uk_standdown]
+  ve: end_uk_ve
+  after: end_uk_after

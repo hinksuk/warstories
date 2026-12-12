@@ -7,33 +7,25 @@
 #   title  - only the file title was seen in search results; run
 #            `docker compose run --rm data verify-images` on a machine that can
 #            reach Wikimedia to confirm the file, its licence and description.
-# Captions only say what the file title or page says. Photos that are not of
-# Newport say so.
-- id: img_2nd_mons_bocholt
-  commons_file: "The British Army in North-west Europe 1944-45 BU2783 (cropped).jpg"
-  caption: Men of the 2nd Monmouthshire Regiment, 53rd (Welsh) Division, in Bocholt, Germany, 29 March 1945. A Nazi slogan is painted on the wall behind them.
-  date: 1945-03-29
-  credit: "Lt Handford, No. 5 Army Film & Photographic Unit. © IWM (BU 2783), public domain via Wikimedia Commons"
-  iwm_url: https://www.iwm.org.uk/collections/item/object/205207009
-  licence: Public domain (UK Crown copyright expired)
-  verified: page
+# Captions only say what the file title or page says. These photos are used
+# all over the UK, so captions say where a photo is not of a particular place.
 - id: img_searchlight
   commons_file: "The British Army in the United Kingdom 1939-45 H35912.jpg"
-  caption: A 150 cm searchlight projector of the kind used by Anti-Aircraft Command. Not identified as a Monmouthshire unit.
+  caption: A 150 cm searchlight projector of the kind used by Anti-Aircraft Command. Not identified as a particular unit.
   date: 1939-1945
   credit: "Lt Tanner, War Office official photographer. © IWM (H 35912), public domain via Wikimedia Commons"
   licence: Public domain (UK Crown copyright expired)
   verified: page
 - id: img_bomb_damage
   commons_file: "Bomb Damage in Birmingham, England, C 1940 D4146.jpg"
-  caption: A bombed factory in Birmingham, about 1940. Not Newport, but the same kind of damage that raids left in Newport.
+  caption: A bombed factory in Birmingham, about 1940. It stands for the kind of damage raids left in towns across Britain.
   date: c. 1940
   credit: "Ministry of Information Photo Division. © IWM (D 4146), public domain via Wikimedia Commons"
   licence: Public domain (UK Crown copyright expired)
   verified: page
 - id: img_rof_welfare
   commons_file: "Welfare Facilities at a Royal Ordnance Factory, Britain, 1943 D15544.jpg"
-  caption: Workers at a Royal Ordnance Factory in Britain, 1943. The factory is not named and is not known to be in Monmouthshire.
+  caption: Workers at a Royal Ordnance Factory in Britain, 1943. The factory is not named.
   date: 1943
   credit: "Ministry of Information Photo Division. © IWM (D 15544), public domain via Wikimedia Commons"
   licence: Public domain (UK Crown copyright expired)
@@ -47,21 +39,21 @@
   verified: title
 - id: img_home_guard
   commons_file: "The Home Guard 1939-45 H15191.jpg"
-  caption: The Home Guard, 1939-45. Not identified as a Newport unit.
+  caption: The Home Guard, 1939-45. Not identified as a particular unit.
   date: 1939-1945
   credit: "War Office official photographer. © IWM (H 15191), public domain via Wikimedia Commons"
   licence: Public domain (UK Crown copyright expired)
   verified: title
 - id: img_ve_day
   commons_file: "Ve Day Celebrations in London, England, UK, 8 May 1945 D24588.jpg"
-  caption: VE Day celebrations in London, 8 May 1945. Newport celebrated the same day.
+  caption: VE Day celebrations in London, 8 May 1945. Towns across the UK celebrated the same day.
   date: 1945-05-08
   credit: "Ministry of Information Photo Division. © IWM (D 24588), public domain via Wikimedia Commons"
   licence: Public domain (UK Crown copyright expired)
   verified: title
 - id: img_anti_gas
   commons_file: "Air Raid Precautions on the British Home Front- Anti-gas Instruction, c 1941 D3948.jpg"
-  caption: Anti-gas instruction on the British home front, about 1941. Not identified as Newport.
+  caption: Anti-gas instruction on the British home front, about 1941. Not identified as a particular town.
   date: c. 1941
   credit: "Ministry of Information Photo Division. © IWM (D 3948), public domain via Wikimedia Commons"
   licence: Public domain (UK Crown copyright expired)

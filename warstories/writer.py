@@ -21,10 +21,10 @@ from typing import Any, Callable
 log = logging.getLogger(__name__)
 
 MODEL = os.environ.get("STORY_MODEL") or "claude-opus-5-5"
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 SYSTEM = (
     "You rewrite one short chapter of a second-person historical story about the Second "
-    "World War in Monmouthshire, Wales. Keep it in the second person, plain and factual in "
+    "World War, set in the United Kingdom and wherever the war took the reader. Keep it in the second person, plain and factual in "
     "tone, 60 to 140 words, British spelling. Use only the facts in the chapter you are "
     "given: do not add any date, number, place, unit, person or event that is not in it, "
     "and do not drop the reader's age if it is given. Never name a real individual. Do not "

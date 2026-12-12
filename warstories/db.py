@@ -10,6 +10,8 @@ from typing import Any, Iterator
 
 from .kb import KB, validate
 
+# Knowledge-base parts kept whole as JSON in the settings table.
+SETTINGS = ("rules", "area_rules", "areas", "homes", "raids", "workplaces", "counties")
 SCHEMA = Path(__file__).resolve().parent.parent / "data" / "schema.sql"
 
 
@@ -47,8 +49,9 @@ def load_kb(conn: Any, kb: KB) -> dict[str, int]:
             for key, row in rows.items():
                 conn.execute(f"INSERT INTO {table} (id, data) VALUES (%s, %s)", (key, json.dumps(row)))
             counts[table] = len(rows)
-        conn.execute("INSERT INTO settings (id, data) VALUES ('rules', %s)", (json.dumps(kb.rules),))
-        conn.execute("INSERT INTO settings (id, data) VALUES ('pilot', %s)", (json.dumps(kb.pilot),))
+        for key in SETTINGS:
+            conn.execute("INSERT INTO settings (id, data) VALUES (%s, %s)",
+                         (key, json.dumps(getattr(kb, key))))
     counts["places"] = len(kb.places)
     return counts
 
@@ -59,20 +62,19 @@ def read_kb(conn: Any) -> KB:
 
     settings = table("settings")
     kb = KB(
-        pilot=settings["pilot"],
         places=table("places"),
         chapters=table("chapters"),
         paths=table("paths"),
-        rules=settings["rules"],
         images=table("images"),
         sources=table("sources"),
+        **{key: settings.get(key, {}) for key in SETTINGS},
     )
     kb.errors = validate(kb)
     return kb
 
 
 def nearest_place(conn: Any, lat: float, lon: float) -> tuple[str, float]:
-    """The pilot place nearest to a point, and its distance in km (PostGIS)."""
+    """The gazetteer town nearest to a point, and its distance in km (PostGIS)."""
     row = conn.execute(
         "SELECT id, ST_Distance(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography) / 1000 "
         "FROM places ORDER BY geom <-> ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography LIMIT 1",

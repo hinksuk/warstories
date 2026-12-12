@@ -1,0 +1,7 @@
+# Home-front chapters for towns in the Newport area, in date order. A reader is
+# at home for these until they join a service, or all war long on a home path.
+# ve and after close every story that ends at home.
+- id: newport
+  chapters: [home_1939, hf_1940, hf_1941, hf_1943, hf_1944]
+  ve: end_ve_newport
+  after: end_after

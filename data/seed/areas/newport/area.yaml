@@ -1,0 +1,7 @@
+# The Newport area: the pilot, covered in more depth than the national layer.
+# Towns in places.yaml belong to this area. Their stories use the area's own
+# rules (rules.yaml), home-front chapters (homes.yaml) and raids (raids.yaml),
+# on top of the national paths, outcomes and sources.
+name: Newport and the old county of Monmouthshire
+centre: newport
+home: newport

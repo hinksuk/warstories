@@ -1,0 +1,51 @@
+# The Newport area's own paths. A path is an ordered list of service chapters;
+# the home-front chapters and raids for the reader's town are merged in by date
+# (see warstories/story.py), so paths no longer list them.
+#
+# start: when the path begins. Someone too young at the start joins at
+# join_at_age (see rules.yaml): chapters ending before they join are dropped,
+# and late_join_chapter opens their service. Chapters may carry "until" so a
+# long chapter still shows for a late joiner.
+# home: until_join (default) means home-front chapters stop when they join;
+# all means they live at home all war long.
+# "@ve" and "@after" stand for the town's VE Day and afterwards chapters.
+- id: mons2
+  title: 2nd Battalion, Monmouthshire Regiment
+  short: Infantry, Normandy to Hamburg
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army_mons2
+  records_hint: Monmouthshire Regiment war diary
+  chapters: [m2_mobilise, m2_ulster, m2_kent, m2_normandy, m2_odon_falaise, m2_low_countries, m2_hertogenbosch, m2_ardennes, m2_reichswald, m2_bocholt, m2_aller, m2_hamburg, end_demob, "@after"]
+- id: mons3
+  title: 3rd Battalion, Monmouthshire Regiment
+  short: Infantry with the 11th Armoured Division
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army_mons3
+  records_hint: Monmouthshire Regiment war diary
+  chapters: [m3_mobilise, m3_armoured, m3_normandy, m3_bas_perrier, m3_antwerp, m3_broekhuizen, m3_rhine, m3_teutoburg, m3_after, end_demob, "@after"]
+- id: searchlight68
+  title: 68th (Monmouthshire Regiment) Searchlight Regiment
+  short: Searchlights in Anti-Aircraft Command, then garrison duty in Europe
+  service: Army (Royal Artillery from 1940)
+  start: 1939-09-01
+  late_join_chapter: callup_army_sl68
+  records_hint: 68th Searchlight Regiment war diary
+  chapters: [sl_1939, sl_1940, sl_1941, sl_1942, sl_1944_raids, sl_1944_garrison, end_demob, "@after"]
+- id: rof_newport
+  title: ROF Newport gun factory
+  short: War work at Newport's Royal Ordnance Factory
+  service: War work
+  start: 1940-11-07
+  home: all
+  late_join_chapter: start_work_rofn
+  chapters: [rofn_open, hg_1940, rofn_guns, "@ve", "@after"]
+- id: rof_glascoed
+  title: ROF Glascoed filling factory
+  short: Filling bombs for the RAF near Usk
+  service: War work
+  start: 1940-04-01
+  home: all
+  late_join_chapter: start_work_rofg
+  chapters: [rofg_open, rofg_raid, rofg_bombs, "@ve", "@after"]

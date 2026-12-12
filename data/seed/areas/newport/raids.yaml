@@ -1,0 +1,5 @@
+# Newport's two deadliest raids. They point at hand-written chapters (in
+# chapters.yaml) rather than having one built from figures. They are forks only
+# for towns in the Newport area within radius_km of the bombs.
+- {id: newport_1941_05_31, chapter: raid_1941_05_31, lat: 51.5842, lon: -2.9977, radius_km: 10}
+- {id: newport_1941_07_01, chapter: raid_1941_07_01, lat: 51.5842, lon: -2.9977, radius_km: 10}
