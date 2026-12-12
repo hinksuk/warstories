@@ -467,3 +467,103 @@
     Canterbury's turn, and 43 people were killed. Another raid that October
     killed 30 more. You are {age}.
   sources: [wp_baedeker, vob_1931]
+
+- id: leeds
+  title: The Leeds Blitz
+  event: the Leeds Blitz
+  date: 1941-03-14
+  date_label: 14 and 15 March 1941
+  place_name: Leeds
+  lat: 53.7997
+  lon: -1.5492
+  radius_km: 8
+  killed: 65
+  population: 482900
+  population_note: Leeds at the 1931 census
+  odds_note: >-
+    The source gives no count of the injured or the bombed out, so fate only
+    chooses between coming through and being killed.
+  deaths: Around 65 killed in the heaviest raid
+  text: >-
+    Leeds was raided nine times. The heaviest raid began just after 9 pm on
+    Friday 14 March 1941 with incendiaries, and high explosives followed. About
+    25 tons of bombs hit the Town Hall, the city museum, Leeds New station,
+    Kirkgate Market, the Central Post Office and the Quarry Hill flats, and
+    fell hardest on the city centre, Beeston, Bramley and Armley. Around 65
+    people were killed, about 100 houses were destroyed and 4,600 damaged. You
+    are {age}.
+  sources: [wp_leeds_blitz, vob_1931]
+
+- id: newcastle
+  title: The Newcastle Blitz
+  event: the bombing of Newcastle
+  date: 1941-09-01
+  date_label: 1940 to 1941
+  place_name: Newcastle upon Tyne
+  lat: 54.9783
+  lon: -1.6178
+  radius_km: 6
+  killed: 400
+  population: 283900
+  population_note: Newcastle upon Tyne at the 1931 census
+  odds_note: >-
+    The source gives no overall count of the injured or the bombed out, so fate
+    only chooses between coming through and being killed.
+  deaths: Close to 400 killed between July 1940 and December 1941
+  text: >-
+    Newcastle, its shipyards and the Tyne were bombed from July 1940. The worst
+    raid, on 1 September 1941, hit the New Bridge Street goods station: 50
+    people were killed, 71 seriously injured and 140 slightly injured, and over
+    a thousand were left homeless. Close to 400 people were killed by the end
+    of 1941, and smaller "tip and run" raids went on for two more years. You are
+    {age}.
+  sources: [wp_newcastle_blitz, vob_1931]
+
+- id: sunderland
+  title: The Sunderland Blitz
+  event: the bombing of Sunderland
+  date: 1943-05-14
+  date_label: 1940 to 1943
+  place_name: Sunderland
+  lat: 54.9069
+  lon: -1.3838
+  radius_km: 6
+  killed: 273
+  injured: 838
+  population: 186800
+  population_note: Sunderland at the 1931 census
+  odds_note: >-
+    The source gives no count of the bombed out, so fate never picks it.
+  deaths: 273 civilians killed and 838 injured
+  text: >-
+    Sunderland, with its shipyards, was bombed from 21 June 1940 to 24 May
+    1943. The worst raids came on 14 and 24 May 1943, when 152 people were
+    killed and 512 injured. In all 273 civilians were killed and 838 injured,
+    about 1,000 buildings were destroyed, and an estimated nine in ten of the
+    town's buildings were damaged. You are {age}.
+  sources: [wp_sunderland_blitz, vob_1931]
+
+- id: edinburgh
+  title: Bombs on Edinburgh and Leith
+  event: the bombing of Edinburgh and Leith
+  date: 1940-07-18
+  date_label: 1940 to 1942
+  place_name: Leith
+  lat: 55.9755
+  lon: -3.1715
+  radius_km: 7
+  killed: 21
+  injured: 210
+  population: 438998
+  population_note: Edinburgh, including Leith, at the 1931 census
+  odds_note: >-
+    The source gives no count of the bombed out, so fate never picks it.
+  deaths: 21 civilians killed and about 210 injured
+  text: >-
+    Edinburgh escaped the great raids that fell on other cities, but bombs
+    still fell, most often on Leith and its docks. The worst came on 18 July
+    1940, when 7 people were killed in George Street, North Leith. On 7 April
+    1941 another raid on North Leith killed 3 and injured 118. The last fatal
+    bombing, in August 1942, killed 2 people in Craigentinny. In all 21
+    civilians were killed by bombs and about 210 injured. You are {age}.
+  sources: [threadinburgh_raids, hansard_scot_1931]

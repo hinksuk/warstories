@@ -68,6 +68,36 @@
   licence: CC BY-SA 4.0
   checked: 2026-12-12
 
+- id: wp_leeds_blitz
+  title: Leeds Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Leeds_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_newcastle_blitz
+  title: Newcastle Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Newcastle_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_sunderland_blitz
+  title: Sunderland Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Sunderland_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: threadinburgh_raids
+  title: "Threadinburgh: the air raids on Edinburgh and Leith during WW2 and the civilian loss of life they caused"
+  url: https://threadinburgh.scot/2022/11/14/the-thread-about-the-air-raids-on-edinburgh-and-leith-during-ww2-and-the-civilian-loss-of-life-they-caused/
+  licence: Facts only (© Andy Arthur; no text copied)
+  checked: 2026-12-12
+
+- id: hansard_scot_1931
+  title: Hansard, 9 June 1931, Census of Scotland provisional figures
+  url: https://api.parliament.uk/historic-hansard/written-answers/1931/jun/09/provisional-figukes-scotland
+  licence: Open Parliament Licence
+  checked: 2026-12-12
+
 - id: wp_hull_blitz
   title: Hull Blitz (Wikipedia)
   url: https://en.wikipedia.org/wiki/Hull_Blitz

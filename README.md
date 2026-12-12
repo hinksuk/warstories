@@ -231,9 +231,8 @@ reads the YAML directly. For the map in this mode, put Leaflet in `vendor/leafle
   Far East (except the 18th Division), Burma and Kohima are not covered yet.
 - Some division chapters have no casualty figure for a battle; their odds are labelled
   estimates. The 56th (London) Division has no published figures in the sources used.
-- Air raids cover the 23 heaviest raids or blitzes. Towns such as Leeds, Edinburgh,
-  Newcastle, Sunderland, Middlesbrough, Great Yarmouth, Lowestoft and Dover still need
-  raid data.
+- Air raids cover 27 raids or blitzes. Towns such as Middlesbrough, Great Yarmouth,
+  Lowestoft, Dover and Aberdeen still need raid data.
 - War work uses the nearest Royal Ordnance Factory, coalfield or shipyard. Private
   aircraft, vehicle and engineering factories, which employed far more people, are not
   in the data yet.
