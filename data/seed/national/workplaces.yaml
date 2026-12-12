@@ -1,0 +1,69 @@
+# Places of war work and mining, for paths with a "workplace" list of kinds.
+# A path's chapters marked at_work use the workplace nearest the reader's town
+# (in Northern Ireland, the nearest one there; elsewhere, the nearest in Great
+# Britain). Coordinates are approximate.
+# Royal Ordnance Factories and their kinds come from the Wikipedia list; the
+# list gives no opening dates, so chapters do not say when each one opened.
+
+- {id: rof_aycliffe, name: ROF Aycliffe, place_name: "Aycliffe, County Durham", lat: 54.62, lon: -1.57, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_bishopton, name: ROF Bishopton, place_name: "Bishopton, Renfrewshire", lat: 55.9, lon: -4.5, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_blackpole, name: ROF Blackpole, place_name: "Worcester", lat: 52.21, lon: -2.2, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_bridgend, name: ROF Bridgend, place_name: "Bridgend, Glamorgan", lat: 51.51, lon: -3.55, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_bridgwater, name: ROF Bridgwater, place_name: "near Bridgwater, Somerset", lat: 51.16, lon: -2.99, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_burghfield, name: ROF Burghfield, place_name: "Burghfield, Berkshire", lat: 51.41, lon: -1.05, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_cardiff, name: ROF Cardiff, place_name: "Llanishen, Cardiff", lat: 51.53, lon: -3.18, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_chorley, name: ROF Chorley, place_name: "Euxton, near Chorley, Lancashire", lat: 53.67, lon: -2.66, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_dalmuir, name: ROF Dalmuir, place_name: "Dalmuir, Clydebank", lat: 55.91, lon: -4.43, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_drigg, name: ROF Drigg, place_name: "Drigg, Cumberland", lat: 54.38, lon: -3.46, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_elstow, name: ROF Elstow, place_name: "Elstow, near Bedford", lat: 52.1, lon: -0.47, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_fazakerley, name: ROF Fazakerley, place_name: "Fazakerley, Liverpool", lat: 53.47, lon: -2.94, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_featherstone, name: ROF Featherstone, place_name: "Featherstone, near Wolverhampton", lat: 52.65, lon: -2.1, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_glascoed_w, name: ROF Glascoed, place_name: "Glascoed, near Usk, Monmouthshire", lat: 51.709, lon: -2.943, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_irvine, name: ROF Irvine, place_name: "Irvine, Ayrshire", lat: 55.61, lon: -4.67, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_kirkby, name: ROF Kirkby, place_name: "Kirkby, near Liverpool", lat: 53.48, lon: -2.89, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_leeds, name: ROF Leeds, place_name: "Barnbow, Leeds", lat: 53.81, lon: -1.4, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_maltby, name: ROF Maltby, place_name: "Maltby, near Rotherham", lat: 53.42, lon: -1.2, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_newport_w, name: ROF Newport, place_name: "Newport, Monmouthshire", lat: 51.575, lon: -2.975, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_nottingham, name: ROF Nottingham, place_name: "Nottingham", lat: 52.94, lon: -1.17, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_patricroft, name: ROF Patricroft, place_name: "Patricroft, Eccles, Lancashire", lat: 53.48, lon: -2.36, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_pembrey, name: ROF Pembrey, place_name: "Pembrey, Carmarthenshire", lat: 51.68, lon: -4.28, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_poole, name: ROF Poole, place_name: "Poole, Dorset", lat: 50.73, lon: -1.97, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_queniborough, name: ROF Queniborough, place_name: "Queniborough, Leicestershire", lat: 52.7, lon: -1.02, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_radway_green, name: ROF Radway Green, place_name: "Radway Green, near Alsager, Cheshire", lat: 53.08, lon: -2.33, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_ranskill, name: ROF Ranskill, place_name: "Ranskill, Nottinghamshire", lat: 53.38, lon: -1.0, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_risley, name: ROF Risley, place_name: "Risley, near Warrington", lat: 53.43, lon: -2.53, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_rotherwas, name: ROF Rotherwas, place_name: "Rotherwas, near Hereford", lat: 52.03, lon: -2.7, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_ruddington, name: ROF Ruddington, place_name: "Ruddington, Nottinghamshire", lat: 52.89, lon: -1.15, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_sellafield, name: ROF Sellafield, place_name: "Sellafield, Cumberland", lat: 54.42, lon: -3.5, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rof_southall, name: ROF Southall, place_name: "Southall, Middlesex", lat: 51.51, lon: -0.37, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_spennymoor, name: ROF Spennymoor, place_name: "Spennymoor, County Durham", lat: 54.7, lon: -1.6, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_steeton, name: ROF Steeton, place_name: "Steeton, near Keighley", lat: 53.9, lon: -1.95, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rof_swynnerton, name: ROF Swynnerton, place_name: "Swynnerton, Staffordshire", lat: 52.92, lon: -2.22, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_theale, name: ROF Theale, place_name: "Theale, Berkshire", lat: 51.43, lon: -1.08, kind: engineering, what: "an engineering factory making guns and other weapons", sources: [wp_rof_list]}
+- {id: rof_thorp_arch, name: ROF Thorp Arch, place_name: "Thorp Arch, near Wetherby", lat: 53.91, lon: -1.33, kind: filling, what: "a filling factory, where shells, bombs and other munitions were filled with explosive", sources: [wp_rof_list]}
+- {id: rof_wrexham, name: ROF Wrexham, place_name: "Wrexham, Denbighshire", lat: 53.05, lon: -2.95, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- {id: rsaf_enfield, name: Royal Small Arms Factory, Enfield, place_name: "Enfield, Middlesex", lat: 51.68, lon: -0.02, kind: small_arms, what: "a small arms factory, making rifles or small arms ammunition", sources: [wp_rof_list]}
+- {id: rpm_waltham, name: Royal Powder Mill, Waltham Abbey, place_name: "Waltham Abbey, Essex", lat: 51.69, lon: 0.0, kind: explosives, what: "an explosives factory, making the explosives that went into shells and bombs", sources: [wp_rof_list]}
+- id: harland_wolff
+  name: Harland & Wolff
+  place_name: Queen's Island, Belfast
+  lat: 54.61
+  lon: -5.91
+  kind: shipyard
+  nation: northern_ireland
+  what: >-
+    the shipyard, which built and repaired aircraft carriers and warships as
+    well as merchant ships, and employed around 35,000 people at its peak
+  sources: [wp_belfast, iwm_ni]
+# Coalfields, for the Bevin Boys and miners' paths.
+- {id: coal_south_wales, name: the South Wales coalfield, place_name: "the South Wales valleys", lat: 51.65, lon: -3.48, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_north_wales, name: the North Wales coalfield, place_name: "near Wrexham", lat: 53.05, lon: -3.02, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_durham, name: the Durham coalfield, place_name: "County Durham", lat: 54.78, lon: -1.57, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_northumberland, name: the Northumberland coalfield, place_name: "near Ashington, Northumberland", lat: 55.18, lon: -1.57, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_yorkshire, name: the Yorkshire coalfield, place_name: "near Barnsley, Yorkshire", lat: 53.55, lon: -1.48, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_east_midlands, name: the East Midlands coalfield, place_name: "near Mansfield, Nottinghamshire", lat: 53.14, lon: -1.2, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_west_midlands, name: the West Midlands coalfield, place_name: "near Cannock, Staffordshire", lat: 52.69, lon: -2.03, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_lancashire, name: the Lancashire coalfield, place_name: "near Wigan, Lancashire", lat: 53.55, lon: -2.63, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_cumbria, name: the Cumberland coalfield, place_name: "near Whitehaven, Cumberland", lat: 54.55, lon: -3.59, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_scotland, name: the Scottish coalfield, place_name: "the Central Belt of Scotland", lat: 55.78, lon: -4.04, kind: colliery, what: "a coal mine", sources: [wp_coal]}
+- {id: coal_kent, name: the Kent coalfield, place_name: "near Aylesham, Kent", lat: 51.22, lon: 1.2, kind: colliery, what: "a coal mine", sources: [wp_coal]}

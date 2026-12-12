@@ -1,0 +1,264 @@
+# Chapters for the RAF, the Royal Navy, the women's services, the Women's Land
+# Army and the Bevin Boys. Dates written "join" or "join+N" (months) follow the
+# reader's own joining date, because these services took people all war long.
+# Placeholders: see home.yaml.
+
+# ------------------------------------------------------ RAF Bomber Command
+- id: raf_join
+  title: Volunteering to fly
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month}, aged {age}, you volunteered for aircrew in the Royal Air
+    Force. Every man who flew with Bomber Command was a volunteer: about 125,000
+    of them served in its crews during the war.
+  sources: [wp_bomber]
+
+- id: raf_training
+  title: Training
+  date: join+3
+  date_label: After you joined
+  place_name: Britain
+  lat: 52.90
+  lon: -0.60
+  text: >-
+    Training took many months, at flying schools in Britain and across the
+    Commonwealth, and then at an operational training unit where crews came
+    together. It was dangerous in itself: 5,327 Bomber Command men were killed
+    in training, and on some courses a quarter of the men died before they
+    reached a squadron. You are {age}.
+  sources: [wp_bomber]
+
+- id: raf_ops
+  title: Operations
+  date: join+15
+  latest: 1945-04-25
+  instead: raf_too_late
+  date_label: On a squadron
+  place_name: Lincolnshire
+  lat: 53.23
+  lon: -0.30
+  text: >-
+    You joined a bomber squadron, flying from an airfield in the east of England
+    to bomb targets in Germany and occupied Europe, mostly by night. A tour was
+    usually 30 operations. You are {age}.
+  sources: [wp_bomber]
+  fork:
+    kind: battle
+    event: the bombing campaign
+    remembered: >-
+      The Bomber Command dead with no known grave are named on the Runnymede
+      Air Forces Memorial. The Bomber Command Memorial in Green Park, London,
+      remembers all 55,573 of them.
+    deaths: 55,573 Bomber Command aircrew killed
+    odds_basis: >-
+      Command-wide odds: of about 125,000 aircrew, 55,573 were killed (44 in
+      every 100), 8,403 were wounded and 9,838 became prisoners of war.
+    odds_source: [wp_bomber]
+    odds: {survived: 0.4095, wounded: 0.0672, prisoner: 0.0787, killed: 0.4446}
+
+- id: raf_too_late
+  title: Still training
+  date: 1945-05-08
+  date_label: May 1945
+  place_name: Britain
+  lat: 52.90
+  lon: -0.60
+  text: >-
+    You were still training, or waiting for a squadron, when the war in Europe
+    ended on 8 May 1945. Bomber Command's last big raids were flown in late
+    April. You are {age}.
+  sources: [wp_bomber, wp_ve]
+
+# -------------------------------------------------------------- Royal Navy
+- id: rn_join
+  title: Joining the Navy
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month}, aged {age}, you joined the Royal Navy. Over 800,000 people
+    served in it during the war.
+  sources: [cwgc_rn]
+
+- id: rn_atlantic
+  title: The Battle of the Atlantic
+  date: join+4
+  date_label: At sea
+  place_name: North Atlantic
+  lat: 55.00
+  lon: -25.00
+  text: >-
+    After training you went to sea, escorting convoys of 30 to 70 merchant ships
+    across the Atlantic against German U-boats and aircraft. The Battle of the
+    Atlantic lasted from the first day of the war to the last: 3,500 merchant
+    ships and 175 warships were sunk. You are {age}.
+  sources: [wp_atlantic]
+  fork:
+    kind: battle
+    event: the war at sea
+    remembered: >-
+      Sailors lost at sea with no grave but the sea are named on the naval
+      memorials at Portsmouth, Plymouth and Chatham.
+    deaths: 63,787 Royal Navy dead
+    odds_basis: >-
+      Service-wide odds: 63,787 Royal Navy men and women died out of over
+      800,000 who served. The sources give no count of wounded or prisoners, so
+      fate only chooses between surviving and being killed.
+    odds_source: [nh_rn_cas, cwgc_rn]
+    odds: {survived: 0.9203, wounded: 0, prisoner: 0, killed: 0.0797}
+
+- id: rn_dday
+  title: D-Day
+  date: 1944-06-06
+  date_label: 6 June 1944
+  place_name: off the Normandy beaches
+  lat: 49.45
+  lon: -0.60
+  text: >-
+    On 6 June 1944 6,939 vessels, 1,213 of them warships, carried and covered
+    the invasion of Normandy. Most of the warships were British. You are
+    {age}.
+  sources: [wp_normandy]
+
+# -------------------------------------------------------------------- WAAF
+- id: waaf_join
+  title: Joining the WAAF
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month}, aged {age}, you joined the Women's Auxiliary Air Force. It
+    had been formed on 28 June 1939 with fewer than 2,000 women; by 1943 it had
+    over 180,000.
+  sources: [wp_waaf]
+
+- id: waaf_work
+  title: On an RAF station
+  date: join+2
+  date_label: The war years
+  place_name: an RAF station
+  lat: 51.40
+  lon: 0.15
+  text: >-
+    You worked on an RAF station. WAAFs plotted aircraft in operations rooms,
+    worked the radar stations, flew barrage balloons, packed parachutes,
+    serviced aircraft and did many other jobs that freed men to fly and fight.
+    They did not fly in combat. You are {age}.
+  sources: [wp_waaf]
+
+# -------------------------------------------------------------------- WRNS
+- id: wrns_join
+  title: Joining the Wrens
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month}, aged {age}, you joined the Women's Royal Naval Service:
+    "Join the Wrens and free a man for the Fleet". Revived in 1939, it had
+    75,000 women by 1944.
+  sources: [wp_wrns]
+
+- id: wrns_work
+  title: At a naval base
+  date: join+2
+  date_label: The war years
+  place_name: a naval base
+  lat: 50.80
+  lon: -1.10
+  text: >-
+    You worked at a naval base ashore. Wrens were cooks, clerks, wireless
+    telegraphists, radar plotters, weather forecasters and boat crews, and
+    hundreds ran the code-breaking machines at Bletchley Park. 102 Wrens were
+    killed in the war. You are {age}.
+  sources: [wp_wrns]
+
+# ----------------------------------------------------- Women's Land Army
+- id: wla_join
+  title: The Land Army
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month}, aged {age}, you joined the Women's Land Army, restarted in
+    July 1939 to grow more of the country's food at home. By 1944 it had over
+    80,000 members.
+  sources: [wp_wla]
+
+- id: wla_work
+  title: On the farm
+  date: join+1
+  date_label: The war years
+  place_name: a farm near {town}
+  at_home: true
+  text: >-
+    You were sent to a farm, milking, ploughing and harvesting, usually living on the farm or in a hostel. From 1942 some Land Girls worked
+    in the Women's Timber Corps instead, felling trees: the "Lumber Jills". You
+    are {age}.
+  sources: [wp_wla]
+
+- id: end_wla
+  title: The end of the Land Army
+  date: 1950-11-30
+  date_label: 1950
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    Food was still short after the war, and the Land Army carried on until it
+    was disbanded on 30 November 1950.
+  sources: [wp_wla]
+
+# -------------------------------------------------------------- Bevin Boys
+- id: bb_ballot
+  title: The ballot
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    The pits were short of men. From 14 December 1943 a ballot picked one in
+    ten young men called up, by the last digit of their registration number,
+    to work in the coal mines instead of the forces. In {join_month} your number
+    came up. Nearly 48,000 young men became "Bevin Boys", named after Ernest
+    Bevin, the Minister of Labour. You are {age}.
+  sources: [wp_bevin]
+
+- id: bb_training
+  title: Training
+  date: join+1
+  date_label: Six weeks
+  place_name: "{workplace}"
+  at_work: true
+  text: >-
+    You were sent to {workplace} for six weeks' training: four weeks in a
+    classroom and two at the colliery.{workplace_far}
+  sources: [wp_bevin]
+
+- id: bb_pit
+  title: Underground
+  date: join+3
+  date_label: Down the pit
+  place_name: "{workplace}"
+  at_work: true
+  text: >-
+    You worked underground for four weeks under supervision, then on your own.
+    Bevin Boys did not wear a uniform or badge, and some were stopped and asked
+    why they were not in the forces. You are {age}.
+  sources: [wp_bevin]
+
+- id: end_bevin
+  title: Released
+  date: 1948-03-01
+  date_label: 1945 to 1948
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    The last ballot was held in May 1945, but Bevin Boys stayed in the pits
+    after the war. The last of them were released in 1948.
+  sources: [wp_bevin]

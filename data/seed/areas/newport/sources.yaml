@@ -1,13 +1,8 @@
-# Every source a chapter can cite. Facts in chapters.yaml point at these ids.
-# "checked" is the date the page was read for this knowledge base.
+# Sources used only by the Newport area. National sources are in
+# data/seed/national/sources.yaml.
 - id: wp_mons
   title: Monmouthshire Regiment (Wikipedia)
   url: https://en.wikipedia.org/wiki/Monmouthshire_Regiment
-  licence: CC BY-SA 4.0
-  checked: 2026-12-11
-- id: wp_53div
-  title: 53rd (Welsh) Infantry Division (Wikipedia)
-  url: https://en.wikipedia.org/wiki/53rd_(Welsh)_Infantry_Division
   licence: CC BY-SA 4.0
   checked: 2026-12-11
 - id: wp_11armd
@@ -20,21 +15,6 @@
   url: https://en.wikipedia.org/wiki/68th_(Monmouthshire_Regiment)_Searchlight_Regiment,_Royal_Artillery
   licence: CC BY-SA 4.0
   checked: 2026-12-11
-- id: wp_greenline
-  title: Second Battle of the Odon (Wikipedia)
-  url: https://en.wikipedia.org/wiki/Operation_Greenline
-  licence: CC BY-SA 4.0
-  checked: 2026-12-11
-- id: wp_bluecoat
-  title: Operation Bluecoat (Wikipedia)
-  url: https://en.wikipedia.org/wiki/Operation_Bluecoat
-  licence: CC BY-SA 4.0
-  checked: 2026-12-11
-- id: wp_veritable
-  title: Operation Veritable (Wikipedia)
-  url: https://en.wikipedia.org/wiki/Operation_Veritable
-  licence: CC BY-SA 4.0
-  checked: 2026-12-11
 - id: wp_rofn
   title: ROF Newport (Wikipedia)
   url: https://en.wikipedia.org/wiki/ROF_Newport
@@ -43,16 +23,6 @@
 - id: wp_rofg
   title: ROF Glascoed (Wikipedia)
   url: https://en.wikipedia.org/wiki/ROF_Glascoed
-  licence: CC BY-SA 4.0
-  checked: 2026-12-11
-- id: wp_ats
-  title: Auxiliary Territorial Service (Wikipedia)
-  url: https://en.wikipedia.org/wiki/Auxiliary_Territorial_Service
-  licence: CC BY-SA 4.0
-  checked: 2026-12-11
-- id: wp_nsa1939
-  title: National Service (Armed Forces) Act 1939 (Wikipedia)
-  url: https://en.wikipedia.org/wiki/National_Service_(Armed_Forces)_Act_1939
   licence: CC BY-SA 4.0
   checked: 2026-12-11
 - id: npast
@@ -68,11 +38,6 @@
 - id: vob_newport
   title: Vision of Britain, Newport County Borough total population
   url: https://www.visionofbritain.org.uk/unit/10287960/cube/TOT_POP
-  licence: Facts only
-  checked: 2026-12-11
-- id: bmh_infdiv
-  title: British Military History, War Establishment of the Infantry Division 1944-45 (PDF)
-  url: https://www.britishmilitaryhistory.co.uk/wp-content/uploads/sites/124/2017/10/War-Establishment-The-Infantry-Division-1944-1945.pdf
   licence: Facts only
   checked: 2026-12-11
 - id: iwm_bu2783

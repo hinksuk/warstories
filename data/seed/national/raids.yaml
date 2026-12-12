@@ -1,0 +1,469 @@
+# Air raids that are forks in the story for anyone at home within radius_km of
+# the point given. The loader builds each raid's chapter and its odds:
+#   killed, injured, bombed_out (made homeless): counts from the sources; leave
+#   one out when no count was found, and fate then never picks that outcome
+#   population: the people at risk, with population_note saying what it counts
+# Odds are area-wide: deaths / population, and so on. odds_note adds caveats.
+# "deaths" is the short line shown on the fork card.
+# Figures checked against the cited pages on 12 December 2026.
+
+- id: london_blitz
+  title: The Blitz on London
+  event: the Blitz on London
+  date: 1940-09-07
+  date_label: September 1940 to May 1941
+  place_name: London
+  lat: 51.5074
+  lon: -0.1278
+  radius_km: 25
+  killed: 28556
+  injured: 25578
+  population: 4405500
+  population_note: the County of London at the 1931 census
+  odds_note: >-
+    The deaths include some boroughs outside the County of London, so these
+    odds are on the high side.
+  deaths: 28,556 killed and 25,578 wounded in London through the Blitz
+  text: >-
+    From 7 September 1940 to May 1941 London was bombed again and again, most
+    often at night. The worst single raid, on 10 May 1941, killed 1,436 people
+    and destroyed about 11,000 houses. Through the Blitz 28,556 people in London
+    were killed and 25,578 wounded. You are {age}.
+  sources: [wp_blitz, wp_blitz_list, vob_1931]
+
+- id: london_v1
+  title: Flying bombs
+  event: the flying bombs on London
+  date: 1944-06-13
+  date_label: June 1944 to March 1945
+  place_name: London
+  lat: 51.5074
+  lon: -0.1278
+  radius_km: 25
+  killed: 6184
+  injured: 17981
+  population: 4405500
+  population_note: the County of London at the 1931 census
+  odds_note: >-
+    The figures cover the whole London civil defence region, which is bigger
+    than the County of London, so these odds are on the high side. The injured
+    are the seriously injured only.
+  deaths: 6,184 killed and 17,981 seriously injured in the London region
+  text: >-
+    From 13 June 1944 the Germans launched V-1 flying bombs at London, and 2,419
+    of them reached the London region before the last one fell on 28 March 1945.
+    They killed 6,184 people and seriously injured 17,981. You are {age}.
+  sources: [wp_v1, vob_1931]
+
+- id: coventry
+  title: The Coventry raid
+  event: the Coventry raid of 14 November 1940
+  date: 1940-11-14
+  date_label: 14 November 1940
+  place_name: Coventry
+  lat: 52.4068
+  lon: -1.5197
+  radius_km: 8
+  killed: 568
+  injured: 1256
+  population: 238000
+  population_note: Coventry at the start of the war
+  deaths: About 568 killed, 863 badly injured and 393 slightly injured
+  text: >-
+    On the night of 14 November 1940 German bombers attacked Coventry for
+    hours, dropping about 50 parachute mines among their bombs. An estimated
+    568 people were killed, 863 badly injured and 393 more slightly hurt, more
+    than 4,300 homes were destroyed in one night, and the cathedral was all but
+    destroyed. By the last raid, in August 1942, 1,236 people had been killed
+    in air raids on Coventry. You are {age}.
+  sources: [wp_coventry_blitz, wp_blitz_list]
+
+- id: birmingham
+  title: The Birmingham Blitz
+  event: the bombing of Birmingham
+  date: 1940-11-19
+  date_label: August 1940 to April 1943
+  place_name: Birmingham
+  lat: 52.4862
+  lon: -1.8904
+  radius_km: 12
+  killed: 2241
+  injured: 6692
+  population: 1004300
+  population_note: Birmingham at the 1931 census
+  deaths: 2,241 killed, 3,010 seriously injured and 3,682 slightly injured
+  text: >-
+    Birmingham was bombed from August 1940 to April 1943. The worst raid came in
+    November 1940 and killed 450 people. In all 2,241 people were killed, 3,010
+    seriously injured and 3,682 slightly hurt, and 12,391 houses and 302
+    factories were destroyed. You are {age}.
+  sources: [wp_birmingham_blitz, wp_blitz, vob_1931]
+
+- id: merseyside
+  title: The Merseyside Blitz
+  event: the bombing of Merseyside
+  date: 1941-05-01
+  date_label: 1940 to May 1941
+  place_name: Liverpool
+  lat: 53.4084
+  lon: -2.9916
+  radius_km: 12
+  killed: 3899
+  bombed_out: 70000
+  population: 1178780
+  population_note: Liverpool, Birkenhead, Bootle and Wallasey together at the 1931 census
+  deaths: 2,716 killed in Liverpool, 442 in Birkenhead, 409 in Bootle and 332 in Wallasey
+  text: >-
+    Liverpool, Birkenhead, Bootle and Wallasey were bombed again and again. On
+    28 November 1940 a parachute mine killed 164 people sheltering in a school
+    basement in Edge Hill. The worst week came at the start of May 1941, when
+    1,741 people were killed. By the end, bombs had killed 2,716 people in
+    Liverpool, 442 in Birkenhead, 409 in Bootle and 332 in Wallasey. Over 6,500
+    homes were destroyed and about 70,000 people were left homeless. You are
+    {age}.
+  sources: [wp_liverpool_blitz, wp_blitz_list, vob_1931]
+
+- id: manchester
+  title: The Christmas Blitz
+  event: the Manchester Christmas Blitz
+  date: 1940-12-22
+  date_label: 22 and 23 December 1940
+  place_name: Manchester
+  lat: 53.4808
+  lon: -2.2426
+  radius_km: 10
+  killed: 972
+  injured: 2910
+  population: 1046760
+  population_note: Manchester, Salford and Stretford together at the 1931 census
+  deaths: An estimated 684 killed in Manchester, more than 215 in Salford and 73 in Stretford
+  text: >-
+    On the nights of 22 and 23 December 1940 Manchester and Salford were bombed.
+    An estimated 684 people were killed in Manchester, more than 215 in Salford
+    and 73 in Stretford, and more than 2,900 were injured. In Salford alone more
+    than 8,000 homes were damaged or destroyed. You are {age}.
+  sources: [wp_manchester_blitz, vob_1931]
+
+- id: sheffield
+  title: The Sheffield Blitz
+  event: the Sheffield Blitz
+  date: 1940-12-12
+  date_label: 12 and 15 December 1940
+  place_name: Sheffield
+  lat: 53.3811
+  lon: -1.4701
+  radius_km: 10
+  killed: 660
+  injured: 1500
+  bombed_out: 40000
+  population: 560000
+  population_note: Sheffield in 1940
+  deaths: Over 660 killed, 1,500 injured and 40,000 made homeless
+  text: >-
+    Sheffield's heaviest bombing came on the nights of 12 and 15 December 1940.
+    Over 660 people were killed, 1,500 injured and 40,000 made homeless. About
+    3,000 houses were destroyed and 78,000 homes were damaged. You are {age}.
+  sources: [wp_sheffield_blitz]
+
+- id: hull
+  title: The Hull Blitz
+  event: the bombing of Hull
+  date: 1941-05-07
+  date_label: 1940 to 1945
+  place_name: Kingston upon Hull
+  lat: 53.7676
+  lon: -0.3274
+  radius_km: 8
+  killed: 1200
+  injured: 3000
+  bombed_out: 152000
+  population: 320000
+  population_note: Hull at the start of the war
+  odds_note: >-
+    The figures cover the whole war, and the homeless count includes people
+    bombed out for a short time.
+  deaths: Almost 1,200 killed and about 3,000 injured over the war
+  text: >-
+    Hull, on the east coast, was the most severely damaged British city or town
+    of the war: 95 in every 100 houses were damaged. The worst nights were 7 and
+    8 May 1941, when just under 400 people were killed. Over the war almost
+    1,200 people died in air raids on Hull, about 3,000 were injured, and some
+    152,000 were made homeless at one time or another. You are {age}.
+  sources: [wp_hull_blitz, wp_blitz_list]
+
+- id: bristol
+  title: The Bristol Blitz
+  event: the bombing of Bristol
+  date: 1940-11-24
+  date_label: November 1940 to April 1941
+  place_name: Bristol
+  lat: 51.4545
+  lon: -2.5879
+  radius_km: 10
+  killed: 1299
+  injured: 1303
+  population: 399400
+  population_note: Bristol at the 1931 census
+  odds_note: The injured are the seriously injured only.
+  deaths: 1,299 killed and 1,303 seriously injured
+  text: >-
+    Bristol was hit by six major raids between November 1940 and April 1941. The
+    first, on 24 November 1940, killed 207 people. In all 1,299 people were
+    killed and 1,303 seriously injured, and 697 more were rescued alive from the
+    rubble. You are {age}.
+  sources: [wp_bristol_blitz, vob_1931]
+
+- id: plymouth
+  title: The Plymouth Blitz
+  event: the bombing of Plymouth
+  date: 1941-03-20
+  date_label: 1940 to 1944
+  place_name: Plymouth
+  lat: 50.3755
+  lon: -4.1427
+  radius_km: 8
+  killed: 1174
+  injured: 4448
+  population: 220000
+  population_note: Plymouth at the outbreak of war
+  deaths: At least 1,174 civilians killed and 4,448 injured in 59 raids
+  text: >-
+    Plymouth was bombed 59 times. The two raids of 20 and 21 March 1941 killed
+    336 people, and more heavy raids followed in late April; on 22 April a
+    direct hit on a shelter in Portland Square killed at least 71. In all at
+    least 1,174 civilians were killed and 4,448 injured, and some 3,754 houses
+    were destroyed. You are {age}.
+  sources: [wp_plymouth_blitz]
+
+- id: portsmouth
+  title: The Portsmouth Blitz
+  event: the bombing of Portsmouth
+  date: 1941-01-10
+  date_label: 1940 to 1944
+  place_name: Portsmouth
+  lat: 50.8198
+  lon: -1.0880
+  radius_km: 8
+  killed: 930
+  injured: 1216
+  population: 249300
+  population_note: Portsmouth at the 1931 census
+  deaths: 930 killed and 1,216 injured
+  text: >-
+    Portsmouth's night raids began on 24 August 1940, and the first night alone
+    damaged over 80,000 homes. On 10 January 1941 a raid partly destroyed the
+    Guildhall and killed 172 people. In all 930 people were killed and 1,216
+    injured. You are {age}.
+  sources: [wp_portsmouth_blitz, vob_1931]
+
+- id: southampton
+  title: The Southampton Blitz
+  event: the bombing of Southampton
+  date: 1940-11-30
+  date_label: 1940 to 1944
+  place_name: Southampton
+  lat: 50.9097
+  lon: -1.4044
+  radius_km: 8
+  killed: 631
+  injured: 1877
+  population: 175600
+  population_note: Southampton at the 1931 census
+  deaths: 631 killed, 898 seriously and 979 less seriously injured
+  text: >-
+    Southampton suffered 57 raids. In September 1940 bombs on the Supermarine
+    works at Woolston killed 110 people, and on 30 November 1940 about 800
+    bombs killed 137, 96 of them in air raid shelters. In all 631 people died,
+    and the town lost an eighth of its houses, a bigger share than any other UK
+    city. You are {age}.
+  sources: [wp_southampton_blitz, vob_1931]
+
+- id: cardiff
+  title: The Cardiff raid
+  event: the Cardiff raid of 2 January 1941
+  date: 1941-01-02
+  date_label: 2 January 1941
+  place_name: Cardiff
+  lat: 51.4816
+  lon: -3.1791
+  radius_km: 8
+  killed: 165
+  injured: 427
+  population: 223200
+  population_note: Cardiff at the 1931 census
+  deaths: 165 killed and 427 injured
+  text: >-
+    On the night of 2 January 1941 Cardiff had its worst raid of the war. It
+    killed 165 people and injured 427, and nearly 350 homes were destroyed or
+    had to be pulled down. From 1940 to 1944, 355 people were killed in raids
+    on Cardiff. You are {age}.
+  sources: [wp_cardiff_blitz, vob_1931]
+
+- id: swansea
+  title: The Three Nights' Blitz
+  event: Swansea's Three Nights' Blitz
+  date: 1941-02-19
+  date_label: 19 to 21 February 1941
+  place_name: Swansea
+  lat: 51.6214
+  lon: -3.9436
+  radius_km: 8
+  killed: 230
+  injured: 397
+  population: 164800
+  population_note: Swansea at the 1931 census
+  deaths: 230 killed and 397 injured
+  text: >-
+    On 19, 20 and 21 February 1941 Swansea was bombed for three nights running,
+    in what became known as the Three Nights' Blitz. 230 people were killed and
+    397 injured. You are {age}.
+  sources: [wp_blitz, vob_1931]
+
+- id: belfast
+  title: The Belfast Blitz
+  event: the Belfast Blitz
+  date: 1941-04-15
+  date_label: April and May 1941
+  place_name: Belfast
+  lat: 54.5973
+  lon: -5.9301
+  radius_km: 10
+  killed: 987
+  injured: 1500
+  bombed_out: 100000
+  population: 438086
+  population_note: Belfast at the 1937 census
+  odds_note: >-
+    Killed and injured are for the Easter Tuesday raid; over 200 more died on 4
+    and 5 May. The homeless count covers all the raids, and many were homeless
+    only for a time.
+  deaths: About 987 killed and 1,500 injured on Easter Tuesday; over 200 more killed in May
+  text: >-
+    On Easter Tuesday, 15 April 1941, German bombers attacked Belfast. About 987
+    people died, about 1,500 were injured, and about 50,000 houses, more than
+    half of all the houses in the city, were damaged. The bombers came back on 4
+    and 5 May and killed over 200 more. About 100,000 people were left homeless
+    for a time. You are {age}.
+  sources: [wp_belfast_blitz, iwm_ni, wp_belfast]
+
+- id: clydebank
+  title: The Clydebank Blitz
+  event: the Clydebank Blitz
+  date: 1941-03-13
+  date_label: 13 and 14 March 1941
+  place_name: Clydebank
+  lat: 55.9019
+  lon: -4.4057
+  radius_km: 4
+  killed: 528
+  injured: 617
+  bombed_out: 35000
+  population: 50000
+  population_note: Clydebank in 1941
+  odds_note: The injured are the seriously injured only.
+  deaths: 528 killed and 617 seriously injured
+  text: >-
+    On the nights of 13 and 14 March 1941 German bombers attacked Clydebank. By
+    the official count of 1942, 528 people were killed and 617 seriously
+    injured. Of the town's 12,000 houses, only a handful were left undamaged
+    and 4,300 were destroyed, and over 35,000 people were made homeless. You
+    are {age}.
+  sources: [nrs_clydebank, wp_clydebank_blitz]
+
+- id: glasgow
+  title: The Clydeside raids
+  event: the Clydeside raids of March 1941
+  date: 1941-03-13
+  date_label: 13 and 14 March 1941
+  place_name: Glasgow
+  lat: 55.8642
+  lon: -4.2518
+  radius_km: 8
+  killed: 650
+  population: 1127825
+  population_note: Glasgow in 1938
+  deaths: About 650 killed in Glasgow
+  text: >-
+    The same raids of 13 and 14 March 1941 that wrecked Clydebank also fell on
+    Glasgow, where about 650 people were killed. You are {age}.
+  sources: [nrs_clydebank, wp_glasgow]
+
+- id: exeter
+  title: The Exeter raids
+  event: the Baedeker raid on Exeter
+  date: 1942-05-04
+  date_label: April and May 1942
+  place_name: Exeter
+  lat: 50.7184
+  lon: -3.5339
+  radius_km: 5
+  killed: 164
+  population: 65940
+  population_note: Exeter at the 1931 census
+  odds_note: Deaths are for the raid of 3 and 4 May 1942 only.
+  deaths: 164 killed on 3 and 4 May 1942
+  text: >-
+    In the spring of 1942 the Germans bombed historic cities in reprisal raids
+    that became known as the Baedeker raids. Exeter was hit at the end of April,
+    and on the night of 3 May a raid killed 164 people and did heavy damage to
+    the city centre. You are {age}.
+  sources: [wp_baedeker, wp_blitz_list, vob_1931]
+
+- id: norwich
+  title: The Norwich raids
+  event: the Baedeker raid on Norwich
+  date: 1942-04-27
+  date_label: April 1942
+  place_name: Norwich
+  lat: 52.6309
+  lon: 1.2974
+  radius_km: 5
+  killed: 67
+  population: 126500
+  population_note: Norwich at the 1931 census
+  deaths: 67 killed on 27 and 28 April 1942
+  text: >-
+    In the spring of 1942 the Germans bombed historic cities in reprisal raids
+    that became known as the Baedeker raids. On the night of 27 April 1942 it
+    was Norwich's turn, and 67 people were killed. You are {age}.
+  sources: [wp_baedeker, vob_1931]
+
+- id: york
+  title: The York raid
+  event: the Baedeker raid on York
+  date: 1942-04-28
+  date_label: 28 and 29 April 1942
+  place_name: York
+  lat: 53.9600
+  lon: -1.0873
+  radius_km: 5
+  killed: 79
+  population: 85600
+  population_note: York at the 1931 census
+  deaths: 79 killed
+  text: >-
+    In the spring of 1942 the Germans bombed historic cities in reprisal raids
+    that became known as the Baedeker raids. On the night of 28 April 1942 it
+    was York's turn: the damage was limited, but 79 people were killed. You are
+    {age}.
+  sources: [wp_baedeker, vob_1931]
+
+- id: canterbury
+  title: The Canterbury raid
+  event: the Baedeker raid on Canterbury
+  date: 1942-06-01
+  date_label: June 1942
+  place_name: Canterbury
+  lat: 51.2802
+  lon: 1.0789
+  radius_km: 4
+  killed: 43
+  population: 24660
+  population_note: Canterbury at the 1931 census
+  deaths: 43 killed
+  text: >-
+    In the spring of 1942 the Germans bombed historic cities in reprisal raids
+    that became known as the Baedeker raids. At the end of May 1942 it was
+    Canterbury's turn, and 43 people were killed. Another raid that October
+    killed 30 more. You are {age}.
+  sources: [wp_baedeker, vob_1931]

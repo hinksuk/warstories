@@ -1,18 +1,27 @@
 """Turn a profile (place, age, sex) and the reader's choices into a story.
 
-The story is a list of chapters from the knowledge base. It stops at the next
-fork (a battle or air raid where many died) until the reader picks an outcome,
-or lets fate pick one weighted by the real losses.
+The story is a list of chapters from the knowledge base, made of two strands
+merged by date:
+
+  home      the home-front chapters for the reader's town (national, or an area's
+            own), plus the air raids near it. A reader is at home until they join
+            a service, or all war long on a home path such as war work.
+  service   the chapters of the path they follow (an Army division, the RAF, the
+            Navy, a factory, ...).
+
+It stops at the next fork (a battle or air raid where many died) until the
+reader picks an outcome, or lets fate pick one weighted by the real losses.
 """
 
 from __future__ import annotations
 
 import datetime as dt
-import math
 import string
 from typing import Any
 
-from .kb import KB, OUTCOMES
+from .kb import END_TOKENS, KB, NATIONS, OUTCOMES, distance_km
+
+__all__ = ["StoryError", "build_story", "context", "distance_km"]
 
 OUTCOME_LABELS = {
     "survived": "Come through it",
@@ -23,6 +32,8 @@ OUTCOME_LABELS = {
     "injured": "Injured",
     "bombed_out": "Bombed out of home",
 }
+KIND_LABELS = {("captivity", "survived"): "Survive captivity",
+               ("captivity", "killed"): "Die in captivity"}
 OUTCOME_CHAPTERS = {
     ("battle", "wounded"): "out_battle_wounded",
     ("battle", "prisoner"): "out_battle_pow",
@@ -30,10 +41,11 @@ OUTCOME_CHAPTERS = {
     ("raid", "injured"): "out_raid_injured",
     ("raid", "bombed_out"): "out_raid_bombed_out",
     ("raid", "killed"): "out_raid_killed",
+    ("captivity", "killed"): "out_captivity_died",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
-WAR_END_EUROPE = dt.date(1945, 5, 8)
+FAR_KM = 40
 
 
 class StoryError(ValueError):
@@ -41,7 +53,7 @@ class StoryError(ValueError):
 
 
 def _date(value: str) -> dt.date:
-    return dt.date.fromisoformat(value[:10])
+    return dt.date.fromisoformat(str(value)[:10])
 
 
 def _add_months(day: dt.date, months: int) -> dt.date:
@@ -53,6 +65,10 @@ def month_label(day: dt.date) -> str:
     return f"{MONTHS[day.month - 1]} {day.year}"
 
 
+def label(kind: str, outcome: str) -> str:
+    return KIND_LABELS.get((kind, outcome), OUTCOME_LABELS[outcome])
+
+
 class _Blank(dict):
     def __missing__(self, key: str) -> str:  # leave unknown placeholders visible
         return "{" + key + "}"
@@ -62,87 +78,187 @@ def fill(text: str, values: dict[str, Any]) -> str:
     return string.Formatter().vformat(str(text), (), _Blank(values))
 
 
-def pick_rule(kb: KB, sex: str, age: int) -> dict[str, Any]:
-    for rule in kb.rules["rules"]:
+OTHER_PATH_WHY = "This is one of the other paths open to someone of your age in 1939."
+
+
+def is_end(cid: str) -> bool:
+    return cid.startswith("end_")
+
+
+# ---------------------------------------------------------------- context
+def context(kb: KB, place: dict[str, Any]) -> dict[str, Any]:
+    """Everything about the reader's town that the story needs."""
+    county = kb.counties.get(place.get("county"), {})
+    nation = place.get("nation") or county.get("nation", "england")
+    area = kb.areas.get(place.get("area") or "")
+    home = kb.homes[area["home"]] if area else kb.homes["uk"]
+    rules = kb.area_rules.get(area["id"]) if area else None
+    return {"place": place, "county": county, "nation": nation, "area": area,
+            "home": home, "rules": rules or kb.rules}
+
+
+def _fits(kb: KB, ctx: dict[str, Any], item: dict[str, Any]) -> bool:
+    """Chapter or path filters: nations, not_nations, requires (county flags)."""
+    if item.get("nations") and ctx["nation"] not in item["nations"]:
+        return False
+    if ctx["nation"] in item.get("not_nations", []):
+        return False
+    for flag in item.get("requires", []):
+        if not ctx["county"].get(flag):
+            return False
+    return True
+
+
+def pick_rule(ctx: dict[str, Any], sex: str, age: int) -> dict[str, Any]:
+    for rule in ctx["rules"]["rules"]:
         if rule["sex"] != sex:
             continue
         if age < rule.get("min_age", 0) or age > rule.get("max_age", 200):
+            continue
+        if rule.get("nations") and ctx["nation"] not in rule["nations"]:
             continue
         return rule
     raise StoryError("No path fits that age and sex.")
 
 
-def path_options(kb: KB, rule: dict[str, Any], place: dict[str, Any]) -> list[str]:
-    default = place["local_unit"] if rule["default"] == "local_unit" else rule["default"]
-    options = [default] + [p for p in rule.get("alternatives", []) if p != default]
+def _resolve(ctx: dict[str, Any], pid: str) -> str:
+    if pid == "local_unit":
+        return ctx["place"].get("local_unit") or ctx["county"].get("army") or "home_civilian"
+    return pid
+
+
+def path_options(kb: KB, ctx: dict[str, Any], rule: dict[str, Any], age: int) -> list[str]:
+    options: list[str] = []
+    for pid in [rule["default"], *rule.get("alternatives", [])]:
+        pid = _resolve(ctx, pid)
+        path = kb.paths.get(pid)
+        if not path or pid in options or not _fits(kb, ctx, path):
+            continue
+        lo, hi = path.get("ages", [0, 200])
+        if not lo <= age <= hi:
+            continue
+        options.append(pid)
+    if not options:
+        raise StoryError("No path fits that age and sex here.")
     return options
 
 
-def _effective_date(ch: dict[str, Any], join: dt.date) -> dt.date:
-    return join if ch["date"] == "join" else _date(ch["date"])
+def _effective(ch: dict[str, Any], join: dt.date) -> dt.date:
+    d = str(ch["date"])
+    if d == "join":
+        return join
+    if d.startswith("join+"):
+        return _add_months(join, int(d[5:]))
+    return _date(d)
 
 
-def near_centre(kb: KB, place: dict[str, Any]) -> bool:
-    centre = kb.places[kb.pilot["centre"]]
-    return distance_km(place["lat"], place["lon"], centre["lat"], centre["lon"]) <= kb.pilot.get("local_km", 10)
+def nearest_workplace(kb: KB, ctx: dict[str, Any], kinds: list[str]) -> tuple[dict[str, Any], float]:
+    place = ctx["place"]
+    ni = ctx["nation"] == "northern_ireland"
+    best = None
+    for work in kb.workplaces.values():
+        if work["kind"] not in kinds:
+            continue
+        if (work.get("nation") == "northern_ireland") != ni:
+            continue  # the sea is in the way
+        km = distance_km(place["lat"], place["lon"], work["lat"], work["lon"])
+        if best is None or km < best[1]:
+            best = (work, km)
+    if best is None:
+        raise StoryError("No workplace fits this path here.")
+    return best
 
 
-def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    rlat1, rlat2 = math.radians(lat1), math.radians(lat2)
-    dlat, dlon = rlat2 - rlat1, math.radians(lon2 - lon1)
-    a = math.sin(dlat / 2) ** 2 + math.cos(rlat1) * math.cos(rlat2) * math.sin(dlon / 2) ** 2
-    return 6371.0 * 2 * math.asin(math.sqrt(a))
-
-
-def chapter_ids(kb: KB, path: dict[str, Any], rule: dict[str, Any], age: int, sex: str,
-                local: bool = True) -> tuple[list[str], dt.date, dt.date, bool]:
-    """Pick the chapters for this person: whole path, or home front then a late start."""
-    war_start = _date(kb.rules["facts"]["war_start"])
+def plan(kb: KB, ctx: dict[str, Any], path: dict[str, Any], rule: dict[str, Any],
+         age: int, sex: str) -> dict[str, Any]:
+    """Choose the chapter ids for this person, with join and arrival dates."""
+    facts = kb.rules["facts"]
+    war_start = _date(facts["war_start"])
     start = _date(path["start"])
-    join = start
-    late = False
+    join, late = start, False
     join_at = rule.get("join_at_age")
     if join_at and age < join_at:
         turn = dt.date(war_start.year + (join_at - age), war_start.month, 1)
         if turn > start:
             join, late = turn, True
-
     arrive = join
-    if not late:
-        ids = list(path["chapters"])
-    else:
-        if path["service"].startswith("Army"):
-            arrive = _add_months(join, kb.rules["facts"]["training_months"])
-        home = [c for c in kb.paths["home_civilian"]["chapters"]
-                if c not in ("end_ve_newport", "end_after")
-                and _date(kb.chapters[c]["date"]) < join]
-        later = []
-        for cid in path["chapters"]:
-            if cid in home or cid == "home_1939" or cid == path["late_join_chapter"]:
-                continue
-            ch = kb.chapters[cid]
-            last = _date(ch.get("until", ch["date"]))
-            if cid.startswith("end_") or last >= arrive:
-                later.append(cid)
-        ids = home + [path["late_join_chapter"]] + later
+    if late and path["service"].startswith("Army"):
+        arrive = _add_months(join, path.get("training_months", facts["training_months"]))
+    switched = None
+    if late and path.get("late_path") and arrive > _date(path["closes"]):
+        switched = path
+        path = kb.paths[path["late_path"]]
+        if late and path["service"].startswith("Army"):
+            arrive = _add_months(join, path.get("training_months", facts["training_months"]))
 
-    ids = [c for c in ids if kb.chapters[c].get("only_sex", sex) == sex]
-    if not local:
-        ids = [c for c in ids if not kb.chapters[c].get("local_only")]
-    home_ids = set(kb.paths["home_civilian"]["chapters"])
+    home = ctx["home"]
+    ends = {tok: home[key] for tok, key in END_TOKENS.items()}
+
+    # service strand
+    service: list[str] = []
+    dropped_for_latest: list[str] = []
+    for cid in path["chapters"]:
+        cid = ends.get(cid, cid)
+        ch = kb.chapters[cid]
+        if late and not is_end(cid) and not str(ch["date"]).startswith("join"):
+            last = _date(ch.get("until", ch["date"]))
+            if last < arrive:
+                continue
+        if ch.get("latest") and _effective(ch, join) > _date(ch["latest"]):
+            if ch.get("instead"):
+                dropped_for_latest.append(ch["instead"])
+            continue
+        service.append(cid)
+    service += dropped_for_latest
+    if late:
+        lj = (switched or path).get("late_join_chapter") or path.get("late_join_chapter")
+        if lj and lj not in service:
+            service.insert(0, lj)
+
+    # home strand: at home until they leave, or all war on a home path
+    until = None if path.get("home") == "all" else join
+    home_ids = []
+    for i, cid in enumerate(home["chapters"]):
+        if i == 0 or until is None or _date(kb.chapters[cid]["date"]) < until:
+            home_ids.append(cid)
+    place = ctx["place"]
+    for raid in kb.raids.values():
+        if raid.get("area") and raid["area"] != place.get("area"):
+            continue
+        if distance_km(place["lat"], place["lon"], raid["lat"], raid["lon"]) > raid["radius_km"]:
+            continue
+        cid = raid["chapter"]
+        if until is None or _date(kb.chapters[cid]["date"]) < until:
+            home_ids.append(cid)
+
+    ids: list[str] = []
+    for cid in home_ids + service:
+        ch = kb.chapters[cid]
+        if cid in ids or ch.get("only_sex", sex) != sex or not _fits(kb, ctx, ch):
+            continue
+        ids.append(cid)
+    home_set = set(home_ids)
+    lj_id = (switched or path).get("late_join_chapter")
 
     def when(cid: str) -> dt.date:
-        day = _effective_date(kb.chapters[cid], join)
-        if late and cid not in home_ids and cid != path["late_join_chapter"]:
+        day = _effective(kb.chapters[cid], join)
+        if late and cid not in home_set and cid != lj_id and not str(kb.chapters[cid]["date"]).startswith("join"):
             day = max(day, arrive)
         return day
 
-    ids.sort(key=lambda c: (c.startswith("end_"), when(c)))
-    return ids, join, arrive, late
+    ids.sort(key=lambda c: (is_end(c), c == ends["@after"], when(c)))
+    return {"ids": ids, "join": join, "arrive": arrive, "late": late, "path": path,
+            "switched": switched, "when": when}
 
 
 def age_on(age_1939: int, war_start: dt.date, day: dt.date) -> int:
     return age_1939 + max(0, int((day - war_start).days // 365.25))
+
+
+def coverage(ctx: dict[str, Any]) -> dict[str, Any]:
+    if ctx["area"]:
+        return {"level": "area", "name": ctx["area"]["name"]}
+    return {"level": "national", "name": NATIONS[ctx["nation"]]}
 
 
 def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
@@ -152,21 +268,39 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
     if not 0 <= age <= 100:
         raise StoryError("Age in 1939 must be between 0 and 100.")
     choices = list(choices or [])
-    rule = pick_rule(kb, sex, age)
-    options = path_options(kb, rule, place)
+    ctx = context(kb, place)
+    rule = pick_rule(ctx, sex, age)
+    options = path_options(kb, ctx, rule, age)
     path_id = path_id if path_id in options else options[0]
-    path = kb.paths[path_id]
+    chosen = kb.paths[path_id]
+    p = plan(kb, ctx, chosen, rule, age, sex)
+    path, join, late, when = p["path"], p["join"], p["late"], p["when"]
     war_start = _date(kb.rules["facts"]["war_start"])
-    local = near_centre(kb, place)
-    ids, join, arrive, late = chapter_ids(kb, path, rule, age, sex, local)
-    home_ids = set(kb.paths["home_civilian"]["chapters"])
+    county = ctx["county"]
 
-    base = {"town": place["name"], "join_month": month_label(join)}
+    base = {"town": place["name"], "county": county.get("name", ""),
+            "nation": NATIONS[ctx["nation"]], "join_month": month_label(join),
+            **(chosen.get("vars") or {}), **(path.get("vars") or {})}
+    work = None
+    if path.get("workplace"):
+        work, km = nearest_workplace(kb, ctx, path["workplace"])
+        far = km > FAR_KM
+        base.update({
+            "workplace": work["name"], "workplace_place": work.get("place_name", work["name"]),
+            "workplace_what": work.get("what", ""),
+            "workplace_far": (f" It was about {km:.0f} km from home, so you lived in lodgings or a "
+                              f"hostel near the work." if far else ""),
+        })
     out: list[dict[str, Any]] = []
     taken: list[dict[str, Any]] = []
     pending = None
     ended = None
     used_sources: list[str] = []
+
+    def use(sids: list[str]) -> None:
+        for sid in sids:
+            if sid not in used_sources:
+                used_sources.append(sid)
 
     def render(cid: str, day: dt.date, extra: dict[str, Any] | None = None,
                where: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -176,13 +310,16 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
         text = ch.get("text_child") if years < 14 and ch.get("text_child") else ch["text"]
         if ch.get("at_home"):
             lat, lon = place["lat"], place["lon"]
+        elif ch.get("at_work") and work:
+            lat, lon = work["lat"], work["lon"]
         elif where:
             lat, lon = where["lat"], where["lon"]
         else:
             lat, lon = ch["lat"], ch["lon"]
-        for sid in ch.get("sources", []):
-            if sid not in used_sources:
-                used_sources.append(sid)
+        sources = list(ch.get("sources", []))
+        if ch.get("at_work") and work:
+            sources += [s for s in work["sources"] if s not in sources]
+        use(sources)
         return {
             "id": cid,
             "title": fill(ch["title"], values),
@@ -194,46 +331,44 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
             "age": years,
             "text": " ".join(fill(text, values).split()),
             "images": [kb.images[i] for i in ch.get("images", [])],
-            "sources": [kb.sources[s] for s in ch.get("sources", [])],
+            "sources": [kb.sources[s] for s in sources],
         }
 
+    ends = {tok: ctx["home"][key] for tok, key in END_TOKENS.items()}
     fork_index = 0
-    for cid in ids:
+    for cid in p["ids"]:
         ch = kb.chapters[cid]
-        day = _effective_date(ch, join)
-        if late and cid not in home_ids and cid != path["late_join_chapter"]:
-            day = max(day, arrive)
+        day = when(cid)
         rendered = render(cid, day)
         out.append(rendered)
         fork = ch.get("fork")
         if not fork:
             continue
-        kinds = OUTCOMES[fork["kind"]]
+        kind = fork["kind"]
+        kinds = OUTCOMES[kind]
         if fork_index >= len(choices):
             pending = {
                 "chapter": cid,
                 "index": fork_index,
-                "kind": fork["kind"],
+                "kind": kind,
                 "event": fork["event"],
                 "deaths": fork.get("deaths"),
                 "odds_basis": " ".join(fork["odds_basis"].split()),
                 "odds_sources": [kb.sources[s] for s in fork.get("odds_source", [])],
-                "outcomes": [{"id": k, "label": OUTCOME_LABELS[k], "odds": fork["odds"][k]}
-                             for k in kinds],
+                "outcomes": [{"id": k, "label": label(kind, k), "odds": fork["odds"][k]}
+                             for k in kinds if fork["odds"][k] > 0],
             }
-            for sid in fork.get("odds_source", []):
-                if sid not in used_sources:
-                    used_sources.append(sid)
+            use(fork.get("odds_source", []))
             break
         choice = choices[fork_index]
-        if choice not in kinds:
+        if choice not in kinds or fork["odds"][choice] <= 0:
             raise StoryError(f"'{choice}' is not an outcome of {fork['event']}.")
         taken.append({"chapter": cid, "index": fork_index, "event": fork["event"],
                       "title": rendered["title"], "date_label": rendered["date_label"],
-                      "outcome": choice, "label": OUTCOME_LABELS[choice]})
+                      "outcome": choice, "label": label(kind, choice)})
         fork_index += 1
-        rendered["outcome"] = OUTCOME_LABELS[choice]
-        out_id = OUTCOME_CHAPTERS.get((fork["kind"], choice))
+        rendered["outcome"] = label(kind, choice)
+        out_id = (fork.get("outcome_chapters") or {}).get(choice) or OUTCOME_CHAPTERS.get((kind, choice))
         if not out_id:
             continue
         extra = {"event": fork["event"],
@@ -244,29 +379,48 @@ def build_story(kb: KB, place: dict[str, Any], age: int, sex: str,
         if out_ch.get("continues"):
             continue
         for end_id in out_ch.get("ends_with", []):
-            end_day = _date(kb.chapters[end_id]["date"])
+            end_id = ends.get(end_id, end_id)
+            end_day = _effective(kb.chapters[end_id], join) if kb.chapters[end_id]["date"] != "fork" else day
             out.append(render(end_id, max(end_day, day)))
         ended = choice
         break
 
-    if len(choices) > fork_index and pending is None and ended is None:
-        # extra choices after the last fork are ignored
-        choices = choices[:fork_index]
+    def alt_title(pid: str) -> str:
+        alt = kb.paths[pid]
+        names = dict(base)
+        if alt.get("workplace"):
+            names["workplace"] = nearest_workplace(kb, ctx, alt["workplace"])[0]["name"]
+        return fill(alt["title"], names)
 
-    alternatives = [{"id": p, "title": kb.paths[p]["title"], "short": kb.paths[p]["short"]}
-                    for p in options]
+    alternatives = [{"id": pid, "title": alt_title(pid), "short": kb.paths[pid]["short"]}
+                    for pid in options]
+    if path_id == options[0]:
+        why = " ".join(fill(rule["why"], base).split())
+        if chosen.get("why"):
+            why += " " + " ".join(fill(chosen["why"], base).split())
+    else:
+        why = " ".join(fill(chosen.get("why") or OTHER_PATH_WHY, base).split())
+    if p["switched"]:
+        why += " " + " ".join(fill(p["switched"].get("late_note", ""), base).split())
+    facts = kb.rules["facts"]
+    assumptions = list(facts["assumptions"])
+    if ctx["area"]:
+        assumptions += (ctx["rules"].get("facts") or {}).get("assumptions", [])
     return {
         "profile": {"place": place["name"], "place_id": place["id"], "age": age, "sex": sex,
-                    "local": local},
-        "path": {"id": path_id, "title": path["title"], "short": path["short"],
-                 "service": path["service"], "why": " ".join(rule["why"].split()),
-                 "late_join": month_label(join) if late else None},
+                    "county": county.get("name"), "nation": NATIONS[ctx["nation"]],
+                    "coverage": coverage(ctx)},
+        "path": {"id": path_id, "title": fill(path["title"], base) if not p["switched"]
+                 else fill(chosen["title"], base) + ", then " + fill(path["title"], base),
+                 "short": path["short"], "service": path["service"], "why": why,
+                 "late_join": month_label(join) if late else None,
+                 "records_hint": path.get("records_hint") or chosen.get("records_hint")},
         "alternatives": alternatives,
         "chapters": out,
         "pending_fork": pending,
         "taken": taken,
         "ended": ended,
         "complete": pending is None,
-        "assumptions": kb.rules["facts"]["assumptions"],
+        "assumptions": assumptions,
         "sources": [kb.sources[s] for s in used_sources],
     }

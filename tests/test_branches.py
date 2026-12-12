@@ -2,7 +2,7 @@
 
 import pytest
 
-from warstories.kb import load_yaml
+from warstories.kb import distance_km, load_yaml
 from warstories.story import build_story
 
 AGES = [8, 15, 19, 22, 30, 45, 60]
@@ -11,6 +11,22 @@ AGES = [8, 15, 19, 22, 30, 45, 60]
 @pytest.fixture(scope="module")
 def kb():
     return load_yaml()
+
+
+def sample_places(kb):
+    """One town for each mix of county, area and nearby air raids.
+
+    Towns that share all three get the same chapters, so walking one of them
+    covers the rest and keeps the test quick with hundreds of towns.
+    """
+    seen = {}
+    for place in kb.places.values():
+        raids = tuple(sorted(
+            rid for rid, r in kb.raids.items()
+            if (not r.get("area") or r["area"] == place.get("area"))
+            and distance_km(place["lat"], place["lon"], r["lat"], r["lon"]) <= r["radius_km"]))
+        seen.setdefault((place.get("county"), place.get("area"), raids), place)
+    return list(seen.values())
 
 
 def walk(kb, place, age, sex, path, choices=()):
@@ -26,7 +42,7 @@ def walk(kb, place, age, sex, path, choices=()):
 
 def test_every_branch_reaches_an_end(kb):
     endings = 0
-    for place in kb.places.values():
+    for place in sample_places(kb):
         for age in AGES:
             for sex in ("m", "f"):
                 first = build_story(kb, place, age, sex)

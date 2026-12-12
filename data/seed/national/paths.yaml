@@ -1,0 +1,348 @@
+# National paths. A path is an ordered list of the chapters of one kind of
+# war: an Army division, the RAF, the Navy, a women's service, war work. The
+# home-front chapters and air raids for the reader's town are merged in by date
+# (see warstories/story.py), so paths do not list them.
+#
+#   start            when the path begins. Someone too young at the start joins
+#                    at the rule's join_at_age; chapters that end before they
+#                    arrive are dropped and late_join_chapter opens their service
+#   home             until_join (default): home-front chapters stop when they
+#                    join. all: they live at home all war long
+#   ages             [min, max] age in 1939 for which the path is offered
+#   nations / not_nations / requires (county flags such as coalfield)
+#                    where the path is offered
+#   workplace        kinds of workplace (workplaces.yaml); chapters marked
+#                    at_work use the one nearest the reader's town
+#   closes, late_path, late_note
+#                    a reader who would arrive after "closes" follows late_path
+#                    instead (a division lost or broken up before they could
+#                    join), and late_note says why
+#   vars             placeholders for the chapters, such as {unit}
+#   why              added to the rule's reason when this path is shown
+#   records_hint     what to search for in The National Archives
+# "@ve" and "@after" stand for the town's VE Day and afterwards chapters.
+
+# ----------------------------------------------------------------- the Army
+- id: div50
+  title: 50th (Northumbrian) Division
+  short: France 1940, the desert, Sicily, D-Day on Gold Beach
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army
+  closes: 1944-09-30
+  late_path: div3
+  late_note: >-
+    By the time you were trained, the 50th Division was about to go home to
+    become a training division, so after it the story follows the 3rd Infantry
+    Division, one of the divisions still fighting.
+  vars: {unit: "the 50th (Northumbrian) Division"}
+  why: >-
+    The 50th (Northumbrian) Division's Territorial battalions came from the
+    Durham Light Infantry, the Green Howards, the East Yorkshire Regiment and
+    the Royal Northumberland Fusiliers.
+  records_hint: 50th Northumbrian Division war diary
+  chapters: [d50_mobilise, d50_france, d50_middle_east, d50_gazala, d50_alamein, d50_tunisia, d50_sicily, d50_home, d50_gold, d50_low_countries, d50_end, end_demob, "@after"]
+
+- id: div49
+  title: 49th (West Riding) Division
+  short: Norway, Iceland, then Normandy to Arnhem
+  service: Army
+  start: 1939-09-03
+  late_join_chapter: callup_army
+  vars: {unit: "the 49th (West Riding) Division"}
+  why: The 49th (West Riding) Division was the Territorial division of the West Riding of Yorkshire.
+  records_hint: 49th West Riding Division war diary
+  chapters: [d49_mobilise, d49_norway, d49_iceland, d49_home, d49_normandy, d49_le_havre, d49_netherlands, d49_arnhem, end_demob, "@after"]
+
+- id: div42
+  title: 42nd (East Lancashire) Division
+  short: France 1940, then the 53rd (Welsh) Division in 1944-45
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army
+  closes: 1943-06-30
+  late_path: div53
+  late_note: >-
+    By the time you were trained, the 42nd had been broken up, so the story
+    follows the 53rd (Welsh) Division, which by 1944 included the 1st East
+    Lancashire Regiment.
+  vars: {unit: "the 42nd (East Lancashire) Division"}
+  why: >-
+    The 42nd (East Lancashire) Division's battalions came from the Lancashire
+    Fusiliers, the East Lancashire Regiment, the Manchester Regiment, the King's
+    Own and the Border Regiment.
+  records_hint: 42nd East Lancashire Division war diary
+  chapters: [d42_mobilise, d42_france, d42_armour, d42_to_53, d53_normandy, d53_odon, d53_low_countries, d53_hertogenbosch, d53_ardennes, d53_reichswald, d53_rhine, d53_hamburg, end_demob, "@after"]
+
+- id: div53
+  title: 53rd (Welsh) Division
+  short: Ulster, then Normandy to Hamburg
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army
+  vars: {unit: "the 53rd (Welsh) Division"}
+  why: >-
+    The 53rd (Welsh) Division was the Territorial division of Wales and the
+    border, with battalions of the Royal Welch Fusiliers, the Welch Regiment,
+    the Monmouthshire Regiment, the King's Shropshire Light Infantry and the
+    Herefordshire Regiment.
+  records_hint: 53rd Welsh Division war diary
+  chapters: [d53_mobilise, d53_ulster, d53_kent, d53_normandy, d53_odon, d53_low_countries, d53_hertogenbosch, d53_ardennes, d53_reichswald, d53_rhine, d53_hamburg, end_demob, "@after"]
+
+- id: div59
+  title: 59th (Staffordshire) Division
+  short: Ulster, then Normandy in 1944
+  service: Army
+  start: 1939-09-15
+  late_join_chapter: callup_army
+  closes: 1944-08-01
+  late_path: div3
+  late_note: >-
+    By the time you were trained, the 59th had been broken up, so the story
+    follows the 3rd Infantry Division, one of the divisions its men were sent
+    to.
+  vars: {unit: "the 59th (Staffordshire) Division"}
+  why: The 59th (Staffordshire) Division's battalions were raised in Staffordshire, from the North and South Staffordshire Regiments.
+  records_hint: 59th Staffordshire Division war diary
+  chapters: [d59_form, d59_ulster, d59_normandy, d59_charnwood, d59_orne, d59_broken_up, d3_netherlands, d3_germany, end_demob, "@after"]
+
+- id: div46
+  title: 46th Division
+  short: France 1940, Tunisia, Salerno and Italy, Greece
+  service: Army
+  start: 1939-10-02
+  late_join_chapter: callup_army
+  vars: {unit: "the 46th Division"}
+  why: The 46th Division was formed in 1939 from Territorial battalions of the North Midlands.
+  records_hint: 46th Infantry Division war diary
+  chapters: [d46_form, d46_france, d46_tunisia, d46_salerno, d46_garigliano, d46_palestine, d46_gothic, d46_greece, d46_austria, end_demob, "@after"]
+
+- id: div3
+  title: 3rd Infantry Division
+  short: France 1940, D-Day on Sword Beach, to Bremen
+  service: Army
+  start: 1939-09-03
+  late_join_chapter: callup_army
+  vars: {unit: "the 3rd Infantry Division"}
+  why: >-
+    Your county's Territorial battalions were spread across the Army, so this
+    story follows the 3rd Infantry Division, a Regular division whose
+    battalions included the Royal Norfolk Regiment and the King's Shropshire
+    Light Infantry.
+  records_hint: 3rd Infantry Division war diary
+  chapters: [d3_france, d3_dunkirk, d3_home, d3_sword, d3_caen, d3_netherlands, d3_germany, end_demob, "@after"]
+
+- id: div18
+  title: 18th Division
+  short: Singapore, and three years as a prisoner of Japan
+  service: Army
+  start: 1939-09-30
+  late_join_chapter: callup_army
+  closes: 1941-10-01
+  late_path: div3
+  late_note: >-
+    The 18th Division had sailed for the Far East before you could join it, so
+    the story follows the 3rd Infantry Division, which included the 1st Royal
+    Norfolk Regiment.
+  vars: {unit: "the 18th Division"}
+  why: >-
+    The 18th Division was formed in 1939 from the East Anglian Territorial
+    Army: Norfolk, Suffolk, Cambridgeshire, Essex, and Bedfordshire and
+    Hertfordshire.
+  records_hint: 18th Division Singapore war diary
+  chapters: [d18_form, d18_home, d18_sail, d18_singapore, d18_changi, d18_railway, d18_freed, end_demob, "@after"]
+
+- id: div56
+  title: 56th (London) Division
+  short: Tunisia, Salerno, Anzio and Italy
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army
+  vars: {unit: "the 56th (London) Division"}
+  why: The 56th (London) Division was London's own Territorial division.
+  records_hint: 56th London Division war diary
+  chapters: [d56_mobilise, d56_middle_east, d56_tunisia, d56_salerno, d56_volturno, d56_cassino_anzio, d56_egypt, d56_gothic, d56_grapeshot, end_demob, "@after"]
+
+- id: queens131
+  title: 131st (Queen's) Brigade
+  short: France 1940, El Alamein with the Desert Rats, Salerno, Normandy, Berlin
+  service: Army
+  start: 1939-08-25
+  late_join_chapter: callup_army
+  vars: {unit: "a battalion of the Queen's Royal Regiment in the 131st Brigade"}
+  why: >-
+    The 131st Brigade was made up of Territorial battalions of the Queen's
+    Royal Regiment, the county regiment of Surrey, in the 44th (Home Counties)
+    Division and later in the 7th Armoured Division, the Desert Rats.
+  records_hint: Queen's Royal Regiment war diary
+  chapters: [q_mobilise, q_france, q_desert, q_alamein, q_tunisia, q_salerno, q_home, q_normandy, q_rhine, q_berlin, end_demob, "@after"]
+
+- id: div43
+  title: 43rd (Wessex) Division
+  short: Hill 112, Nijmegen, the Reichswald and Bremen
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army
+  vars: {unit: "the 43rd (Wessex) Division"}
+  why: >-
+    The 43rd (Wessex) Division was the Territorial division of the West
+    Country, with battalions of the Hampshire Regiment, the Somerset Light
+    Infantry, the Wiltshire Regiment, the Dorsetshire Regiment and the Duke of
+    Cornwall's Light Infantry.
+  records_hint: 43rd Wessex Division war diary
+  chapters: [d43_mobilise, d43_home, d43_normandy, d43_hill112, d43_pincon, d43_nijmegen, d43_geilenkirchen, d43_reichswald, d43_bremen, end_demob, "@after"]
+
+- id: div51
+  title: 51st (Highland) Division
+  short: St Valéry 1940, El Alamein, Sicily, Normandy, the Rhine
+  service: Army
+  start: 1939-09-01
+  late_join_chapter: callup_army
+  vars: {unit: "the 51st (Highland) Division"}
+  why: >-
+    The 51st (Highland) Division was the Territorial division of the Highlands,
+    with battalions of the Black Watch, the Seaforth, Cameron and Gordon
+    Highlanders and the Argyll and Sutherland Highlanders.
+  records_hint: 51st Highland Division war diary
+  chapters: [d51_mobilise, d51_st_valery, d51_reformed, d51_alamein, d51_sicily, d51_normandy, d51_ardennes, d51_rhine, d51_bremerhaven, end_demob, "@after"]
+
+- id: div15
+  title: 15th (Scottish) Division
+  short: Normandy, the Low Countries, the Rhine and the Elbe
+  service: Army
+  start: 1939-09-02
+  late_join_chapter: callup_army
+  vars: {unit: "the 15th (Scottish) Division"}
+  why: >-
+    The 15th (Scottish) Division was raised in 1939 from Lowland and Glasgow
+    battalions: the Royal Scots, the King's Own Scottish Borderers, the Royal
+    Scots Fusiliers, the Cameronians, the Highland Light Infantry and the
+    Glasgow Highlanders.
+  records_hint: 15th Scottish Division war diary
+  chapters: [d15_form, d15_home, d15_epsom, d15_bluecoat, d15_tilburg, d15_rhine, d15_elbe, end_demob, "@after"]
+
+- id: div52
+  title: 52nd (Lowland) Division
+  short: France 1940, mountain training, Walcheren and Germany
+  service: Army
+  start: 1939-08-28
+  late_join_chapter: callup_army
+  vars: {unit: "the 52nd (Lowland) Division"}
+  why: The 52nd (Lowland) Division was the Territorial division of the Scottish Lowlands.
+  records_hint: 52nd Lowland Division war diary
+  chapters: [d52_mobilise, d52_france, d52_mountain, d52_walcheren, d52_blackcock, d52_hamburg, end_demob, "@after"]
+
+- id: irish38
+  title: 38th (Irish) Brigade
+  short: Volunteers in Tunisia, Sicily and Italy
+  service: Army
+  start: 1942-01-13
+  late_join_chapter: volunteer_army
+  vars: {unit: "the 38th (Irish) Brigade"}
+  why: >-
+    The 38th (Irish) Brigade brought together battalions of Northern Ireland's
+    regiments, the Royal Inniskilling Fusiliers and the Royal Irish Fusiliers,
+    with the London Irish Rifles.
+  records_hint: 38th Irish Brigade war diary
+  chapters: [i38_form, i38_tunisia, i38_sicily, i38_cassino, i38_florence, i38_grapeshot, end_demob, "@after"]
+
+- id: ats
+  title: Auxiliary Territorial Service
+  short: The women's branch of the Army, on an anti-aircraft gun site
+  service: ATS
+  start: 1941-12-18
+  not_nations: [northern_ireland]
+  late_join_chapter: ats_join
+  chapters: [ats_join, ats_aa, ats_1945, end_demob, "@after"]
+
+# ------------------------------------------------- the RAF and the Navy
+- id: raf_bomber
+  title: RAF Bomber Command aircrew
+  short: Volunteer aircrew on the bombers
+  service: RAF
+  start: 1939-09-03
+  ages: [13, 32]
+  records_hint: RAF Bomber Command operations record book
+  why: Aircrew were all volunteers. This path follows a man who volunteered to fly.
+  chapters: [raf_join, raf_training, raf_ops, end_demob, "@after"]
+
+- id: navy
+  title: Royal Navy
+  short: At sea, in the Battle of the Atlantic
+  service: Royal Navy
+  start: 1939-09-03
+  ages: [13, 41]
+  records_hint: Royal Navy ship log
+  why: Many men volunteered for the Navy, or asked for it when they were called up.
+  chapters: [rn_join, rn_atlantic, rn_dday, end_demob, "@after"]
+
+# ------------------------------------------------------- women's services
+- id: waaf
+  title: Women's Auxiliary Air Force
+  short: Radar, plotting and barrage balloons with the RAF
+  service: WAAF
+  why: &women_services Women could volunteer for the women's services, and from December 1941 could be called up to them.
+  start: 1939-09-03
+  ages: [13, 43]
+  chapters: [waaf_join, waaf_work, end_demob, "@after"]
+
+- id: wrns
+  title: Women's Royal Naval Service
+  short: The Wrens, at a naval base
+  service: WRNS
+  why: *women_services
+  start: 1939-09-03
+  ages: [13, 43]
+  chapters: [wrns_join, wrns_work, end_demob, "@after"]
+
+- id: land_army
+  title: Women's Land Army
+  short: Farm work, to feed the country
+  service: Women's Land Army
+  why: The Land Army took volunteers, and from December 1941 women called up could choose it.
+  start: 1939-09-03
+  home: all
+  ages: [13, 45]
+  chapters: [wla_join, wla_work, "@ve", end_wla, "@after"]
+
+# ------------------------------------------------------- work at home
+- id: war_work
+  title: War work at {workplace}
+  short: Making munitions, or building ships, near home
+  service: War work
+  start: 1940-06-01
+  home: all
+  workplace: [filling, engineering, explosives, small_arms, shipyard]
+  chapters: [work_start, uk_home_guard, "@ve", "@after"]
+
+- id: miner
+  title: Down the pit
+  short: Coal mining, a reserved occupation
+  why: Coal mining was a reserved occupation, so miners were kept in the pits rather than called up.
+  service: Coal mining
+  start: 1939-09-03
+  home: all
+  ages: [13, 64]
+  requires: [coalfield]
+  not_nations: [northern_ireland]
+  workplace: [colliery]
+  chapters: [miner_reserved, uk_home_guard, miner_bevin_boys, "@ve", "@after"]
+
+- id: bevin_boys
+  title: Bevin Boy
+  short: Chosen by ballot to work in the coal mines
+  why: From December 1943 one in ten young men called up was sent down the pits instead, chosen by ballot.
+  service: Coal mining
+  start: 1943-12-14
+  ages: [13, 14]
+  not_nations: [northern_ireland]
+  workplace: [colliery]
+  chapters: [bb_ballot, bb_training, bb_pit, "@ve", end_bevin, "@after"]
+
+- id: home_civilian
+  title: The home front in {town}
+  short: Rationing, evacuees, the Home Guard and air raids at home
+  service: Civilian
+  start: 1939-09-03
+  home: all
+  chapters: ["@ve", "@after"]

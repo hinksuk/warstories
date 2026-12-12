@@ -1,0 +1,10 @@
+# Photos used only by the Newport area. National photos, with the notes on
+# how each was checked, are in data/seed/national/images.yaml.
+- id: img_2nd_mons_bocholt
+  commons_file: "The British Army in North-west Europe 1944-45 BU2783 (cropped).jpg"
+  caption: Men of the 2nd Monmouthshire Regiment, 53rd (Welsh) Division, in Bocholt, Germany, 29 March 1945. A Nazi slogan is painted on the wall behind them.
+  date: 1945-03-29
+  credit: "Lt Handford, No. 5 Army Film & Photographic Unit. © IWM (BU 2783), public domain via Wikimedia Commons"
+  iwm_url: https://www.iwm.org.uk/collections/item/object/205207009
+  licence: Public domain (UK Crown copyright expired)
+  verified: page

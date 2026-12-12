@@ -53,7 +53,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="WW2 Story Maker: Newport pilot", lifespan=lifespan)
+app = FastAPI(title="WW2 Story Maker", lifespan=lifespan)
 
 
 def kb() -> KB:
@@ -90,7 +90,7 @@ def config() -> dict[str, Any]:
         "historic_tiles": os.environ.get("HISTORIC_TILE_URL") or None,
         "historic_attribution": os.environ.get("HISTORIC_TILE_ATTRIBUTION")
         or 'Historic map: <a href="https://maps.nls.uk/">National Library of Scotland</a> (CC BY)',
-        "pilot": kb().pilot["name"],
+        "areas": [a["name"] for a in kb().areas.values()],
         "writer": writer.enabled(),
     }
 
@@ -102,7 +102,7 @@ def places() -> list[dict[str, Any]]:
 
 
 @app.get("/api/story")
-def story(place: str = Query("Newport", max_length=80), age: int = Query(..., ge=0, le=100),
+def story(place: str = Query("", max_length=80), age: int = Query(..., ge=0, le=100),
           sex: str = Query(..., pattern="^[mf]$"), path: str | None = Query(None, max_length=40),
           choices: str = Query("", max_length=200)) -> dict[str, Any]:
     k = kb()

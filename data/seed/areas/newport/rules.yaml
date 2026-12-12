@@ -1,22 +1,14 @@
-# Which path a profile gets. Ages are age on 3 September 1939.
+# Which path a profile gets in the Newport area (the national rules are in
+# data/seed/national/rules.yaml). Ages are age on 3 September 1939.
 # The first matching rule wins. "default" may be the word "local_unit", meaning
 # the Territorial battalion linked to the reader's town in places.yaml.
 # "join_at_age": people too young at the start join the path when they reach
 # this age; until then they get the home-front chapters for their town.
 # Every rule carries a short, plain "why" shown to the reader.
 facts:
-  war_start: 1939-09-03
-  call_up_age: 18
-  training_months: 6
-  call_up_note: >-
-    The National Service (Armed Forces) Act 1939 made men aged 18 to 41 liable
-    for call-up. From December 1941 unmarried women aged 20 to 30 could be
-    called up too, choosing an auxiliary service or war work.
-  call_up_sources: [wp_nsa1939, wp_ats]
+  # Added to the national assumptions for towns in this area.
   assumptions:
-    - Men are called up at 18 and reach their unit about six months later, after training. Real dates varied by age group and trade.
-    - Young people start war work at 18 in this prototype, although many started at 14 when they left school.
-    - Your town in 1939 sets your home-front chapters. Air raids are Newport's, because the pilot covers Newport's raids only.
+    - Your town in 1939 sets your home-front chapters. Air raids are Newport's, and are forks only for towns within 10 km of Newport.
 rules:
   - sex: m
     max_age: 12
@@ -27,7 +19,7 @@ rules:
     min_age: 13
     max_age: 27
     default: local_unit
-    alternatives: [mons2, mons3, searchlight68, rof_newport]
+    alternatives: [mons2, mons3, searchlight68, raf_bomber, navy, miner, bevin_boys, rof_newport]
     join_at_age: 18
     why: >-
       Men of your age were the first to be called up. The story follows a
@@ -38,7 +30,7 @@ rules:
     min_age: 28
     max_age: 40
     default: searchlight68
-    alternatives: [mons2, mons3, rof_newport]
+    alternatives: [mons2, mons3, navy, raf_bomber, miner, rof_newport]
     why: >-
       Men in their thirties were called up later than younger men. This story
       follows Newport's own Territorial unit, which spent most of the war in
@@ -47,7 +39,7 @@ rules:
     min_age: 41
     max_age: 64
     default: rof_newport
-    alternatives: [home_civilian]
+    alternatives: [miner, home_civilian]
     why: Over 41 in 1939 meant you were not liable for call-up, so this story follows war work at Newport's gun factory and the Home Guard.
   - sex: m
     min_age: 65
@@ -63,7 +55,7 @@ rules:
     min_age: 13
     max_age: 40
     default: rof_glascoed
-    alternatives: [ats, rof_newport]
+    alternatives: [ats, waaf, wrns, land_army, rof_newport]
     join_at_age: 18
     why: >-
       Most women in Monmouthshire did war work. ROF Glascoed, the county's
@@ -73,7 +65,7 @@ rules:
     min_age: 41
     max_age: 50
     default: rof_newport
-    alternatives: [rof_glascoed]
+    alternatives: [rof_glascoed, land_army]
     why: Older women were directed into war work as the war went on. This story follows Newport's own gun factory.
   - sex: f
     min_age: 51

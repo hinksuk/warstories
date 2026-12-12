@@ -1,0 +1,143 @@
+# Which path a profile gets, anywhere in the UK unless an area has its own
+# rules (data/seed/areas/*/rules.yaml). Ages are age on 3 September 1939.
+# The first matching rule wins; "nations" limits a rule to those nations.
+# "default" may be the word "local_unit": the Territorial battalion linked to
+# the reader's town in places.yaml, or else the division of their county
+# (counties.yaml).
+# "join_at_age": people too young at the start join the path when they reach
+# this age; until then they get the home-front chapters for their town.
+# Every rule carries a short, plain "why" shown to the reader.
+facts:
+  war_start: 1939-09-03
+  call_up_age: 18
+  training_months: 6
+  call_up_note: >-
+    The National Service (Armed Forces) Act 1939 made men aged 18 to 41 liable
+    for call-up. From December 1941 unmarried women aged 20 to 30 could be
+    called up too, choosing an auxiliary service or war work. Conscription was
+    never applied to Northern Ireland.
+  call_up_sources: [wp_nsa1939, wp_ats, iwm_ni]
+  assumptions:
+    - Men are called up at 18 and reach their unit about six months later, after training. Real dates varied by age group and trade.
+    - Young people start war work at 18 here, although many started at 14 when they left school.
+    - A soldier follows the Territorial division of his home county from start to finish. In reality men were often posted to other units.
+    - Your town in 1939 sets your home-front chapters. Air raids are included for the towns that suffered the heaviest raids, and only within a few miles of them.
+    - Where a fork's odds are an estimate, the odds explain what was assumed.
+
+rules:
+  # ------------------------------------------------- Northern Ireland
+  - sex: m
+    nations: [northern_ireland]
+    max_age: 12
+    default: home_civilian
+    alternatives: []
+    why: Too young to serve before the war in Europe ended, so your war is the home front in your town.
+  - sex: m
+    nations: [northern_ireland]
+    min_age: 13
+    max_age: 40
+    default: war_work
+    alternatives: [local_unit, raf_bomber, navy, home_civilian]
+    join_at_age: 18
+    why: >-
+      There was no conscription in Northern Ireland, so nobody from your town
+      had to join up. Belfast's shipyards and factories needed every worker
+      they could get. About 38,000 people from Northern Ireland volunteered for
+      the forces instead; those paths are below.
+  - sex: m
+    nations: [northern_ireland]
+    min_age: 41
+    max_age: 64
+    default: war_work
+    alternatives: [home_civilian]
+    why: At your age, and with no conscription in Northern Ireland, this story follows war work at home and the Home Guard.
+  - sex: m
+    nations: [northern_ireland]
+    min_age: 65
+    default: home_civilian
+    alternatives: []
+    why: At your age the war came to you at home in your town.
+  - sex: f
+    nations: [northern_ireland]
+    max_age: 12
+    default: home_civilian
+    alternatives: []
+    why: Too young for war work before the war in Europe ended, so your war is the home front in your town.
+  - sex: f
+    nations: [northern_ireland]
+    min_age: 13
+    max_age: 45
+    default: war_work
+    alternatives: [waaf, wrns, land_army, home_civilian]
+    join_at_age: 18
+    why: >-
+      There was no conscription in Northern Ireland, for women or men. Many
+      women went into war work; others volunteered for the women's services.
+  - sex: f
+    nations: [northern_ireland]
+    min_age: 46
+    default: home_civilian
+    alternatives: []
+    why: At your age the war came to you at home in your town.
+
+  # ---------------------------------------------------- Great Britain
+  - sex: m
+    max_age: 12
+    default: home_civilian
+    alternatives: []
+    why: Too young to be called up before the war in Europe ended, so your war is the home front in your town.
+  - sex: m
+    min_age: 13
+    max_age: 27
+    default: local_unit
+    alternatives: [raf_bomber, navy, miner, bevin_boys, war_work]
+    join_at_age: 18
+    why: >-
+      Men of your age were the first to be called up. The story follows the
+      Territorial division that recruited from your county.
+  - sex: m
+    min_age: 28
+    max_age: 40
+    default: local_unit
+    alternatives: [navy, raf_bomber, miner, war_work]
+    why: >-
+      Men in their thirties were called up later than younger men, but many had
+      joined the Territorials before the war. The story follows your county's
+      division.
+  - sex: m
+    min_age: 41
+    max_age: 64
+    default: war_work
+    alternatives: [miner, home_civilian]
+    why: Over 41 in 1939 meant you were not liable for call-up, so this story follows war work and the Home Guard.
+  - sex: m
+    min_age: 65
+    default: home_civilian
+    alternatives: []
+    why: At your age the war came to you at home in your town.
+  - sex: f
+    max_age: 12
+    default: home_civilian
+    alternatives: []
+    why: Too young for war work before the war in Europe ended, so your war is the home front in your town.
+  - sex: f
+    min_age: 13
+    max_age: 40
+    default: war_work
+    alternatives: [ats, waaf, wrns, land_army]
+    join_at_age: 18
+    why: >-
+      From December 1941 women could be called up, choosing war work or one of
+      the women's services, and most women of your age did war work. The
+      women's services and the Land Army are other paths below.
+  - sex: f
+    min_age: 41
+    max_age: 50
+    default: war_work
+    alternatives: [land_army, home_civilian]
+    why: Older women were directed into war work as the war went on.
+  - sex: f
+    min_age: 51
+    default: home_civilian
+    alternatives: []
+    why: At your age the war came to you at home in your town.

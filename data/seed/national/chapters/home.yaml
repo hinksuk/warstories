@@ -1,0 +1,200 @@
+# Home-front chapters for the whole UK. Text is second person and uses only
+# the facts in the cited sources. Placeholders filled in at read time:
+#   {town} {county} {nation}   the reader's town, county and nation in 1939
+#   {age}                      their age on the chapter date
+#   {join_month}               month they joined (call-up chapters)
+#   {unit}                     the unit a call-up chapter sends them to
+#   {workplace} {workplace_place} {workplace_what} {workplace_far}
+#                              the war work nearest their town (work chapters)
+#   {event} {remembered}       the fork's event and memorial (outcome chapters)
+# text_child replaces text when the reader is under 14 on the chapter date.
+# at_home: the map shows the reader's town. at_work: their workplace.
+# nations / not_nations: shown only in (or outside) these nations.
+# A chapter with "fork" stops the story until the reader picks an outcome.
+# The order of the home front is in data/seed/national/homes.yaml.
+
+- id: uk_home_1939
+  title: Home, 1939
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    You are {age} and living in {town}, in {county}. On Friday 1 September 1939
+    the evacuation began: children, and mothers with young children, were moved
+    out of the towns thought to be in danger. In England almost 1.5 million
+    people were moved in four days, and in Scotland about 175,000. On Sunday 3
+    September 1939 Britain declared war on Germany.
+  text_child: >-
+    You are {age} and living in {town}, in {county}. On Friday 1 September 1939
+    children began to be sent away from the towns thought to be in danger, to
+    live with strangers in safer places. In England alone more than 800,000
+    children went without their parents. On Sunday 3 September 1939 Britain
+    declared war on Germany.
+  images: [img_anti_gas]
+  sources: [wp_piedpiper]
+
+- id: uk_rationing
+  title: Ration books
+  date: 1940-01-08
+  until: 1940-04-30
+  date_label: January 1940
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    On 8 January 1940 bacon, butter and sugar were rationed. Meat, tea and other
+    foods followed, though not all at once. Bread was never rationed during the
+    war. The bombs everyone had feared had not come, and by February 1940 most
+    of the evacuated mothers, and almost half of the children, had gone home.
+  sources: [wp_rationing, wp_piedpiper]
+
+- id: uk_ldv
+  title: Dunkirk and the Home Guard
+  date: 1940-05-14
+  until: 1940-07-31
+  date_label: May to July 1940
+  place_name: "{town}"
+  at_home: true
+  not_nations: [northern_ireland]
+  text: >-
+    On the evening of 14 May 1940, as German armies swept into France and the
+    Low Countries, the government asked on the radio for Local Defence
+    Volunteers. About 250,000 men signed up in the first seven days, and 1.5
+    million by July, when they were renamed the Home Guard. Between 26 May and
+    4 June more than 338,000 soldiers were brought back across the Channel from
+    Dunkirk. You are {age}.
+  images: [img_home_guard]
+  sources: [wp_homeguard, wp_dunkirk]
+
+- id: ni_ldv
+  title: Dunkirk and the Ulster Home Guard
+  date: 1940-05-14
+  until: 1940-07-31
+  date_label: May to July 1940
+  place_name: "{town}"
+  at_home: true
+  nations: [northern_ireland]
+  text: >-
+    On 14 May 1940, as German armies swept into France and the Low Countries,
+    the government asked for Local Defence Volunteers. In Northern Ireland the
+    government at Stormont put them under the Royal Ulster Constabulary, as the
+    Ulster Defence Volunteers and later the Ulster Home Guard. Between 26 May
+    and 4 June more than 338,000 soldiers were brought back across the Channel
+    from Dunkirk. You are {age}.
+  images: [img_home_guard]
+  sources: [wp_homeguard, wp_dunkirk]
+
+- id: uk_blitz_1940
+  title: The Blitz
+  date: 1940-09-07
+  until: 1941-05-16
+  date_label: September 1940 to May 1941
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    On 7 September 1940 the Blitz began: eight months of night bombing of London
+    and the ports and industrial cities, which went on until May 1941. In
+    September 1940 a new wave of evacuation meant that 1.3 million people were
+    living away from home as evacuees. By the end of the war more than 40,000
+    civilians had been killed by bombing in Britain, almost half of them in
+    London.
+  sources: [wp_blitz, wp_piedpiper]
+
+- id: uk_clothes
+  title: Make do and mend
+  date: 1941-06-01
+  until: 1941-11-30
+  date_label: June 1941
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In June 1941 clothes, cloth and shoes were rationed too, on a system of
+    points, and later every kind of soap was rationed. Many people grew their own
+    vegetables, urged on by the "Dig for Victory" campaign. You are {age}.
+  sources: [wp_rationing]
+
+- id: uk_women_callup
+  title: Everyone called up
+  date: 1941-12-18
+  until: 1942-12-31
+  date_label: December 1941
+  place_name: "{town}"
+  at_home: true
+  not_nations: [northern_ireland]
+  text: >-
+    From December 1941 unmarried women aged 20 to 30 could be called up too,
+    choosing one of the women's services or war work. By 1942 every man in
+    Great Britain aged 18 to 51 was liable for call-up, and every woman aged 20
+    to 30, unless she had a child of 14 or under living with her. You are {age}.
+  sources: [wp_conscription, wp_ats]
+
+- id: ni_volunteers
+  title: No call-up in Ulster
+  date: 1941-12-18
+  until: 1943-12-31
+  date_label: 1942 and 1943
+  place_name: "{town}"
+  at_home: true
+  nations: [northern_ireland]
+  text: >-
+    Conscription was never applied to Northern Ireland, unlike England, Scotland
+    and Wales, to avoid conflict with Irish nationalists. Everyone from Northern
+    Ireland who served had volunteered: an estimated 38,000 people, Catholics
+    and Protestants. Many American troops were stationed in Northern Ireland,
+    and the port of Londonderry became one of the largest in the UK, with nearly
+    150 ships based there by mid 1943 to guard the Atlantic convoys.
+  sources: [iwm_ni]
+
+- id: uk_dday
+  title: D-Day and the flying bombs
+  date: 1944-06-06
+  until: 1944-08-31
+  date_label: June 1944
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    On 6 June 1944 nearly 160,000 Allied troops crossed the Channel to Normandy,
+    in 6,939 ships and landing craft. A week later, on 13 June, the first V-1
+    flying bombs were launched at London, and that summer another 100,000
+    children were sent away from the capital. You are {age}.
+  sources: [wp_normandy, wp_v1, wp_piedpiper]
+
+- id: uk_standdown
+  title: Standing down
+  date: 1944-09-07
+  until: 1945-03-31
+  date_label: Autumn 1944
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    On 7 September 1944 the government formally ended the evacuation scheme,
+    though it still advised people not to rush home to London. On 3 December
+    1944 the Home Guard stood down. In four and a half years it had lost 1,206
+    men on duty, to unexploded bombs, air raids and rockets.
+  sources: [wp_piedpiper, wp_homeguard]
+
+- id: end_uk_ve
+  title: VE Day
+  date: 1945-05-08
+  date_label: 8 May 1945
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    On Tuesday 8 May 1945 the war in Europe ended, and VE Day was celebrated
+    across the country. You are {age}. The war against Japan went on until
+    August.
+  images: [img_ve_day]
+  sources: [wp_ve, wp_vj]
+
+- id: end_uk_after
+  title: Afterwards
+  date: 1945-06-18
+  date_label: 1945 to 1954
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    From 18 June 1945 men and women began to be released from the forces, and by
+    1947 about 4.3 million had returned to "civvy street". Rationing did not end
+    with the war. Bread, never rationed in wartime, was rationed from July 1946
+    to July 1948, and food rationing only ended on 4 July 1954.
+  sources: [wp_demob, wp_rationing]
