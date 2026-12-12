@@ -32,7 +32,7 @@
     const p = new URLSearchParams(location.search);
     if (!p.get("age") || !p.get("sex")) return null;
     return {
-      place: p.get("place") || "Newport",
+      place: p.get("place") || "",
       age: p.get("age"),
       sex: p.get("sex"),
       path: p.get("path") || "",
@@ -86,7 +86,7 @@
       historic.addTo(map);
       L.control.layers({ "Modern map": base }, { "1940s map": historic }).addTo(map);
     }
-    map.setView([51.58, -3.0], 9);
+    map.setView([54.5, -3.5], 5);
   }
 
   function drawMap() {
@@ -220,6 +220,9 @@
       el("p", { class: "kicker", text: "A likely war for someone like you" }),
       el("h1", { text: story.path.title }),
       story.place_note ? el("p", { class: "place-note", text: story.place_note }) : null,
+      story.profile.coverage ? el("p", { class: "coverage-note", text: story.profile.coverage.level === "area"
+        ? "Your town has local detail: " + story.profile.coverage.name + "."
+        : "This story uses " + story.profile.coverage.name + "-wide history; local detail for your town is still to come." }) : null,
       el("p", { text: story.path.why }),
       story.path.late_join ? el("p", { text: `You were too young at first, so the story follows your town until ${story.path.late_join}, when you could join.` }) : null);
     if (story.alternatives.length > 1) {
@@ -254,7 +257,7 @@
         el("ul", {},
           el("li", {}, el("a", { href: "https://www.cwgc.org/find-records/find-war-dead/", target: "_blank", rel: "noopener", text: "Commonwealth War Graves Commission, Find War Dead" }), " (servicemen and women, and civilians killed by enemy action)"),
           el("li", {}, el("a", { href: "https://www.iwm.org.uk/memorials", target: "_blank", rel: "noopener", text: "IWM War Memorials Register" }), " (memorials in and around " + story.profile.place + ")"),
-          el("li", {}, el("a", { href: "https://discovery.nationalarchives.gov.uk/results/r?_q=Monmouthshire%20Regiment%20war%20diary", target: "_blank", rel: "noopener", text: "The National Archives, Discovery" }), " (unit war diaries)")),
+          el("li", {}, el("a", { href: "https://discovery.nationalarchives.gov.uk/results/r?_q=" + encodeURIComponent(story.path.records_hint || "war diary"), target: "_blank", rel: "noopener", text: "The National Archives, Discovery" }), story.path.records_hint ? " (search: " + story.path.records_hint + ")" : " (unit war diaries)")),
         el("h3", { text: "How this story was made" }),
         el("ul", {}, story.assumptions.map((a) => el("li", { text: a }))),
         el("h3", { text: "All sources" }),

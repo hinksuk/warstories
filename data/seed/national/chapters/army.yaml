@@ -1,0 +1,2130 @@
+# Army chapters for the national paths: one block per division or brigade.
+# Text keeps to what the cited pages say. Fork odds say where they come from;
+# a division at full strength is taken as 18,347 men (bmh_infdiv), and where a
+# page gives no split of the losses the odds_basis says what was assumed.
+# Placeholders: see home.yaml.
+
+# --------------------------------------------------------- joining the Army
+- id: callup_army
+  title: Called up
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month} you turned 18, and your call-up papers came. Men aged 18 to
+    41 could be called up under the National Service (Armed Forces) Act 1939.
+    After basic and infantry training you were sent as a reinforcement to
+    {unit}.
+  sources: [wp_nsa1939]
+
+- id: volunteer_army
+  title: Volunteering
+  date: join
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In {join_month}, at 18, you volunteered for the Army. Conscription was never
+    applied to Northern Ireland, so everyone from there who served had chosen
+    to: an estimated 38,000 people. After training you were sent to {unit}.
+  sources: [iwm_ni]
+
+# ------------------------------------------------- 50th (Northumbrian) Div
+- id: d50_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Newcastle upon Tyne
+  lat: 54.978
+  lon: -1.618
+  text: >-
+    On 1 September 1939 the 50th (Northumbrian) Division was mobilised with the
+    rest of the Territorial Army. Its battalions came from the Royal
+    Northumberland Fusiliers, the Durham Light Infantry, the Green Howards and
+    the East Yorkshire Regiment. You are {age}.
+  sources: [wp_50div]
+
+- id: d50_france
+  title: France and Dunkirk
+  date: 1940-01-19
+  until: 1940-06-01
+  date_label: January to June 1940
+  place_name: Arras, France
+  lat: 50.291
+  lon: 2.777
+  text: >-
+    On 19 January 1940 the division landed at Cherbourg to join the British
+    Expeditionary Force. When the Germans attacked in May it advanced to the
+    River Dyle in Belgium, joined the counter-attack at Arras on 21 May, and
+    was pushed back into the Dunkirk perimeter. By 30 May it was down to about
+    2,400 men. It was taken off the beaches on the night of 1 June.
+  sources: [wp_50div, wp_dunkirk]
+  fork: &dunkirk
+    kind: battle
+    event: the fighting in France in 1940
+    remembered: >-
+      The dead of the 1940 campaign lie in Commonwealth War Graves Commission
+      cemeteries in France and Belgium, or are named on its memorials there.
+    deaths: "BEF, 10 May to 22 June 1940: 11,014 killed, 14,074 wounded, 41,338 missing or captured"
+    odds_basis: >-
+      Army-wide odds: the British Expeditionary Force, which was at most
+      390,000 strong, lost 11,014 killed or died of wounds, 14,074 wounded and
+      41,338 missing or captured. Infantrymen in the fighting faced higher odds
+      than men in the rear.
+    odds_source: [wp_bef]
+    odds: {survived: 0.8297, wounded: 0.0361, prisoner: 0.1060, killed: 0.0282}
+
+- id: d50_middle_east
+  title: To the Middle East
+  date: 1941-05-01
+  until: 1942-04-30
+  date_label: 1941
+  place_name: Cyprus, Iraq and Syria
+  lat: 34.80
+  lon: 36.00
+  text: >-
+    In April and May 1941 the division sailed for the Middle East. It served in
+    Cyprus, Iraq and Syria before it joined the Eighth Army in the Libyan
+    desert. You are {age}.
+  sources: [wp_50div]
+
+- id: d50_gazala
+  title: Gazala
+  date: 1942-06-01
+  until: 1942-07-31
+  date_label: Summer 1942
+  place_name: Gazala, Libya
+  lat: 32.15
+  lon: 23.12
+  text: >-
+    At Gazala in Libya, the 150th Brigade's position was overrun by noon on 1
+    June 1942, and all three of its battalions were captured. Through June the
+    Eighth Army fell back into Egypt; at Mersa Matruh on 27 June Private Adam
+    Wakenshaw of the Durham Light Infantry won a Victoria Cross, after his
+    death. Since the battle began the division had lost over 9,000 men.
+  sources: [wp_50div]
+  fork:
+    kind: battle
+    event: the Gazala battles
+    remembered: >-
+      The dead of the desert war lie in Commonwealth War Graves Commission
+      cemeteries in Libya and Egypt, or are named on the Alamein Memorial.
+    deaths: Over 9,000 casualties in the division
+    odds_basis: >-
+      Estimate. The division lost over 9,000 men from a strength of 18,347,
+      about 49 in 100. The source gives no split, so we assume 4 in 10 of the
+      losses were taken prisoner, since a whole brigade was captured, 4 in 10
+      wounded and 2 in 10 killed.
+    odds_source: [wp_50div, bmh_infdiv]
+    odds: {survived: 0.5095, wounded: 0.1962, prisoner: 0.1962, killed: 0.0981}
+
+- id: d50_alamein
+  title: El Alamein
+  date: 1942-10-23
+  until: 1942-11-04
+  date_label: October and November 1942
+  place_name: El Alamein, Egypt
+  lat: 30.83
+  lon: 28.95
+  text: >-
+    The Second Battle of El Alamein began on 23 October 1942. The Eighth Army,
+    195,000 strong, lost 13,560 men in twelve days but broke the German and
+    Italian armies. The division's 151st Brigade fought in Operation
+    Supercharge, the final break-through. You are {age}.
+  sources: [wp_50div, wp_alamein]
+
+- id: d50_tunisia
+  title: Mareth and Wadi Akarit
+  date: 1943-03-20
+  until: 1943-05-13
+  date_label: March and April 1943
+  place_name: Mareth, Tunisia
+  lat: 33.62
+  lon: 10.30
+  text: >-
+    In Tunisia the division attacked the Mareth Line from 20 to 22 March 1943,
+    and on 6 April it fought at Wadi Akarit, where Private Eric Anderson won a
+    Victoria Cross, after his death.
+  sources: [wp_50div]
+
+- id: d50_sicily
+  title: Sicily
+  date: 1943-07-10
+  until: 1943-08-17
+  date_label: July and August 1943
+  place_name: Primosole Bridge, Sicily
+  lat: 37.40
+  lon: 15.05
+  text: >-
+    On 10 July 1943 the division landed in Sicily, and from 14 to 17 July it
+    fought for Lentini and the Primosole Bridge. The campaign cost it 426
+    killed, 1,132 wounded and 545 missing. You are {age}.
+  sources: [wp_50div]
+  fork:
+    kind: battle
+    event: the fighting in Sicily
+    remembered: >-
+      The dead of the Sicily campaign lie in Commonwealth War Graves Commission
+      cemeteries in Sicily.
+    deaths: 426 killed, 1,132 wounded and 545 missing
+    odds_basis: >-
+      Division-wide odds: 426 killed, 1,132 wounded and 545 missing out of a
+      division of 18,347. Missing men are shown as taken prisoner.
+    odds_source: [wp_50div, bmh_infdiv]
+    odds: {survived: 0.8854, wounded: 0.0617, prisoner: 0.0297, killed: 0.0232}
+
+- id: d50_home
+  title: Home to train
+  date: 1943-11-01
+  until: 1944-05-31
+  date_label: November 1943
+  place_name: Liverpool
+  lat: 53.408
+  lon: -2.992
+  text: >-
+    In early November 1943 the division landed at Liverpool, back in Britain to
+    train for the invasion of France.
+  sources: [wp_50div]
+
+- id: d50_gold
+  title: D-Day, Gold Beach
+  date: 1944-06-06
+  until: 1944-08-13
+  date_label: 6 June 1944
+  place_name: Gold Beach, Normandy
+  lat: 49.34
+  lon: -0.56
+  text: >-
+    On D-Day, 6 June 1944, the division landed on Gold Beach at 07:25. Securing
+    the beachhead cost 400 casualties, 174 of them from the 1st Hampshires. Then
+    came weeks of fighting in the hedgerows around Tilly; by 18 July the
+    division had lost 4,476 men, 673 of them killed. You are {age}.
+  sources: [wp_50div, wp_normandy]
+  fork:
+    kind: battle
+    event: the Normandy campaign
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy, or are named on the Bayeux
+      Memorial.
+    deaths: 4,476 casualties, 673 of them killed, by 18 July 1944
+    odds_basis: >-
+      Division-wide odds: 673 killed and 3,803 other casualties out of 18,347 by
+      18 July. The source does not split wounded from missing, so all are shown
+      as wounded.
+    odds_source: [wp_50div, bmh_infdiv]
+    odds: {survived: 0.7560, wounded: 0.2073, prisoner: 0, killed: 0.0367}
+
+- id: d50_low_countries
+  title: Belgium and the Netherlands
+  date: 1944-09-08
+  until: 1944-11-29
+  date_label: September to November 1944
+  place_name: Nijmegen, Netherlands
+  lat: 51.84
+  lon: 5.86
+  text: >-
+    From 8 to 12 September 1944 the division crossed the Albert Canal and fought
+    for Geel in Belgium. During Operation Market Garden it kept the road open
+    near Uden and Veghel, then held the low "Island" north of Nijmegen through
+    October and November, losing almost 900 more men.
+  sources: [wp_50div]
+
+- id: d50_end
+  title: Back to Britain
+  date: 1944-12-14
+  until: 1945-05-08
+  date_label: December 1944
+  place_name: Britain
+  lat: 52.50
+  lon: -1.50
+  text: >-
+    On 29 November 1944 the division was relieved, and by mid December it was
+    back in Britain as a training division. Its fighting war was over. In August
+    1945 its headquarters became the headquarters of the British forces in
+    Norway.
+  sources: [wp_50div]
+
+# ------------------------------------------------- 49th (West Riding) Div
+- id: d49_mobilise
+  title: Mobilised
+  date: 1939-09-03
+  date_label: September 1939
+  place_name: York
+  lat: 53.960
+  lon: -1.087
+  text: >-
+    The 49th (West Riding) Division was mobilised on 3 September 1939 and began
+    the war guarding the north of England under Northern Command. You are
+    {age}.
+  sources: [wp_49div]
+
+- id: d49_norway
+  title: Norway
+  date: 1940-04-15
+  until: 1940-05-31
+  date_label: April and May 1940
+  place_name: Norway
+  lat: 61.00
+  lon: 9.50
+  text: >-
+    In April 1940 two of the division's brigades, the 146th and 148th, were sent
+    to Norway, and were driven out again in May. The 148th Brigade alone lost
+    well over 1,400 men.
+  sources: [wp_49div]
+
+- id: d49_iceland
+  title: Iceland
+  date: 1940-06-23
+  until: 1942-04-25
+  date_label: 1940 to 1942
+  place_name: Iceland
+  lat: 64.15
+  lon: -21.94
+  text: >-
+    From May 1940 the division's brigades garrisoned Iceland, and its
+    headquarters arrived on 23 June. In 1941 the men trained for mountain and
+    arctic warfare. You are {age}.
+  sources: [wp_49div]
+
+- id: d49_home
+  title: Back in Britain
+  date: 1942-04-26
+  until: 1944-06-12
+  date_label: 1942 to 1944
+  place_name: Britain
+  lat: 52.50
+  lon: 0.90
+  text: >-
+    In April 1942 the division came together again in South Wales. It trained
+    for landings in Scotland in 1943, and early in 1944 moved to East Anglia to
+    wait for the invasion of France.
+  sources: [wp_49div]
+
+- id: d49_normandy
+  title: Normandy
+  date: 1944-06-13
+  until: 1944-08-31
+  date_label: June to August 1944
+  place_name: Rauray, Normandy
+  lat: 49.16
+  lon: -0.60
+  text: >-
+    The division landed in Normandy on 13 June 1944. At Tilly-sur-Seulles on 16
+    June the 6th Duke of Wellington's lost about 230 men. On 25 June Operation
+    Martlet opened the Epsom offensive, and the 70th Brigade took Rauray on 27
+    June. After almost three months the division had lost over 5,000 men. You
+    are {age}.
+  sources: [wp_49div]
+  fork:
+    kind: battle
+    event: the Normandy campaign
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy, or are named on the Bayeux
+      Memorial.
+    deaths: Over 5,000 casualties in about three months
+    odds_basis: >-
+      Division-wide odds: over 5,000 casualties out of 18,347. The source does
+      not split them, so we use the division's split from Normandy to Arnhem
+      (1,642 killed out of about 12,600 casualties, about 13 in 100) and show
+      the rest as wounded.
+    odds_source: [wp_49div, bmh_infdiv]
+    odds: {survived: 0.7275, wounded: 0.2371, prisoner: 0, killed: 0.0354}
+
+- id: d49_le_havre
+  title: Le Havre
+  date: 1944-09-12
+  date_label: September 1944
+  place_name: Le Havre, France
+  lat: 49.49
+  lon: 0.11
+  text: >-
+    On 12 September 1944 the division took the port of Le Havre, in Operation
+    Astonia, at a cost of 19 killed and 282 wounded. Over 6,000 Germans were
+    captured.
+  sources: [wp_49div]
+
+- id: d49_netherlands
+  title: Into the Netherlands
+  date: 1944-10-20
+  until: 1945-03-31
+  date_label: Autumn and winter 1944
+  place_name: Roosendaal, Netherlands
+  lat: 51.53
+  lon: 4.46
+  text: >-
+    Late in September the division reached the south of the Netherlands and
+    freed Turnhout in Belgium. In late October, in Operation Pheasant, it took
+    Tilburg, Breda and Roosendaal. You are {age}.
+  sources: [wp_49div]
+  fork:
+    kind: battle
+    event: the fighting in the Netherlands
+    remembered: >-
+      The dead of the fighting in the Netherlands lie in Commonwealth War Graves
+      Commission cemeteries in the Netherlands and Belgium.
+    deaths: No figure found for this fighting
+    odds_basis: >-
+      Estimate, because no casualty figure for this fighting was found. From
+      Normandy to Arnhem the division lost about 12,600 men; taking away
+      Normandy and Le Havre leaves about 7,300 over some eight months, so we use
+      one month's share of a division of 18,347 (about 5 in 100), about 13 in
+      100 of them killed.
+    odds_source: [wp_49div, bmh_infdiv]
+    odds: {survived: 0.9500, wounded: 0.0435, prisoner: 0, killed: 0.0065}
+
+- id: d49_arnhem
+  title: Arnhem
+  date: 1945-04-14
+  until: 1945-05-08
+  date_label: April and May 1945
+  place_name: Arnhem, Netherlands
+  lat: 51.98
+  lon: 5.91
+  text: >-
+    In early April 1945 the division cleared "the Island" between Nijmegen and
+    Arnhem, then took Arnhem, with fewer than 200 casualties of its own. On 7
+    May, after the German surrender, it entered Utrecht and Amsterdam. From
+    Normandy to Arnhem it had lost 1,642 men killed. You are {age}.
+  sources: [wp_49div]
+
+# --------------------------------------------- 42nd (East Lancashire) Div
+- id: d42_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Manchester
+  lat: 53.481
+  lon: -2.243
+  text: >-
+    The 42nd (East Lancashire) Division was mobilised in September 1939. Its
+    battalions came from the Lancashire Fusiliers, the East Lancashire Regiment,
+    the Manchester Regiment, the King's Own Royal Regiment and the Border
+    Regiment. You are {age}.
+  sources: [wp_42div]
+
+- id: d42_france
+  title: France and Dunkirk
+  date: 1940-04-15
+  until: 1940-06-01
+  date_label: April to June 1940
+  place_name: River Escaut, Belgium
+  lat: 50.84
+  lon: 3.61
+  text: >-
+    In mid April 1940 the division crossed to France. On 19 May it went into the
+    line on the River Escaut, and was forced back to Dunkirk, from where it was
+    taken off on 31 May and 1 June. You are {age}.
+  sources: [wp_42div, wp_dunkirk]
+  fork: *dunkirk
+
+- id: d42_armour
+  title: Tanks, then broken up
+  date: 1941-11-01
+  until: 1943-10-31
+  date_label: 1941 to 1943
+  place_name: Britain
+  lat: 53.00
+  lon: -2.00
+  text: >-
+    On 1 November 1941 the division was turned into the 42nd Armoured Division,
+    its infantry brigades into armoured brigades. It never went overseas, and in
+    October 1943 it was broken up; many of its units went back to being
+    infantry, or were disbanded.
+  sources: [wp_42div]
+
+- id: d42_to_53
+  title: A new division
+  date: 1943-11-01
+  date_label: Late 1943
+  place_name: Kent
+  lat: 51.373
+  lon: 1.128
+  text: >-
+    Like many of the division's men, you were posted to another unit. This story
+    follows you into the 53rd (Welsh) Division, whose 158th Brigade by 1944
+    included the 1st East Lancashire Regiment. The division was in Kent,
+    waiting for the invasion of France.
+  sources: [wp_42div, wp_53div]
+
+# ---------------------------------------------------- 53rd (Welsh) Division
+- id: d53_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Wales
+  lat: 52.30
+  lon: -3.60
+  text: >-
+    The 53rd (Welsh) Division, a Territorial division, was mobilised in
+    September 1939. Its battalions came from the Royal Welch Fusiliers, the
+    Welch Regiment and the Monmouthshire Regiment, with the King's Shropshire
+    Light Infantry and the Herefordshire Regiment. You are {age}.
+  sources: [wp_53div]
+
+- id: d53_ulster
+  title: Guarding Ulster
+  date: 1939-10-01
+  until: 1941-10-31
+  date_label: October 1939 to 1941
+  place_name: Northern Ireland
+  lat: 54.35
+  lon: -6.65
+  text: >-
+    From October 1939 most of the division moved to Northern Ireland. From the
+    middle of 1940 it defended the south of Ulster in case of a German landing.
+    Then came long months of training.
+  sources: [wp_53div]
+
+- id: d53_kent
+  title: Waiting in Kent
+  date: 1941-11-01
+  until: 1944-05-31
+  date_label: 1941 to May 1944
+  place_name: Kent
+  lat: 51.373
+  lon: 1.128
+  text: >-
+    In November 1941 the division came back to the Welsh border, and from April
+    1942 it defended Kent. In the spring of 1944 came big exercises on the
+    South Downs and elsewhere, and in the last week of May the division moved to
+    Herne Bay to wait for the invasion of France.
+  sources: [wp_53div]
+
+- id: d53_normandy
+  title: Landing in Normandy
+  date: 1944-06-28
+  date_label: 28 June 1944
+  place_name: Normandy
+  lat: 49.335
+  lon: -0.46
+  text: >-
+    The division landed in Normandy at the end of June 1944, three weeks after
+    D-Day. It was the second-last British infantry division to land, and took
+    over positions in the Odon valley, south west of Caen. You are {age}.
+  sources: [wp_53div]
+
+- id: d53_odon
+  title: The Odon valley and Falaise
+  date: 1944-07-15
+  until: 1944-08-31
+  date_label: July and August 1944
+  place_name: Odon valley, Normandy
+  lat: 49.10
+  lon: -0.50
+  text: >-
+    In the Second Battle of the Odon in mid July, the division attacked towards
+    Évrecy and took Cahier, then held off counter-attacks. In August it pushed
+    beyond the Odon, crossed the Orne and helped close the Falaise Pocket. To
+    the end of August it lost 3,819 men killed, wounded or missing.
+  sources: [wp_53div, wp_greenline]
+  fork:
+    kind: battle
+    event: the fighting in Normandy
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy.
+    deaths: "53rd (Welsh) Division, to 31 August 1944: 585 killed, 2,856 wounded, 378 missing"
+    odds_basis: >-
+      Division-wide odds: 585 killed, 2,856 wounded and 378 missing out of a
+      division of 18,347 men. Most losses fell on the rifle companies, so for an
+      infantryman the real odds were higher. Missing men are shown as taken
+      prisoner.
+    odds_source: [wp_53div, bmh_infdiv]
+    odds: {survived: 0.7918, wounded: 0.1557, prisoner: 0.0206, killed: 0.0319}
+
+- id: d53_low_countries
+  title: Into the Low Countries
+  date: 1944-09-15
+  until: 1944-10-20
+  date_label: September 1944
+  place_name: south of Eindhoven
+  lat: 51.44
+  lon: 5.47
+  text: >-
+    After Normandy the division advanced through northern France and Belgium
+    into the Netherlands. When Operation Market Garden failed at Arnhem in late
+    September, it widened the corridor south of Eindhoven.
+  sources: [wp_53div]
+
+- id: d53_hertogenbosch
+  title: "'s-Hertogenbosch"
+  date: 1944-10-24
+  date_label: 24 to 27 October 1944
+  place_name: "'s-Hertogenbosch, Netherlands"
+  lat: 51.6978
+  lon: 5.3037
+  text: >-
+    From 24 October 1944 the division fought for the Dutch city of
+    's-Hertogenbosch, and freed it after four days of heavy fighting in the
+    streets. You are {age}.
+  sources: [wp_53div]
+  fork:
+    kind: battle
+    event: the battle for 's-Hertogenbosch
+    remembered: >-
+      The dead of the fighting in the Netherlands lie in Commonwealth War Graves
+      Commission cemeteries in the Netherlands.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no casualty figure for this battle was found. The
+      division lost 9,849 men in about ten months of fighting, so we use one
+      month's average share of a division of 18,347 (about 5 in 100), split in
+      the division's overall proportions of killed, wounded and missing.
+    odds_source: [wp_53div, bmh_infdiv]
+    odds: {survived: 0.9463, wounded: 0.0415, prisoner: 0.0040, killed: 0.0082}
+
+- id: d53_ardennes
+  title: The Ardennes
+  date: 1944-12-20
+  until: 1945-01-31
+  date_label: December 1944 to January 1945
+  place_name: Ardennes, Belgium
+  lat: 50.1828
+  lon: 5.5756
+  text: >-
+    When the Germans attacked in the Ardennes in December 1944, the division was
+    sent south and helped cut off the northern tip of the German salient in the
+    Battle of the Bulge. It was winter, in hills and forest.
+  sources: [wp_53div]
+
+- id: d53_reichswald
+  title: The Reichswald
+  date: 1945-02-08
+  date_label: February 1945
+  place_name: Reichswald forest, Germany
+  lat: 51.75
+  lon: 6.05
+  text: >-
+    On 8 February 1945 Operation Veritable began, and the division attacked into
+    the Reichswald, a forest on the German border. The thaw turned the ground
+    to mud, and the Germans flooded the river valleys. The division had almost
+    2,500 casualties. You are {age}.
+  sources: [wp_53div, wp_veritable]
+  fork:
+    kind: battle
+    event: the battle of the Reichswald
+    remembered: >-
+      Most British soldiers killed in this fighting are buried in the Reichswald
+      Forest War Cemetery, the largest Commonwealth war cemetery in Germany.
+    deaths: Almost 2,500 casualties in the division
+    odds_basis: >-
+      Division-wide odds: almost 2,500 casualties out of 18,347, split in the
+      proportions of the division's Normandy losses (585 killed, 2,856 wounded
+      and 378 missing).
+    odds_source: [wp_53div, bmh_infdiv]
+    odds: {survived: 0.8637, wounded: 0.1019, prisoner: 0.0135, killed: 0.0209}
+
+- id: d53_rhine
+  title: Over the Rhine
+  date: 1945-03-27
+  date_label: March 1945
+  place_name: Bocholt, Germany
+  lat: 51.838
+  lon: 6.615
+  text: >-
+    The division crossed the Rhine in Operation Plunder and pushed on into
+    Germany.
+  sources: [wp_53div]
+
+- id: d53_hamburg
+  title: Hamburg
+  date: 1945-05-03
+  date_label: May 1945
+  place_name: Hamburg, Germany
+  lat: 53.5511
+  lon: 9.9937
+  text: >-
+    The war in Europe ended with the division in Hamburg. In ten months of
+    fighting the 53rd (Welsh) Division had lost 9,849 men killed, wounded or
+    missing. You are {age}.
+  sources: [wp_53div]
+
+# --------------------------------------------- 59th (Staffordshire) Div
+- id: d59_form
+  title: A new division
+  date: 1939-09-15
+  date_label: September 1939
+  place_name: Stafford
+  lat: 52.807
+  lon: -2.117
+  text: >-
+    The 59th (Staffordshire) Division became active on 15 September 1939, a new
+    second-line Territorial division. Its battalions were raised in
+    Staffordshire, from the North and South Staffordshire Regiments. You are
+    {age}.
+  sources: [wp_59div]
+
+- id: d59_ulster
+  title: Northern Ireland
+  date: 1941-11-01
+  until: 1943-03-22
+  date_label: 1941 to 1943
+  place_name: Northern Ireland
+  lat: 54.35
+  lon: -6.65
+  text: >-
+    In November 1941 the division went to Northern Ireland, and it came back to
+    England on 22 March 1943 to prepare for the invasion of France.
+  sources: [wp_59div]
+
+- id: d59_normandy
+  title: The last to land
+  date: 1944-06-27
+  date_label: June 1944
+  place_name: Gold Beach, Normandy
+  lat: 49.34
+  lon: -0.56
+  text: >-
+    Between 21 and 27 June 1944 the division crossed to Normandy, landing at Le
+    Hamel on Gold Beach. It was the last British infantry division to arrive.
+    You are {age}.
+  sources: [wp_59div]
+
+- id: d59_charnwood
+  title: Charnwood and Noyers
+  date: 1944-07-08
+  until: 1944-07-31
+  date_label: July 1944
+  place_name: north of Caen
+  lat: 49.22
+  lon: -0.38
+  text: >-
+    At 04:20 on 8 July 1944 the division attacked north of Caen in Operation
+    Charnwood. It lost 1,200 men, 239 of them killed. A week later its attacks
+    on Noyers were thrown back, at a cost of 1,250 more.
+  sources: [wp_59div]
+  fork:
+    kind: battle
+    event: Operation Charnwood
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy.
+    deaths: 1,200 casualties, 239 of them killed
+    odds_basis: >-
+      Division-wide odds: 239 killed and 961 other casualties out of 18,347.
+      The source does not split wounded from missing, so all are shown as
+      wounded.
+    odds_source: [wp_59div, bmh_infdiv]
+    odds: {survived: 0.9346, wounded: 0.0524, prisoner: 0, killed: 0.0130}
+
+- id: d59_orne
+  title: Over the Orne
+  date: 1944-08-06
+  date_label: August 1944
+  place_name: River Orne, Normandy
+  lat: 49.03
+  lon: -0.42
+  text: >-
+    From 6 to 8 August 1944 the division crossed the River Orne and beat off
+    seven German counter-attacks. Captain David Jamieson of the 7th Royal
+    Norfolks won the Victoria Cross; the Norfolks, who took the worst of it,
+    lost 226 men. You are {age}.
+  sources: [wp_59div]
+
+- id: d59_broken_up
+  title: Broken up
+  date: 1944-08-26
+  date_label: 26 August 1944
+  place_name: Normandy
+  lat: 49.10
+  lon: -0.40
+  text: >-
+    The Army was short of infantry, and on 26 August 1944 the division was
+    broken up and its men spread across the 21st Army Group. This story follows
+    you into the 3rd Infantry Division.
+  sources: [wp_59div]
+
+# ------------------------------------------------------------ 46th Division
+- id: d46_form
+  title: A new division
+  date: 1939-10-02
+  date_label: October 1939
+  place_name: Derby
+  lat: 52.922
+  lon: -1.477
+  text: >-
+    The 46th Division was formed on 2 October 1939, a new second-line
+    Territorial division whose battalions came mainly from the North Midlands.
+    You are {age}.
+  sources: [wp_46div]
+
+- id: d46_france
+  title: France and Dunkirk
+  date: 1940-04-20
+  until: 1940-06-01
+  date_label: April to June 1940
+  place_name: La Bassée, France
+  lat: 50.53
+  lon: 2.81
+  text: >-
+    In April 1940 the division was sent to France as labour troops, without
+    most of its heavy equipment. In May it was ordered to the front, fought
+    around La Bassée and Dunkirk, and was taken off; three of its battalions
+    got away further west, from Cherbourg or Saint-Nazaire.
+  sources: [wp_46div, wp_dunkirk]
+  fork: *dunkirk
+
+- id: d46_tunisia
+  title: Tunisia
+  date: 1943-01-03
+  until: 1943-05-20
+  date_label: 1943
+  place_name: Hunt's Gap, Tunisia
+  lat: 36.85
+  lon: 9.43
+  text: >-
+    The division sailed for North Africa at the turn of 1943. From late February
+    it held Hunt's Gap against a German offensive and fought at Sedjenane, and
+    by 1 April it had won back the lost ground. Men of the division marched in
+    the Tunis victory parade on 20 May. You are {age}.
+  sources: [wp_46div]
+
+- id: d46_salerno
+  title: Salerno
+  date: 1943-09-09
+  until: 1943-09-30
+  date_label: September 1943
+  place_name: Salerno, Italy
+  lat: 40.59
+  lon: 14.93
+  text: >-
+    On 9 September 1943 the division landed at Salerno, south of Naples, in
+    Operation Avalanche, and held the beachhead against German counter-attacks
+    until about 16 September. By then the corps it fought in had lost over
+    6,000 men. You are {age}.
+  sources: [wp_46div, wp_italy]
+  fork: &salerno
+    kind: battle
+    event: the Salerno landings
+    remembered: >-
+      The dead of the Salerno landings lie in the Commonwealth War Graves
+      Commission's cemeteries in Italy.
+    deaths: Over 6,000 casualties in X Corps by 16 September
+    odds_basis: >-
+      Estimate. X Corps, built around the 46th and 56th Divisions (36,694 men at
+      full strength), lost over 6,000 men by 16 September. We split that in the
+      46th Division's proportions for the whole Italian campaign: 1,447 killed,
+      6,476 wounded and 1,957 missing.
+    odds_source: [wp_italy, wp_46div, bmh_infdiv]
+    odds: {survived: 0.8365, wounded: 0.1072, prisoner: 0.0324, killed: 0.0239}
+
+- id: d46_garigliano
+  title: The Volturno and the Garigliano
+  date: 1943-10-15
+  until: 1944-02-29
+  date_label: Winter 1943 to 1944
+  place_name: River Garigliano, Italy
+  lat: 41.25
+  lon: 13.75
+  text: >-
+    The division crossed the Volturno and reached the Garigliano River. Its
+    attempt to cross the Garigliano on 19 January 1944 failed, and it then
+    attacked into the Aurunci Mountains.
+  sources: [wp_46div]
+
+- id: d46_palestine
+  title: A rest in Palestine
+  date: 1944-03-15
+  until: 1944-06-30
+  date_label: Spring 1944
+  place_name: Palestine
+  lat: 32.08
+  lon: 34.78
+  text: >-
+    From March 1944 the division rested and refitted in Palestine, and almost
+    3,000 replacements arrived. You are {age}.
+  sources: [wp_46div]
+
+- id: d46_gothic
+  title: The Gothic Line
+  date: 1944-08-25
+  until: 1944-11-30
+  date_label: August to October 1944
+  place_name: Gemmano, Italy
+  lat: 43.90
+  lon: 12.58
+  text: >-
+    Back in Italy in July 1944, the division joined the Eighth Army. Operation
+    Olive began on 25 August, and in September it took Montegridolfo, Gemmano,
+    Montescudo and Verucchio on the Gothic Line. In October it crossed ten
+    rivers and took Cesena on 20 October. From Salerno to the end of the Gothic
+    Line it lost 9,880 men. You are {age}.
+  sources: [wp_46div]
+  fork: &gothic
+    kind: battle
+    event: the fighting on the Gothic Line
+    remembered: >-
+      The dead of the Gothic Line lie in the Commonwealth War Graves
+      Commission's cemeteries in Italy.
+    deaths: "46th Division, Salerno to the Gothic Line: 1,447 killed, 6,476 wounded, 1,957 missing"
+    odds_basis: >-
+      Estimate. The 46th Division lost 9,880 men in about nine months of
+      fighting in Italy, so we use two months' average share of a division of
+      18,347 (about 12 in 100), split in those proportions of killed, wounded
+      and missing.
+    odds_source: [wp_46div, bmh_infdiv]
+    odds: {survived: 0.8804, wounded: 0.0784, prisoner: 0.0237, killed: 0.0175}
+
+- id: d46_greece
+  title: Greece
+  date: 1944-12-04
+  until: 1945-04-15
+  date_label: December 1944 to April 1945
+  place_name: Piraeus, Greece
+  lat: 37.94
+  lon: 23.64
+  text: >-
+    On 4 December 1944 the division's 139th Brigade landed at Piraeus, in the
+    middle of the Greek civil war, and the rest of the division followed. It
+    was relieved in April 1945 and went back to Italy.
+  sources: [wp_46div]
+
+- id: d46_austria
+  title: Austria
+  date: 1945-05-10
+  date_label: May 1945
+  place_name: Styria, Austria
+  lat: 47.07
+  lon: 15.44
+  text: >-
+    When the war in Europe ended, the division moved into Austria, and in July
+    took over Styria. You are {age}.
+  sources: [wp_46div]
+
+# -------------------------------------------------- 3rd Infantry Division
+- id: d3_france
+  title: France
+  date: 1939-09-28
+  until: 1940-05-09
+  date_label: September 1939
+  place_name: Franco-Belgian border
+  lat: 50.63
+  lon: 3.06
+  text: >-
+    Just under a month after war broke out, the 3rd Infantry Division, a
+    Regular Army division, went to France under Major-General Bernard
+    Montgomery, as part of the British Expeditionary Force. You are {age}.
+  sources: [wp_3div]
+
+- id: d3_dunkirk
+  title: Back to Dunkirk
+  date: 1940-05-26
+  until: 1940-06-04
+  date_label: May 1940
+  place_name: Dunkirk, France
+  lat: 51.03
+  lon: 2.37
+  text: >-
+    In May 1940 the German attack split the BEF from the French Army. The
+    division fought rearguard actions on the way back to Dunkirk, and between
+    26 May and 4 June more than 338,000 Allied soldiers were brought home from
+    its harbour and beaches.
+  sources: [wp_3div, wp_dunkirk]
+  fork: *dunkirk
+
+- id: d3_home
+  title: Four years of training
+  date: 1940-07-01
+  until: 1944-05-31
+  date_label: 1940 to 1944
+  place_name: Britain
+  lat: 51.00
+  lon: -1.40
+  text: >-
+    Back in Britain the division was rebuilt and trained, and its brigades were
+    reshuffled more than once. By 1944 it was training to lead the invasion of
+    France.
+  sources: [wp_3div]
+
+- id: d3_sword
+  title: D-Day, Sword Beach
+  date: 1944-06-06
+  date_label: 6 June 1944
+  place_name: Sword Beach, Normandy
+  lat: 49.29
+  lon: -0.30
+  text: >-
+    On 6 June 1944 the 3rd Division was the first British formation to land on
+    Sword Beach: the 8th Brigade first, then the 185th and the 9th. You are
+    {age}.
+  images: []
+  sources: [wp_3div, wp_normandy]
+  fork:
+    kind: battle
+    event: the landing on Sword Beach
+    remembered: >-
+      The dead of D-Day lie in Commonwealth War Graves Commission cemeteries
+      across Normandy, or are named on the Bayeux Memorial.
+    deaths: Allied casualties on Sword Beach estimated as high as 1,000
+    odds_basis: >-
+      Estimate: up to 1,000 Allied casualties on Sword Beach, against a division
+      of 18,347, split in the proportion of all Allied D-Day casualties who were
+      killed (4,414 confirmed dead out of at least 10,000).
+    odds_source: [wp_normandy, bmh_infdiv]
+    odds: {survived: 0.9455, wounded: 0.0304, prisoner: 0, killed: 0.0241}
+
+- id: d3_caen
+  title: Caen
+  date: 1944-07-08
+  until: 1944-08-31
+  date_label: July and August 1944
+  place_name: Caen, Normandy
+  lat: 49.18
+  lon: -0.37
+  text: >-
+    The division fought through the long battle for Caen, in Operation
+    Charnwood and Operation Goodwood. In August Corporal Sidney Bates of the 1st
+    Royal Norfolks won a Victoria Cross, after his death. You are {age}.
+  sources: [wp_3div]
+  fork:
+    kind: battle
+    event: the battle for Caen
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy, or are named on the Bayeux
+      Memorial.
+    deaths: "3rd Division, Sword Beach to Bremen: 2,586 killed, over 12,000 wounded"
+    odds_basis: >-
+      Estimate. From Sword Beach to Bremen the division lost 2,586 killed and
+      over 12,000 wounded in about eleven months, so we use two months' average
+      share of a division of 18,347.
+    odds_source: [wp_3div, bmh_infdiv]
+    odds: {survived: 0.8555, wounded: 0.1189, prisoner: 0, killed: 0.0256}
+
+- id: d3_netherlands
+  title: Belgium and the Netherlands
+  date: 1944-09-15
+  until: 1945-02-28
+  date_label: Autumn and winter 1944
+  place_name: Netherlands
+  lat: 51.53
+  lon: 5.97
+  text: >-
+    From Paris the division advanced towards the Rhine, and fought through
+    Belgium and the Netherlands in the autumn and winter of 1944.
+  sources: [wp_3div]
+
+- id: d3_germany
+  title: Into Germany
+  date: 1945-03-15
+  until: 1945-05-05
+  date_label: Spring 1945
+  place_name: Bremen, Germany
+  lat: 53.08
+  lon: 8.80
+  text: >-
+    In 1945 the division took part in the invasion of Germany. In March Private
+    James Stokes of the 2nd King's Shropshire Light Infantry won a Victoria
+    Cross, after his death. The division ended the war near Bremen; from Sword
+    Beach it had lost 2,586 men killed and over 12,000 wounded. A move to Berlin,
+    and another to the war against Japan, were planned and then cancelled. You
+    are {age}.
+  sources: [wp_3div]
+
+# ------------------------------------------------------------ 18th Division
+- id: d18_form
+  title: A new division
+  date: 1939-09-30
+  date_label: September 1939
+  place_name: Norwich
+  lat: 52.631
+  lon: 1.297
+  text: >-
+    The 18th Division became active on 30 September 1939, a new second-line
+    Territorial division. Its men came from East Anglia: Norfolk, Suffolk,
+    Cambridgeshire, Essex, and Bedfordshire and Hertfordshire. You are {age}.
+  sources: [wp_18div]
+
+- id: d18_home
+  title: Guarding Britain
+  date: 1940-01-01
+  until: 1941-10-27
+  date_label: 1940 and 1941
+  place_name: Norfolk
+  lat: 52.70
+  lon: 1.00
+  text: >-
+    In 1940 the division guarded airfields in Norfolk, with far less equipment
+    than it should have had after Dunkirk. In the autumn it moved to Scotland,
+    and in April 1941 to North West England and the West Midlands.
+  sources: [wp_18div]
+
+- id: d18_sail
+  title: Bound for the Far East
+  date: 1941-10-28
+  until: 1942-01-28
+  date_label: October to December 1941
+  place_name: Bombay, India
+  lat: 18.94
+  lon: 72.84
+  text: >-
+    On 28 October 1941 the division sailed from Liverpool in convoy CT.5, and
+    reached Halifax in Nova Scotia on 7 November. When Japan entered the war,
+    the convoy was turned towards the Far East, and most of the division
+    reached Bombay on 27 December. You are {age}.
+  sources: [wp_18div]
+
+- id: d18_singapore
+  title: The fall of Singapore
+  date: 1942-02-08
+  date_label: February 1942
+  place_name: Singapore
+  lat: 1.35
+  lon: 103.82
+  text: >-
+    The main body of the division reached Singapore between 29 January and 5
+    February 1942, at full strength but short of training. On 8 February the
+    Japanese landed on the island, and on 15 February the garrison
+    surrendered. About 80,000 British, Indian, Australian and local troops
+    became prisoners of war. You are {age}.
+  sources: [wp_18div, wp_singapore]
+  fork:
+    kind: battle
+    event: the fall of Singapore
+    remembered: >-
+      The Commonwealth War Graves Commission cares for the graves and memorials
+      of the dead of the Malaya and Singapore campaign in Singapore.
+    deaths: About 5,000 Commonwealth men killed or wounded; about 80,000 taken prisoner
+    odds_basis: >-
+      Estimate. About 5,000 Commonwealth men were killed or wounded in the week
+      of fighting, most of them Australian, and the rest of the garrison was
+      captured. For a man of the 18th Division, about 15,000 strong, we assume 3
+      in 100 killed and 4 in 100 wounded; everyone else became a prisoner,
+      including the wounded. Coming through unhurt also meant captivity, so
+      fate never picks it separately.
+    odds_source: [wp_singapore, wp_18div]
+    odds: {survived: 0, wounded: 0.04, prisoner: 0.93, killed: 0.03}
+    outcome_chapters:
+      survived: d18_captured
+      prisoner: d18_captured
+      wounded: d18_captured_wounded
+
+- id: d18_captured
+  title: Prisoner of war
+  date: fork
+  date_label: 15 February 1942
+  place_name: Singapore
+  text: >-
+    You came through the fighting, and on 15 February 1942 you became a
+    prisoner of the Japanese with the rest of the garrison.
+  sources: [wp_singapore]
+  continues: true
+
+- id: d18_captured_wounded
+  title: Wounded and captured
+  date: fork
+  date_label: 15 February 1942
+  place_name: Singapore
+  text: >-
+    You were wounded in the fighting, and when the garrison surrendered on 15
+    February 1942 you became a prisoner of the Japanese with everyone else.
+  sources: [wp_singapore]
+  continues: true
+
+- id: d18_changi
+  title: Changi
+  date: 1942-05-01
+  until: 1942-09-15
+  date_label: 1942
+  place_name: Changi, Singapore
+  lat: 1.357
+  lon: 103.99
+  text: >-
+    The prisoners were held at first at Changi. From May 1942 British prisoners
+    were moved out by train to Ban Pong in Thailand, to build a railway for the
+    Japanese through the jungle to Burma.
+  sources: [wp_burma_rly]
+
+- id: d18_railway
+  title: The Burma Railway
+  date: 1942-09-16
+  until: 1943-10-25
+  date_label: September 1942 to October 1943
+  place_name: Thailand
+  lat: 14.02
+  lon: 99.53
+  text: >-
+    Building began on 16 September 1942, and the line opened on 25 October
+    1943. Of the 30,131 prisoners from Britain, British India and the crown
+    colonies who worked on it, 6,904 died: 23 in every 100. You are {age}.
+  sources: [wp_burma_rly]
+  fork:
+    kind: captivity
+    event: the Burma Railway
+    remembered: >-
+      The Commonwealth War Graves Commission cares for the graves of the
+      prisoners who died on the railway, in war cemeteries in Thailand and
+      Burma.
+    deaths: 6,904 of 30,131 British, British Indian and colonial prisoners died
+    odds_basis: >-
+      Odds for prisoners from Britain, British India and the crown colonies:
+      6,904 deaths out of 30,131 who worked on the railway.
+    odds_source: [wp_burma_rly]
+    odds: {survived: 0.7709, killed: 0.2291}
+
+- id: d18_freed
+  title: Freedom
+  date: 1945-08-15
+  date_label: August 1945
+  place_name: Thailand
+  lat: 13.75
+  lon: 100.50
+  text: >-
+    Japan surrendered on 15 August 1945, and the prisoners were freed. Over the
+    three years more than one in three of the men of the 18th Division had died
+    in captivity. You are {age}.
+  sources: [wp_18div, wp_vj]
+
+# --------------------------------------------------- 56th (London) Division
+- id: d56_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  until: 1942-10-31
+  date_label: 1939 to 1942
+  place_name: London
+  lat: 51.5074
+  lon: -0.1278
+  text: >-
+    London's Territorial division was mobilised in September 1939 as the 1st
+    (London) Motor Division. It became an infantry division in June 1940 and
+    was renamed the 56th (London) Division on 18 November 1940. Through the
+    Battle of France and after, it stayed in Britain. You are {age}.
+  sources: [wp_56div]
+
+- id: d56_middle_east
+  title: Iraq and Palestine
+  date: 1942-11-01
+  until: 1943-03-31
+  date_label: November 1942
+  place_name: Iraq
+  lat: 33.31
+  lon: 44.36
+  text: >-
+    In November 1942 the division moved to the Middle East and served in Iraq
+    and Palestine. In March and April 1943 it moved through Egypt and Libya to
+    the front.
+  sources: [wp_56div]
+
+- id: d56_tunisia
+  title: Tunisia
+  date: 1943-04-20
+  until: 1943-05-13
+  date_label: Spring 1943
+  place_name: Tunisia
+  lat: 36.10
+  lon: 10.20
+  text: >-
+    The division fought in the last weeks of the campaign in Tunisia, which
+    ended in May 1943 with the surrender of the German and Italian armies in
+    North Africa. You are {age}.
+  sources: [wp_56div]
+
+- id: d56_salerno
+  title: Salerno
+  date: 1943-09-09
+  until: 1943-09-30
+  date_label: September 1943
+  place_name: Salerno, Italy
+  lat: 40.59
+  lon: 14.93
+  text: >-
+    On 9 September 1943 the division landed at Salerno, south of Naples, with
+    the 46th Division, in Operation Avalanche. By 16 September the corps they
+    fought in had lost over 6,000 men. You are {age}.
+  sources: [wp_56div, wp_italy]
+  fork: *salerno
+
+- id: d56_volturno
+  title: The Volturno
+  date: 1943-10-12
+  until: 1943-12-31
+  date_label: October to December 1943
+  place_name: River Volturno, Italy
+  lat: 41.10
+  lon: 14.20
+  text: >-
+    In October 1943 the division crossed the Volturno Line, and fought on into
+    the mountains of the Bernhardt Line.
+  sources: [wp_56div]
+
+- id: d56_cassino_anzio
+  title: Cassino and Anzio
+  date: 1944-01-17
+  until: 1944-03-31
+  date_label: January to March 1944
+  place_name: Anzio, Italy
+  lat: 41.45
+  lon: 12.62
+  text: >-
+    From January 1944 the division fought near Monte Cassino, then in the
+    Anzio beachhead, until it was relieved in March. You are {age}.
+  sources: [wp_56div]
+  fork:
+    kind: battle
+    event: the fighting at Cassino and Anzio
+    remembered: >-
+      The dead of Cassino and Anzio lie in the Commonwealth War Graves
+      Commission's cemeteries in Italy.
+    deaths: No figure found for the division
+    odds_basis: >-
+      Estimate, because no casualty figure for the 56th Division was found. We
+      use the average monthly loss of the 46th Division, which fought beside it
+      in Italy (9,880 men in about nine months), for two months.
+    odds_source: [wp_46div, bmh_infdiv]
+    odds: {survived: 0.8804, wounded: 0.0784, prisoner: 0.0237, killed: 0.0175}
+
+- id: d56_egypt
+  title: A rest in Egypt
+  date: 1944-04-01
+  until: 1944-06-30
+  date_label: Spring 1944
+  place_name: Egypt
+  lat: 30.05
+  lon: 31.24
+  text: >-
+    The division was taken out of the line to rest in Egypt.
+  sources: [wp_56div]
+
+- id: d56_gothic
+  title: The Gothic Line
+  date: 1944-08-25
+  until: 1944-12-31
+  date_label: Summer and autumn 1944
+  place_name: Gothic Line, Italy
+  lat: 43.90
+  lon: 12.58
+  text: >-
+    In July 1944 the division went back to Italy and fought along the Gothic
+    Line. You are {age}.
+  sources: [wp_56div]
+  fork:
+    <<: *gothic
+    odds_basis: >-
+      Estimate, because no casualty figure for the 56th Division was found. We
+      use the average monthly loss of the 46th Division, which fought beside it
+      on the Gothic Line (9,880 men in about nine months), for two months.
+
+- id: d56_grapeshot
+  title: The last offensive
+  date: 1945-04-09
+  until: 1945-05-02
+  date_label: April 1945
+  place_name: northern Italy
+  lat: 44.60
+  lon: 11.80
+  text: >-
+    In April 1945 the division took part in Operation Grapeshot, the offensive
+    that ended the war in Italy. You are {age}.
+  sources: [wp_56div]
+
+# ---------------------------------------------------- 131st (Queen's) Bde
+- id: q_mobilise
+  title: Mobilised
+  date: 1939-08-25
+  date_label: Late August 1939
+  place_name: Guildford
+  lat: 51.236
+  lon: -0.570
+  text: >-
+    Late in August 1939 the 131st Brigade, Territorial battalions of the Queen's
+    Royal Regiment, was mobilised. On 7 October it joined the 44th (Home
+    Counties) Division. You are {age}.
+  sources: [wp_131bde]
+
+- id: q_france
+  title: France and Dunkirk
+  date: 1940-04-03
+  until: 1940-05-31
+  date_label: April and May 1940
+  place_name: France
+  lat: 50.70
+  lon: 3.20
+  text: >-
+    On 3 April 1940 the brigade landed in France to join the British
+    Expeditionary Force. It fought in the Battle of France and fell back to
+    Dunkirk, and was taken off on 31 May. The 1/6th Queen's had lost 9 officers
+    and 400 men, and the 1/5th 125.
+  sources: [wp_131bde, wp_dunkirk]
+  fork: *dunkirk
+
+- id: q_desert
+  title: The desert
+  date: 1942-08-01
+  until: 1942-10-22
+  date_label: August to October 1942
+  place_name: Alam el Halfa, Egypt
+  lat: 30.76
+  lon: 29.10
+  text: >-
+    In May 1942 the division was sent to North Africa, and the brigade arrived
+    in August to join the Eighth Army. It fought at Alam el Halfa at the end of
+    August, and in Operation Braganza late in September, which cost the 1/5th
+    Queen's 272 men killed, wounded or missing. You are {age}.
+  sources: [wp_131bde]
+
+- id: q_alamein
+  title: El Alamein
+  date: 1942-10-23
+  until: 1942-11-04
+  date_label: October and November 1942
+  place_name: El Alamein, Egypt
+  lat: 30.83
+  lon: 28.95
+  text: >-
+    At the Second Battle of El Alamein the 1/5th Queen's had 118 casualties and
+    the 1/6th 197. On 1 November 1942 the brigade became the 131st Lorried
+    Infantry Brigade, part of the 7th Armoured Division, the Desert Rats.
+  sources: [wp_131bde, wp_alamein]
+  fork:
+    kind: battle
+    event: the Second Battle of El Alamein
+    remembered: >-
+      The dead of El Alamein lie in the El Alamein War Cemetery, or are named on
+      the Alamein Memorial.
+    deaths: "Eighth Army: 2,350 killed, 8,950 wounded, 2,260 missing"
+    odds_basis: >-
+      Army-wide odds: the Eighth Army, 195,000 strong, lost 2,350 killed, 8,950
+      wounded and 2,260 missing. Infantry in the attack faced higher odds.
+      Missing men are shown as taken prisoner.
+    odds_source: [wp_alamein]
+    odds: {survived: 0.9304, wounded: 0.0459, prisoner: 0.0116, killed: 0.0121}
+
+- id: q_tunisia
+  title: Tunisia
+  date: 1943-03-01
+  until: 1943-05-13
+  date_label: Spring 1943
+  place_name: Tunisia
+  lat: 36.10
+  lon: 10.20
+  text: >-
+    The brigade fought through the Tunisian campaign until the German and
+    Italian armies in North Africa surrendered in May 1943.
+  sources: [wp_131bde]
+
+- id: q_salerno
+  title: Italy
+  date: 1943-09-16
+  until: 1943-12-31
+  date_label: September to December 1943
+  place_name: Salerno, Italy
+  lat: 40.59
+  lon: 14.93
+  text: >-
+    On 16 September 1943 the brigade landed at Salerno, and later that autumn
+    helped break through the Volturno Line. You are {age}.
+  sources: [wp_131bde]
+
+- id: q_home
+  title: Home to train
+  date: 1944-01-10
+  until: 1944-06-06
+  date_label: January 1944
+  place_name: Britain
+  lat: 52.00
+  lon: 0.50
+  text: >-
+    In early January 1944 the brigade came home to Britain, to prepare for the
+    invasion of France.
+  sources: [wp_131bde]
+
+- id: q_normandy
+  title: Normandy
+  date: 1944-06-07
+  until: 1944-08-31
+  date_label: June to August 1944
+  place_name: Villers-Bocage, Normandy
+  lat: 49.08
+  lon: -0.66
+  text: >-
+    The brigade began fighting in Normandy on 7 June 1944, at Villers-Bocage
+    and in Operations Goodwood and Bluecoat. You are {age}.
+  sources: [wp_131bde]
+  fork:
+    kind: battle
+    event: the Normandy campaign
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy, or are named on the Bayeux
+      Memorial.
+    deaths: No figure found for the brigade
+    odds_basis: >-
+      Estimate, because no casualty figure for the brigade was found. We use
+      the 3rd Division's average monthly loss in North West Europe (2,586
+      killed and over 12,000 wounded in about eleven months, out of 18,347) for
+      two months.
+    odds_source: [wp_3div, bmh_infdiv]
+    odds: {survived: 0.8555, wounded: 0.1189, prisoner: 0, killed: 0.0256}
+
+- id: q_rhine
+  title: The Rhine
+  date: 1945-03-24
+  until: 1945-05-05
+  date_label: Early 1945
+  place_name: River Rhine, Germany
+  lat: 51.70
+  lon: 6.45
+  text: >-
+    In early 1945 the brigade fought in Operation Blackcock, and in March it
+    crossed the Rhine in Operation Plunder.
+  sources: [wp_131bde]
+
+- id: q_berlin
+  title: Berlin
+  date: 1945-07-21
+  date_label: Summer 1945
+  place_name: Berlin, Germany
+  lat: 52.516
+  lon: 13.378
+  text: >-
+    After the war in Europe ended, the brigade marched in the Berlin Victory
+    Parade. You are {age}.
+  sources: [wp_131bde]
+
+# ----------------------------------------------------- 43rd (Wessex) Div
+- id: d43_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Salisbury
+  lat: 51.069
+  lon: -1.795
+  text: >-
+    The 43rd (Wessex) Division, the Territorial division of the West Country,
+    was mobilised in September 1939. Its battalions came from the Hampshire
+    Regiment, the Somerset Light Infantry, the Wiltshire Regiment and the
+    Dorsetshire Regiment. You are {age}.
+  sources: [wp_43div]
+
+- id: d43_home
+  title: Four years in Britain
+  date: 1940-01-01
+  until: 1944-06-23
+  date_label: 1940 to 1944
+  place_name: Britain
+  lat: 51.20
+  lon: 0.50
+  text: >-
+    The division spent four years in Britain, guarding against invasion and
+    training for the return to France.
+  sources: [wp_43div]
+
+- id: d43_normandy
+  title: Normandy
+  date: 1944-06-24
+  date_label: June 1944
+  place_name: Bayeux, Normandy
+  lat: 49.276
+  lon: -0.703
+  text: >-
+    On 24 June 1944 the division gathered at Bayeux in Normandy, two days
+    before Operation Epsom began. You are {age}.
+  sources: [wp_43div]
+
+- id: d43_hill112
+  title: Hill 112
+  date: 1944-07-10
+  date_label: 10 and 11 July 1944
+  place_name: Hill 112, Normandy
+  lat: 49.13
+  lon: -0.48
+  text: >-
+    On 10 July 1944, in Operation Jupiter, the division attacked to take back
+    Hill 112, south west of Caen. It lost 2,000 men in two days. When the 5th
+    Duke of Cornwall's Light Infantry was pushed off the hill, only 60 of its
+    attackers came back down.
+  sources: [wp_43div, wp_jupiter]
+  fork:
+    kind: battle
+    event: the battle for Hill 112
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy, or are named on the Bayeux
+      Memorial.
+    deaths: 2,000 casualties in the division
+    odds_basis: >-
+      Division-wide odds: 2,000 casualties out of 18,347, split in the
+      proportions of the division's losses from June 1944 to May 1945 (almost
+      3,000 killed out of well over 12,500). The source does not split wounded
+      from missing, so all are shown as wounded.
+    odds_source: [wp_jupiter, wp_43div, bmh_infdiv]
+    odds: {survived: 0.8910, wounded: 0.0828, prisoner: 0, killed: 0.0262}
+
+- id: d43_pincon
+  title: Mont Pinçon and the Seine
+  date: 1944-08-06
+  until: 1944-08-31
+  date_label: August 1944
+  place_name: Mont Pinçon, Normandy
+  lat: 48.97
+  lon: -0.62
+  text: >-
+    In Operation Bluecoat the division took Mont Pinçon on 6 August 1944. On the
+    evening of 25 August it began the assault crossing of the Seine at Vernon.
+  sources: [wp_43div]
+
+- id: d43_nijmegen
+  title: Nijmegen
+  date: 1944-09-21
+  until: 1944-10-31
+  date_label: September 1944
+  place_name: Nijmegen, Netherlands
+  lat: 51.84
+  lon: 5.86
+  text: >-
+    In Operation Market Garden the division reached Nijmegen on 21 September
+    1944 and tried to push on to the airborne troops at Arnhem. By 25 September
+    the 1st Airborne Division there had been all but destroyed. You are {age}.
+  sources: [wp_43div]
+
+- id: d43_geilenkirchen
+  title: Geilenkirchen
+  date: 1944-11-18
+  until: 1945-01-31
+  date_label: November 1944
+  place_name: Geilenkirchen, Germany
+  lat: 50.96
+  lon: 6.12
+  text: >-
+    On 18 November 1944 the division attacked the German town of Geilenkirchen
+    in Operation Clipper, and took it the next day.
+  sources: [wp_43div]
+
+- id: d43_reichswald
+  title: The Reichswald
+  date: 1945-02-10
+  until: 1945-03-10
+  date_label: February 1945
+  place_name: Kleve, Germany
+  lat: 51.79
+  lon: 6.14
+  text: >-
+    In February 1945, in Operation Veritable, the division fought through the
+    Rhineland towards Kleve and Goch, in mud and flood water. You are {age}.
+  sources: [wp_43div, wp_veritable]
+  fork:
+    kind: battle
+    event: the Rhineland battles
+    remembered: >-
+      Most British soldiers killed in this fighting are buried in the Reichswald
+      Forest War Cemetery, the largest Commonwealth war cemetery in Germany.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no figure for this battle was found. The division lost
+      well over 12,500 men, almost 3,000 of them killed, in about eleven months,
+      so we use one month's average share of a division of 18,347.
+    odds_source: [wp_43div, bmh_infdiv]
+    odds: {survived: 0.9380, wounded: 0.0471, prisoner: 0, killed: 0.0149}
+
+- id: d43_bremen
+  title: Bremen
+  date: 1945-03-25
+  until: 1945-05-05
+  date_label: March to May 1945
+  place_name: Bremen, Germany
+  lat: 53.08
+  lon: 8.80
+  text: >-
+    On 25 March 1945 the division's leading brigade crossed the Rhine, and it
+    fought on to Bremen and Cuxhaven, where its war ended on 5 May. From June
+    1944 it had lost well over 12,500 men, almost 3,000 of them killed. You are
+    {age}.
+  sources: [wp_43div]
+
+# --------------------------------------------------- 51st (Highland) Div
+- id: d51_mobilise
+  title: Mobilised
+  date: 1939-09-01
+  date_label: September 1939
+  place_name: Perth
+  lat: 56.396
+  lon: -3.437
+  text: >-
+    The 51st (Highland) Division was mobilised in September 1939. Its battalions
+    came from the Seaforth Highlanders, the Cameron Highlanders, the Black
+    Watch, the Gordon Highlanders and the Argyll and Sutherland Highlanders.
+    You are {age}.
+  sources: [wp_51div]
+
+- id: d51_st_valery
+  title: St Valéry
+  date: 1940-06-12
+  date_label: June 1940
+  place_name: St Valéry-en-Caux, France
+  lat: 49.87
+  lon: 0.71
+  text: >-
+    From 22 April 1940 the division held part of the Maginot Line in front of
+    the Hackenberg fort. When the Germans broke through, it was cut off on the
+    Channel coast, and on 12 June 1940, at St Valéry-en-Caux, more than 10,000
+    of its men were taken prisoner. About a third of the division, Arkforce,
+    got away from Le Havre. You are {age}.
+  sources: [wp_51div]
+  fork:
+    kind: battle
+    event: the fall of St Valéry
+    remembered: >-
+      The dead of the 1940 campaign lie in Commonwealth War Graves Commission
+      cemeteries in France, or are named on its memorials there.
+    deaths: More than 10,000 taken prisoner
+    odds_basis: >-
+      Estimate. More than 10,000 men were captured out of a division of about
+      18,347, and about a third got away with Arkforce. No count of the killed
+      and wounded was found, so we assume 2 in 100 for each.
+    odds_source: [wp_51div, bmh_infdiv]
+    odds: {survived: 0.4150, wounded: 0.0200, prisoner: 0.5450, killed: 0.0200}
+
+- id: d51_reformed
+  title: A new Highland Division
+  date: 1940-08-07
+  until: 1942-07-31
+  date_label: 1940 to 1942
+  place_name: Scotland
+  lat: 57.00
+  lon: -3.80
+  text: >-
+    In August 1940 the 9th (Highland) Division was renamed the 51st, and a new
+    Highland Division trained in Britain, with the men who had got away from
+    France. You are {age}.
+  sources: [wp_51div]
+
+- id: d51_alamein
+  title: El Alamein
+  date: 1942-10-23
+  until: 1942-11-04
+  date_label: October and November 1942
+  place_name: El Alamein, Egypt
+  lat: 30.83
+  lon: 28.95
+  text: >-
+    The division reached North Africa in August 1942, and at the Second Battle
+    of El Alamein it had some 2,000 casualties. You are {age}.
+  sources: [wp_51div, wp_alamein]
+  fork:
+    kind: battle
+    event: the Second Battle of El Alamein
+    remembered: >-
+      The dead of El Alamein lie in the El Alamein War Cemetery, or are named on
+      the Alamein Memorial.
+    deaths: Some 2,000 casualties in the division
+    odds_basis: >-
+      Division-wide odds: some 2,000 casualties out of 18,347, split in the
+      Eighth Army's proportions at Alamein (2,350 killed, 8,950 wounded, 2,260
+      missing).
+    odds_source: [wp_51div, wp_alamein, bmh_infdiv]
+    odds: {survived: 0.8910, wounded: 0.0719, prisoner: 0.0182, killed: 0.0189}
+
+- id: d51_sicily
+  title: Tunisia and Sicily
+  date: 1943-04-06
+  until: 1943-08-17
+  date_label: April to August 1943
+  place_name: Sicily
+  lat: 37.45
+  lon: 14.90
+  text: >-
+    In Tunisia the division fought at Wadi Akarit in early April 1943, and on
+    13 May the Axis armies in North Africa surrendered: almost 250,000
+    prisoners. In July it landed in Sicily, where it lost 124 officers and 1,312
+    men.
+  sources: [wp_51div]
+
+- id: d51_normandy
+  title: Normandy and St Valéry again
+  date: 1944-06-07
+  until: 1944-09-30
+  date_label: June to September 1944
+  place_name: Normandy
+  lat: 49.20
+  lon: -0.25
+  text: >-
+    Called home to prepare for the invasion of France, the division landed in
+    Normandy the day after D-Day. In September it helped take Le Havre, then
+    went back to St Valéry, where the old division had been captured in 1940.
+    You are {age}.
+  sources: [wp_51div]
+
+- id: d51_ardennes
+  title: The Ardennes
+  date: 1944-10-20
+  until: 1945-01-31
+  date_label: Winter 1944 to 1945
+  place_name: Ardennes, Belgium
+  lat: 50.18
+  lon: 5.58
+  text: >-
+    In October 1944 the division fought in Operation Pheasant in the
+    Netherlands. In the Battle of the Bulge it guarded the Meuse, and on 14
+    January 1945 it met the US 84th Infantry Division at Nisramont.
+  sources: [wp_51div]
+
+- id: d51_rhine
+  title: The Rhine
+  date: 1945-03-23
+  until: 1945-04-15
+  date_label: February and March 1945
+  place_name: Rees, Germany
+  lat: 51.76
+  lon: 6.40
+  text: >-
+    The division fought through the Rhineland in Operation Veritable, and in
+    late March 1945 it crossed the Rhine near Rees. There its commander, Major
+    General Tom Rennie, was killed by a mortar bomb. You are {age}.
+  sources: [wp_51div]
+  fork:
+    kind: battle
+    event: the Rhine crossing
+    remembered: >-
+      Most British soldiers killed in this fighting are buried in the Reichswald
+      Forest War Cemetery, the largest Commonwealth war cemetery in Germany.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no casualty figure for this battle was found. We use the
+      15th (Scottish) Division's average monthly loss in North West Europe
+      (11,772 men in about eleven months, over 1,500 of them killed) for one
+      month, out of 18,347.
+    odds_source: [wp_15div, bmh_infdiv]
+    odds: {survived: 0.9417, wounded: 0.0509, prisoner: 0, killed: 0.0074}
+
+- id: d51_bremerhaven
+  title: Bremerhaven
+  date: 1945-05-05
+  date_label: May 1945
+  place_name: Bremerhaven, Germany
+  lat: 53.54
+  lon: 8.58
+  text: >-
+    The division ended the war around Bremerhaven, in northern Germany. You are
+    {age}.
+  sources: [wp_51div]
+
+# --------------------------------------------------- 15th (Scottish) Div
+- id: d15_form
+  title: A new division
+  date: 1939-09-02
+  date_label: September 1939
+  place_name: Glasgow
+  lat: 55.864
+  lon: -4.252
+  text: >-
+    The 15th (Scottish) Division was raised on 2 September 1939 as a second-line
+    Territorial division, from battalions of the Royal Scots, the King's Own
+    Scottish Borderers, the Royal Scots Fusiliers, the Cameronians, the Highland
+    Light Infantry and the Glasgow Highlanders. You are {age}.
+  sources: [wp_15div]
+
+- id: d15_home
+  title: Four years at home
+  date: 1939-12-01
+  until: 1944-06-12
+  date_label: 1939 to 1944
+  place_name: Britain
+  lat: 54.00
+  lon: -2.00
+  text: >-
+    The division guarded the Forth and Clyde, then Wiltshire, the Essex coast,
+    Suffolk and Northumberland. In April 1944 it moved to Sussex.
+  sources: [wp_15div]
+
+- id: d15_epsom
+  title: Operation Epsom
+  date: 1944-06-26
+  until: 1944-06-30
+  date_label: June 1944
+  place_name: Cheux, Normandy
+  lat: 49.15
+  lon: -0.53
+  text: >-
+    The division crossed to France between 13 and 24 June 1944. Operation Epsom,
+    the attack west of Caen at the end of June, was its first battle. In five
+    days it lost 288 men killed, 1,638 wounded and 794 missing. You are {age}.
+  sources: [wp_15div]
+  fork:
+    kind: battle
+    event: Operation Epsom
+    remembered: >-
+      The dead of the Normandy campaign lie in Commonwealth War Graves
+      Commission cemeteries across Normandy, or are named on the Bayeux
+      Memorial.
+    deaths: 288 killed, 1,638 wounded and 794 missing
+    odds_basis: >-
+      Division-wide odds: 288 killed, 1,638 wounded and 794 missing out of
+      18,347. Missing men are shown as taken prisoner.
+    odds_source: [wp_15div, bmh_infdiv]
+    odds: {survived: 0.8517, wounded: 0.0893, prisoner: 0.0433, killed: 0.0157}
+
+- id: d15_bluecoat
+  title: Bluecoat and the Seine
+  date: 1944-07-30
+  until: 1944-08-31
+  date_label: August 1944
+  place_name: River Seine, France
+  lat: 49.30
+  lon: 1.20
+  text: >-
+    Operation Bluecoat began on 30 July 1944, and late on 26 August the division
+    crossed the Seine.
+  sources: [wp_15div]
+
+- id: d15_tilburg
+  title: Best and Tilburg
+  date: 1944-10-27
+  until: 1945-02-28
+  date_label: Autumn 1944
+  place_name: Tilburg, Netherlands
+  lat: 51.56
+  lon: 5.09
+  text: >-
+    In late September 1944 the division fought a five-day battle at Best in the
+    Netherlands, and on 27 October it advanced into Tilburg, which it declared
+    free the next day. You are {age}.
+  sources: [wp_15div]
+
+- id: d15_rhine
+  title: The Rhine
+  date: 1945-03-24
+  until: 1945-04-15
+  date_label: March 1945
+  place_name: River Rhine, Germany
+  lat: 51.70
+  lon: 6.45
+  text: >-
+    In late March 1945 the division crossed the Rhine in Operation Plunder. You
+    are {age}.
+  sources: [wp_15div]
+  fork:
+    kind: battle
+    event: the Rhine crossing
+    remembered: >-
+      Most British soldiers killed in this fighting are buried in the Reichswald
+      Forest War Cemetery, the largest Commonwealth war cemetery in Germany.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no casualty figure for this battle was found. The
+      division had 11,772 battle casualties, over 1,500 of them killed, in about
+      eleven months, so we use one month's average share of 18,347.
+    odds_source: [wp_15div, bmh_infdiv]
+    odds: {survived: 0.9417, wounded: 0.0509, prisoner: 0, killed: 0.0074}
+
+- id: d15_elbe
+  title: Over the Elbe
+  date: 1945-04-29
+  until: 1945-05-08
+  date_label: April and May 1945
+  place_name: River Elbe, Germany
+  lat: 53.37
+  lon: 10.56
+  text: >-
+    On 29 April 1945 the division crossed the Elbe, and went on to occupy
+    Lübeck and Kiel. In nearly eleven months it had 11,772 battle casualties,
+    over 1,500 of them killed. You are {age}.
+  sources: [wp_15div]
+
+# --------------------------------------------------- 52nd (Lowland) Div
+- id: d52_mobilise
+  title: Mobilised
+  date: 1939-08-28
+  date_label: August 1939
+  place_name: Edinburgh
+  lat: 55.953
+  lon: -3.189
+  text: >-
+    The 52nd (Lowland) Division was mobilised at the end of August 1939 and
+    stationed in Scotland. You are {age}.
+  sources: [wp_52div]
+
+- id: d52_france
+  title: France, after Dunkirk
+  date: 1940-06-12
+  until: 1940-06-25
+  date_label: June 1940
+  place_name: Cherbourg, France
+  lat: 49.64
+  lon: -1.62
+  text: >-
+    After Dunkirk the division was sent briefly to France with the "second
+    BEF", and covered the last British withdrawal near Cherbourg.
+  sources: [wp_52div]
+
+- id: d52_mountain
+  title: Mountain troops
+  date: 1942-05-01
+  until: 1944-09-30
+  date_label: 1942 to 1944
+  place_name: Scottish Highlands
+  lat: 57.10
+  lon: -3.70
+  text: >-
+    From May 1942 the division trained for mountain warfare, at first for a
+    planned invasion of Norway. After June 1944 it was reorganised to go into
+    battle by air. You are {age}.
+  sources: [wp_52div]
+
+- id: d52_walcheren
+  title: Walcheren
+  date: 1944-11-01
+  until: 1944-11-15
+  date_label: October and November 1944
+  place_name: Flushing, Walcheren
+  lat: 51.44
+  lon: 3.57
+  text: >-
+    The division's first battle was not in the mountains but below sea level,
+    on the islands at the mouth of the Scheldt, in Operations Vitality and
+    Infatuate in October and November 1944. It was called a brilliant success.
+  sources: [wp_52div]
+  fork:
+    kind: battle
+    event: the battle for Walcheren
+    remembered: >-
+      The dead of the Scheldt battles lie in Commonwealth War Graves Commission
+      cemeteries in the Netherlands and Belgium.
+    deaths: No figure found for this battle
+    odds_basis: >-
+      Estimate, because no casualty figure for this battle was found. We use the
+      15th (Scottish) Division's average monthly loss in North West Europe
+      (11,772 men in about eleven months, over 1,500 of them killed) for one
+      month, out of 18,347.
+    odds_source: [wp_15div, bmh_infdiv]
+    odds: {survived: 0.9417, wounded: 0.0509, prisoner: 0, killed: 0.0074}
+
+- id: d52_blackcock
+  title: Operation Blackcock
+  date: 1945-01-16
+  until: 1945-02-28
+  date_label: January 1945
+  place_name: Roer triangle, Netherlands
+  lat: 51.00
+  lon: 5.90
+  text: >-
+    In January 1945 the division cleared the Roer Triangle on the Dutch-German
+    border. Fusilier Dennis Donnini of the Royal Scots Fusiliers, 19 years old,
+    won the Victoria Cross, after his death. You are {age}.
+  sources: [wp_52div]
+
+- id: d52_hamburg
+  title: Hamburg
+  date: 1945-04-30
+  until: 1945-05-08
+  date_label: Spring 1945
+  place_name: Hamburg, Germany
+  lat: 53.55
+  lon: 9.99
+  text: >-
+    The division crossed into Germany, and its last big fight was the battle for
+    Hamburg, where it ended the war.
+  sources: [wp_52div]
+
+# --------------------------------------------------- 38th (Irish) Brigade
+- id: i38_form
+  title: The Irish Brigade
+  date: 1942-01-13
+  date_label: January 1942
+  place_name: Britain
+  lat: 52.50
+  lon: -1.50
+  text: >-
+    On 13 January 1942 the 38th (Irish) Brigade was formed, bringing together
+    battalions of the Royal Inniskilling Fusiliers and the Royal Irish
+    Fusiliers with the London Irish Rifles. You are {age}.
+  sources: [wp_38bde]
+
+- id: i38_tunisia
+  title: Tunisia
+  date: 1942-11-22
+  until: 1943-05-13
+  date_label: November 1942 to May 1943
+  place_name: Medjez-el-Bab, Tunisia
+  lat: 36.65
+  lon: 9.61
+  text: >-
+    On 22 November 1942 the brigade landed in North Africa with the British
+    First Army. In March 1943 it joined the 78th Division, and in late April it
+    led the capture of the German positions in the mountains north of
+    Medjez-el-Bab. On 8 May its men were the first marching troops into Tunis.
+  sources: [wp_38bde]
+  fork:
+    kind: battle
+    event: the fighting in Tunisia
+    remembered: >-
+      The dead of the Tunisian campaign lie in the Commonwealth War Graves
+      Commission's cemeteries in Tunisia, or are named on the Medjez-el-Bab
+      Memorial.
+    deaths: No figure found for the brigade
+    odds_basis: >-
+      Estimate, because no casualty figure for the brigade was found. We use the
+      Eighth Army's losses at El Alamein, another hard battle in North Africa
+      (2,350 killed, 8,950 wounded and 2,260 missing out of 195,000).
+    odds_source: [wp_alamein]
+    odds: {survived: 0.9304, wounded: 0.0459, prisoner: 0.0116, killed: 0.0121}
+
+- id: i38_sicily
+  title: Sicily
+  date: 1943-07-25
+  until: 1943-08-17
+  date_label: Summer 1943
+  place_name: Centuripe, Sicily
+  lat: 37.62
+  lon: 14.74
+  text: >-
+    In the invasion of Sicily the brigade fought its way into the hilltop town
+    of Centuripe. You are {age}.
+  sources: [wp_38bde]
+
+- id: i38_cassino
+  title: Cassino
+  date: 1944-05-11
+  until: 1944-06-30
+  date_label: 1944
+  place_name: Monte Cassino, Italy
+  lat: 41.49
+  lon: 13.81
+  text: >-
+    In Italy the brigade advanced to the Volturno Line, then fought at Monte
+    Cassino and on to Lake Trasimene. During a rest in Egypt the 6th
+    Inniskillings were disbanded, and in July 1944 the 2nd Inniskillings joined.
+    You are {age}.
+  sources: [wp_38bde]
+  fork:
+    kind: battle
+    event: the battles for Cassino
+    remembered: >-
+      The dead of Cassino lie in the Cassino War Cemetery and the other
+      Commonwealth War Graves Commission cemeteries in Italy.
+    deaths: No figure found for the brigade
+    odds_basis: >-
+      Estimate, because no casualty figure for the brigade was found. We use the
+      46th Division's average monthly loss in Italy (9,880 men in about nine
+      months, out of 18,347) for two months.
+    odds_source: [wp_46div, bmh_infdiv]
+    odds: {survived: 0.8804, wounded: 0.0784, prisoner: 0.0237, killed: 0.0175}
+
+- id: i38_florence
+  title: North of Florence
+  date: 1944-09-01
+  until: 1945-03-31
+  date_label: Autumn and winter 1944
+  place_name: north of Florence, Italy
+  lat: 44.00
+  lon: 11.30
+  text: >-
+    Through the autumn and winter of 1944 the brigade fought in the mountains
+    north of Florence.
+  sources: [wp_38bde]
+
+- id: i38_grapeshot
+  title: The end in Italy
+  date: 1945-04-09
+  until: 1945-05-31
+  date_label: April and May 1945
+  place_name: Carinthia, Austria
+  lat: 46.62
+  lon: 14.31
+  text: >-
+    In April 1945 the brigade took part in Operation Grapeshot, the last
+    offensive in Italy. When the war in Europe ended it moved into Carinthia,
+    in Austria, to occupy it. You are {age}.
+  sources: [wp_38bde]

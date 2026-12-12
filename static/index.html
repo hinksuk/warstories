@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A likely war: WW2 story maker (Newport pilot)</title>
+  <title>A likely war: WW2 story maker</title>
   <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header class="masthead">
     <a href="/" class="brand">A likely war</a>
-    <span class="tagline">The Second World War for someone like you · Newport pilot</span>
+    <span class="tagline">The Second World War for someone like you</span>
   </header>
 
   <main id="start" class="start" hidden>
@@ -19,13 +19,15 @@
       <p>Tell us where you lived, how old you were and whether you were a man or a woman
         when war broke out in September 1939. We'll tell you a likely story, built from
         real, sourced history of that place.</p>
-      <p class="pilot-note">This pilot covers <strong>Newport and the old county of
-        Monmouthshire</strong>. Places elsewhere get the Newport story for now.</p>
+      <p class="pilot-note">Stories cover <strong>the whole United Kingdom</strong>, built
+        around the Army division of your county, the RAF, the Navy, the women's services,
+        war work and the home front. <strong>Newport and Monmouthshire</strong> have the
+        most local detail so far.</p>
     </section>
 
     <form id="profile-form" class="profile-form" autocomplete="off">
       <label>Where did you live in 1939?
-        <input name="place" list="place-list" placeholder="Town or postcode, e.g. Newport or NP20 1AA" required maxlength="80">
+        <input name="place" list="place-list" placeholder="Town or postcode, e.g. Leeds or NP20 1AA" required maxlength="80">
         <datalist id="place-list"></datalist>
       </label>
       <label>Your age in September 1939
@@ -49,9 +51,11 @@
       <h2>Or try one</h2>
       <ul>
         <li><a href="/?place=Newport&age=19&sex=m">A 19-year-old man from Newport</a></li>
-        <li><a href="/?place=Newport&age=22&sex=f">A 22-year-old woman from Newport</a></li>
-        <li><a href="/?place=Newport&age=45&sex=m">A 45-year-old man from Newport</a></li>
-        <li><a href="/?place=Pontypool&age=15&sex=m">A 15-year-old boy from Pontypool</a></li>
+        <li><a href="/?place=Norwich&age=22&sex=m">A 22-year-old man from Norwich</a></li>
+        <li><a href="/?place=Clydebank&age=30&sex=f">A 30-year-old woman from Clydebank</a></li>
+        <li><a href="/?place=Belfast&age=19&sex=m">A 19-year-old man from Belfast</a></li>
+        <li><a href="/?place=Barnsley&age=14&sex=m&path=bevin_boys">A 14-year-old boy from Barnsley</a></li>
+        <li><a href="/?place=Coventry&age=25&sex=f">A 25-year-old woman from Coventry</a></li>
       </ul>
     </section>
   </main>

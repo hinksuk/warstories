@@ -1,0 +1,699 @@
+# The national gazetteer: towns of 1939 across the UK, each with its county
+# (see counties.yaml). Coordinates are approximate town centres (WGS84).
+# A place the reader types that is not listed here is found with postcodes.io
+# and matched to the nearest town in this list or in an area's places.yaml.
+# Towns in an area covered in more depth (such as Newport) are listed there,
+# not here.
+# bedfordshire
+- {id: bedford, name: "Bedford", county: bedfordshire, lat: 52.136, lon: -0.467}
+- {id: luton, name: "Luton", county: bedfordshire, lat: 51.879, lon: -0.417}
+- {id: dunstable, name: "Dunstable", county: bedfordshire, lat: 51.886, lon: -0.521}
+- {id: leighton_buzzard, name: "Leighton Buzzard", county: bedfordshire, lat: 51.917, lon: -0.661}
+# berkshire
+- {id: reading, name: "Reading", county: berkshire, lat: 51.454, lon: -0.973}
+- {id: windsor, name: "Windsor", county: berkshire, lat: 51.483, lon: -0.604}
+- {id: newbury, name: "Newbury", county: berkshire, lat: 51.401, lon: -1.323}
+- {id: maidenhead, name: "Maidenhead", county: berkshire, lat: 51.522, lon: -0.719}
+- {id: abingdon, name: "Abingdon", county: berkshire, lat: 51.671, lon: -1.283}
+- {id: wantage, name: "Wantage", county: berkshire, lat: 51.588, lon: -1.426}
+# buckinghamshire
+- {id: aylesbury, name: "Aylesbury", county: buckinghamshire, lat: 51.816, lon: -0.812}
+- {id: high_wycombe, name: "High Wycombe", county: buckinghamshire, lat: 51.628, lon: -0.748}
+- {id: slough, name: "Slough", county: buckinghamshire, lat: 51.510, lon: -0.595}
+- {id: buckingham, name: "Buckingham", county: buckinghamshire, lat: 51.999, lon: -0.987}
+- {id: bletchley, name: "Bletchley", county: buckinghamshire, lat: 51.996, lon: -0.733}
+# cambridgeshire
+- {id: cambridge, name: "Cambridge", county: cambridgeshire, lat: 52.205, lon: 0.119}
+- {id: wisbech, name: "Wisbech", county: cambridgeshire, lat: 52.666, lon: 0.159}
+- {id: ely, name: "Ely", county: cambridgeshire, lat: 52.399, lon: 0.262}
+- {id: march, name: "March", county: cambridgeshire, lat: 52.551, lon: 0.088}
+# cheshire
+- {id: chester, name: "Chester", county: cheshire, lat: 53.193, lon: -2.893}
+- {id: stockport, name: "Stockport", county: cheshire, lat: 53.408, lon: -2.149}
+- {id: birkenhead, name: "Birkenhead", county: cheshire, lat: 53.393, lon: -3.014}
+- {id: wallasey, name: "Wallasey", county: cheshire, lat: 53.423, lon: -3.065}
+- {id: crewe, name: "Crewe", county: cheshire, lat: 53.099, lon: -2.441}
+- {id: macclesfield, name: "Macclesfield", county: cheshire, lat: 53.259, lon: -2.127}
+- {id: ellesmere_port, name: "Ellesmere Port", county: cheshire, lat: 53.278, lon: -2.902}
+- {id: northwich, name: "Northwich", county: cheshire, lat: 53.259, lon: -2.518}
+# cornwall
+- {id: truro, name: "Truro", county: cornwall, lat: 50.263, lon: -5.051}
+- {id: falmouth, name: "Falmouth", county: cornwall, lat: 50.153, lon: -5.067}
+- {id: penzance, name: "Penzance", county: cornwall, lat: 50.119, lon: -5.537}
+- {id: st_austell, name: "St Austell", county: cornwall, lat: 50.339, lon: -4.790}
+- {id: bodmin, name: "Bodmin", county: cornwall, lat: 50.470, lon: -4.718}
+- {id: camborne, name: "Camborne", county: cornwall, lat: 50.213, lon: -5.300}
+# cumberland
+- {id: carlisle, name: "Carlisle", county: cumberland, lat: 54.892, lon: -2.934}
+- {id: workington, name: "Workington", county: cumberland, lat: 54.643, lon: -3.547}
+- {id: whitehaven, name: "Whitehaven", county: cumberland, lat: 54.549, lon: -3.587}
+- {id: penrith, name: "Penrith", county: cumberland, lat: 54.664, lon: -2.752}
+# derbyshire
+- {id: derby, name: "Derby", county: derbyshire, lat: 52.922, lon: -1.477}
+- {id: chesterfield, name: "Chesterfield", county: derbyshire, lat: 53.235, lon: -1.421}
+- {id: ilkeston, name: "Ilkeston", county: derbyshire, lat: 52.970, lon: -1.309}
+- {id: buxton, name: "Buxton", county: derbyshire, lat: 53.259, lon: -1.911}
+- {id: glossop, name: "Glossop", county: derbyshire, lat: 53.443, lon: -1.949}
+# devon
+- {id: exeter, name: "Exeter", county: devon, lat: 50.718, lon: -3.534}
+- {id: plymouth, name: "Plymouth", county: devon, lat: 50.376, lon: -4.143}
+- {id: torquay, name: "Torquay", county: devon, lat: 50.462, lon: -3.525}
+- {id: barnstaple, name: "Barnstaple", county: devon, lat: 51.080, lon: -4.058}
+- {id: newton_abbot, name: "Newton Abbot", county: devon, lat: 50.529, lon: -3.610}
+- {id: exmouth, name: "Exmouth", county: devon, lat: 50.620, lon: -3.413}
+- {id: tiverton, name: "Tiverton", county: devon, lat: 50.902, lon: -3.491}
+# dorset
+- {id: dorchester, name: "Dorchester", county: dorset, lat: 50.715, lon: -2.437}
+- {id: poole, name: "Poole", county: dorset, lat: 50.715, lon: -1.987}
+- {id: weymouth, name: "Weymouth", county: dorset, lat: 50.614, lon: -2.457}
+- {id: sherborne, name: "Sherborne", county: dorset, lat: 50.947, lon: -2.517}
+- {id: bridport, name: "Bridport", county: dorset, lat: 50.733, lon: -2.758}
+# durham
+- {id: durham, name: "Durham", county: durham, lat: 54.776, lon: -1.575}
+- {id: sunderland, name: "Sunderland", county: durham, lat: 54.906, lon: -1.383}
+- {id: gateshead, name: "Gateshead", county: durham, lat: 54.952, lon: -1.603}
+- {id: south_shields, name: "South Shields", county: durham, lat: 54.999, lon: -1.433}
+- {id: darlington, name: "Darlington", county: durham, lat: 54.523, lon: -1.553}
+- {id: west_hartlepool, name: "West Hartlepool", county: durham, lat: 54.686, lon: -1.213, aliases: ["Hartlepool"]}
+- {id: stockton_on_tees, name: "Stockton-on-Tees", county: durham, lat: 54.570, lon: -1.317}
+- {id: consett, name: "Consett", county: durham, lat: 54.854, lon: -1.832}
+- {id: bishop_auckland, name: "Bishop Auckland", county: durham, lat: 54.663, lon: -1.677}
+- {id: jarrow, name: "Jarrow", county: durham, lat: 54.980, lon: -1.485}
+- {id: seaham, name: "Seaham", county: durham, lat: 54.839, lon: -1.346}
+# essex
+- {id: chelmsford, name: "Chelmsford", county: essex, lat: 51.736, lon: 0.479}
+- {id: colchester, name: "Colchester", county: essex, lat: 51.896, lon: 0.892}
+- {id: southend_on_sea, name: "Southend-on-Sea", county: essex, lat: 51.546, lon: 0.708, aliases: ["Southend"]}
+- {id: west_ham, name: "West Ham", county: essex, lat: 51.535, lon: 0.008}
+- {id: east_ham, name: "East Ham", county: essex, lat: 51.532, lon: 0.055}
+- {id: ilford, name: "Ilford", county: essex, lat: 51.559, lon: 0.082}
+- {id: leyton, name: "Leyton", county: essex, lat: 51.561, lon: -0.012}
+- {id: walthamstow, name: "Walthamstow", county: essex, lat: 51.584, lon: -0.020}
+- {id: romford, name: "Romford", county: essex, lat: 51.576, lon: 0.183}
+- {id: dagenham, name: "Dagenham", county: essex, lat: 51.541, lon: 0.148}
+- {id: barking, name: "Barking", county: essex, lat: 51.536, lon: 0.081}
+- {id: harwich, name: "Harwich", county: essex, lat: 51.942, lon: 1.285}
+# gloucestershire
+- {id: bristol, name: "Bristol", county: gloucestershire, lat: 51.4545, lon: -2.5879}
+- {id: gloucester, name: "Gloucester", county: gloucestershire, lat: 51.864, lon: -2.244}
+- {id: cheltenham, name: "Cheltenham", county: gloucestershire, lat: 51.899, lon: -2.078}
+- {id: stroud, name: "Stroud", county: gloucestershire, lat: 51.745, lon: -2.217}
+- {id: cirencester, name: "Cirencester", county: gloucestershire, lat: 51.718, lon: -1.968}
+- {id: tewkesbury, name: "Tewkesbury", county: gloucestershire, lat: 51.992, lon: -2.157}
+# hampshire
+- {id: southampton, name: "Southampton", county: hampshire, lat: 50.910, lon: -1.404}
+- {id: portsmouth, name: "Portsmouth", county: hampshire, lat: 50.820, lon: -1.088}
+- {id: winchester, name: "Winchester", county: hampshire, lat: 51.063, lon: -1.308}
+- {id: bournemouth, name: "Bournemouth", county: hampshire, lat: 50.720, lon: -1.880}
+- {id: basingstoke, name: "Basingstoke", county: hampshire, lat: 51.267, lon: -1.087}
+- {id: aldershot, name: "Aldershot", county: hampshire, lat: 51.248, lon: -0.763}
+- {id: gosport, name: "Gosport", county: hampshire, lat: 50.795, lon: -1.124}
+- {id: andover, name: "Andover", county: hampshire, lat: 51.211, lon: -1.492}
+- {id: christchurch, name: "Christchurch", county: hampshire, lat: 50.735, lon: -1.778}
+- {id: eastleigh, name: "Eastleigh", county: hampshire, lat: 50.969, lon: -1.350}
+# herefordshire
+- {id: hereford, name: "Hereford", county: herefordshire, lat: 52.056, lon: -2.716}
+- {id: leominster, name: "Leominster", county: herefordshire, lat: 52.227, lon: -2.738}
+- {id: ross_on_wye, name: "Ross-on-Wye", county: herefordshire, lat: 51.914, lon: -2.587}
+# hertfordshire
+- {id: hertford, name: "Hertford", county: hertfordshire, lat: 51.796, lon: -0.078}
+- {id: st_albans, name: "St Albans", county: hertfordshire, lat: 51.752, lon: -0.336}
+- {id: watford, name: "Watford", county: hertfordshire, lat: 51.656, lon: -0.390}
+- {id: hitchin, name: "Hitchin", county: hertfordshire, lat: 51.949, lon: -0.283}
+- {id: stevenage, name: "Stevenage", county: hertfordshire, lat: 51.902, lon: -0.202}
+- {id: hemel_hempstead, name: "Hemel Hempstead", county: hertfordshire, lat: 51.753, lon: -0.449}
+- {id: bishops_stortford, name: "Bishop's Stortford", county: hertfordshire, lat: 51.872, lon: 0.159}
+# huntingdonshire
+- {id: huntingdon, name: "Huntingdon", county: huntingdonshire, lat: 52.331, lon: -0.183}
+- {id: st_neots, name: "St Neots", county: huntingdonshire, lat: 52.229, lon: -0.266}
+# isle_of_wight
+- {id: ryde, name: "Ryde", county: isle_of_wight, lat: 50.730, lon: -1.160}
+- {id: cowes, name: "Cowes", county: isle_of_wight, lat: 50.762, lon: -1.298}
+- {id: sandown, name: "Sandown", county: isle_of_wight, lat: 50.652, lon: -1.156}
+# kent
+- {id: maidstone, name: "Maidstone", county: kent, lat: 51.272, lon: 0.529}
+- {id: canterbury, name: "Canterbury", county: kent, lat: 51.280, lon: 1.079}
+- {id: dover, name: "Dover", county: kent, lat: 51.128, lon: 1.313}
+- {id: folkestone, name: "Folkestone", county: kent, lat: 51.081, lon: 1.166}
+- {id: chatham, name: "Chatham", county: kent, lat: 51.380, lon: 0.529}
+- {id: rochester, name: "Rochester", county: kent, lat: 51.388, lon: 0.507}
+- {id: gillingham, name: "Gillingham", county: kent, lat: 51.389, lon: 0.549}
+- {id: margate, name: "Margate", county: kent, lat: 51.389, lon: 1.386}
+- {id: ramsgate, name: "Ramsgate", county: kent, lat: 51.336, lon: 1.416}
+- {id: tunbridge_wells, name: "Tunbridge Wells", county: kent, lat: 51.132, lon: 0.263}
+- {id: ashford, name: "Ashford", county: kent, lat: 51.146, lon: 0.875}
+- {id: gravesend, name: "Gravesend", county: kent, lat: 51.441, lon: 0.370}
+- {id: sevenoaks, name: "Sevenoaks", county: kent, lat: 51.273, lon: 0.190}
+- {id: bromley, name: "Bromley", county: kent, lat: 51.406, lon: 0.015}
+- {id: bexley, name: "Bexley", county: kent, lat: 51.441, lon: 0.148}
+- {id: dartford, name: "Dartford", county: kent, lat: 51.446, lon: 0.219}
+- {id: deal, name: "Deal", county: kent, lat: 51.223, lon: 1.401}
+# lancashire
+- {id: manchester, name: "Manchester", county: lancashire, lat: 53.481, lon: -2.243}
+- {id: liverpool, name: "Liverpool", county: lancashire, lat: 53.408, lon: -2.992}
+- {id: salford, name: "Salford", county: lancashire, lat: 53.488, lon: -2.290}
+- {id: bolton, name: "Bolton", county: lancashire, lat: 53.578, lon: -2.429}
+- {id: oldham, name: "Oldham", county: lancashire, lat: 53.541, lon: -2.118}
+- {id: rochdale, name: "Rochdale", county: lancashire, lat: 53.616, lon: -2.155}
+- {id: bury, name: "Bury", county: lancashire, lat: 53.593, lon: -2.298}
+- {id: wigan, name: "Wigan", county: lancashire, lat: 53.545, lon: -2.632}
+- {id: st_helens, name: "St Helens", county: lancashire, lat: 53.454, lon: -2.737}
+- {id: warrington, name: "Warrington", county: lancashire, lat: 53.390, lon: -2.597}
+- {id: preston, name: "Preston", county: lancashire, lat: 53.763, lon: -2.703}
+- {id: blackburn, name: "Blackburn", county: lancashire, lat: 53.748, lon: -2.482}
+- {id: burnley, name: "Burnley", county: lancashire, lat: 53.789, lon: -2.248}
+- {id: blackpool, name: "Blackpool", county: lancashire, lat: 53.817, lon: -3.036}
+- {id: lancaster, name: "Lancaster", county: lancashire, lat: 54.047, lon: -2.801}
+- {id: barrow_in_furness, name: "Barrow-in-Furness", county: lancashire, lat: 54.111, lon: -3.227, aliases: ["Barrow"]}
+- {id: southport, name: "Southport", county: lancashire, lat: 53.645, lon: -3.010}
+- {id: bootle, name: "Bootle", county: lancashire, lat: 53.446, lon: -2.992}
+- {id: stretford, name: "Stretford", county: lancashire, lat: 53.446, lon: -2.309}
+- {id: ashton_under_lyne, name: "Ashton-under-Lyne", county: lancashire, lat: 53.488, lon: -2.098}
+- {id: widnes, name: "Widnes", county: lancashire, lat: 53.362, lon: -2.734}
+- {id: accrington, name: "Accrington", county: lancashire, lat: 53.753, lon: -2.364}
+- {id: leigh, name: "Leigh", county: lancashire, lat: 53.497, lon: -2.517}
+- {id: morecambe, name: "Morecambe", county: lancashire, lat: 54.073, lon: -2.865}
+# leicestershire
+- {id: leicester, name: "Leicester", county: leicestershire, lat: 52.637, lon: -1.135}
+- {id: loughborough, name: "Loughborough", county: leicestershire, lat: 52.772, lon: -1.206}
+- {id: hinckley, name: "Hinckley", county: leicestershire, lat: 52.541, lon: -1.373}
+- {id: melton_mowbray, name: "Melton Mowbray", county: leicestershire, lat: 52.766, lon: -0.887}
+- {id: coalville, name: "Coalville", county: leicestershire, lat: 52.722, lon: -1.369}
+- {id: market_harborough, name: "Market Harborough", county: leicestershire, lat: 52.477, lon: -0.920}
+# lincolnshire
+- {id: lincoln, name: "Lincoln", county: lincolnshire, lat: 53.231, lon: -0.541}
+- {id: grimsby, name: "Grimsby", county: lincolnshire, lat: 53.567, lon: -0.081}
+- {id: scunthorpe, name: "Scunthorpe", county: lincolnshire, lat: 53.589, lon: -0.654}
+- {id: boston, name: "Boston", county: lincolnshire, lat: 52.976, lon: -0.026}
+- {id: grantham, name: "Grantham", county: lincolnshire, lat: 52.912, lon: -0.642}
+- {id: gainsborough, name: "Gainsborough", county: lincolnshire, lat: 53.399, lon: -0.775}
+- {id: stamford, name: "Stamford", county: lincolnshire, lat: 52.652, lon: -0.480}
+- {id: skegness, name: "Skegness", county: lincolnshire, lat: 53.144, lon: 0.337}
+- {id: spalding, name: "Spalding", county: lincolnshire, lat: 52.787, lon: -0.153}
+- {id: cleethorpes, name: "Cleethorpes", county: lincolnshire, lat: 53.560, lon: -0.030}
+- {id: louth, name: "Louth", county: lincolnshire, lat: 53.367, lon: -0.006}
+# london
+- {id: london, name: "London", county: london, lat: 51.5074, lon: -0.1278}
+- {id: westminster, name: "Westminster", county: london, lat: 51.497, lon: -0.137}
+- {id: stepney, name: "Stepney", county: london, lat: 51.517, lon: -0.046}
+- {id: poplar, name: "Poplar", county: london, lat: 51.509, lon: -0.017}
+- {id: islington, name: "Islington", county: london, lat: 51.538, lon: -0.103}
+- {id: hackney, name: "Hackney", county: london, lat: 51.545, lon: -0.055}
+- {id: woolwich, name: "Woolwich", county: london, lat: 51.491, lon: 0.063}
+- {id: greenwich, name: "Greenwich", county: london, lat: 51.483, lon: -0.009}
+- {id: lewisham, name: "Lewisham", county: london, lat: 51.462, lon: -0.012}
+- {id: deptford, name: "Deptford", county: london, lat: 51.479, lon: -0.026}
+- {id: battersea, name: "Battersea", county: london, lat: 51.470, lon: -0.170}
+- {id: wandsworth, name: "Wandsworth", county: london, lat: 51.457, lon: -0.192}
+- {id: fulham, name: "Fulham", county: london, lat: 51.473, lon: -0.200}
+- {id: hammersmith, name: "Hammersmith", county: london, lat: 51.493, lon: -0.223}
+- {id: kensington, name: "Kensington", county: london, lat: 51.499, lon: -0.199}
+- {id: chelsea, name: "Chelsea", county: london, lat: 51.488, lon: -0.169}
+- {id: bermondsey, name: "Bermondsey", county: london, lat: 51.498, lon: -0.063}
+- {id: southwark, name: "Southwark", county: london, lat: 51.503, lon: -0.092}
+- {id: camberwell, name: "Camberwell", county: london, lat: 51.474, lon: -0.091}
+- {id: peckham, name: "Peckham", county: london, lat: 51.474, lon: -0.069}
+- {id: holborn, name: "Holborn", county: london, lat: 51.518, lon: -0.118}
+- {id: bethnal_green, name: "Bethnal Green", county: london, lat: 51.527, lon: -0.055}
+- {id: shoreditch, name: "Shoreditch", county: london, lat: 51.526, lon: -0.079}
+- {id: paddington, name: "Paddington", county: london, lat: 51.516, lon: -0.175}
+- {id: st_pancras, name: "St Pancras", county: london, lat: 51.530, lon: -0.125}
+- {id: stoke_newington, name: "Stoke Newington", county: london, lat: 51.562, lon: -0.078}
+- {id: streatham, name: "Streatham", county: london, lat: 51.429, lon: -0.131}
+- {id: lambeth, name: "Lambeth", county: london, lat: 51.495, lon: -0.119}
+- {id: brixton, name: "Brixton", county: london, lat: 51.461, lon: -0.116}
+- {id: clapham, name: "Clapham", county: london, lat: 51.462, lon: -0.138}
+# middlesex
+- {id: willesden, name: "Willesden", county: middlesex, lat: 51.547, lon: -0.237}
+- {id: tottenham, name: "Tottenham", county: middlesex, lat: 51.588, lon: -0.072}
+- {id: edmonton, name: "Edmonton", county: middlesex, lat: 51.615, lon: -0.071}
+- {id: enfield, name: "Enfield", county: middlesex, lat: 51.652, lon: -0.081}
+- {id: ealing, name: "Ealing", county: middlesex, lat: 51.513, lon: -0.305}
+- {id: harrow, name: "Harrow", county: middlesex, lat: 51.580, lon: -0.334}
+- {id: hendon, name: "Hendon", county: middlesex, lat: 51.583, lon: -0.226}
+- {id: hornsey, name: "Hornsey", county: middlesex, lat: 51.587, lon: -0.118}
+- {id: wood_green, name: "Wood Green", county: middlesex, lat: 51.597, lon: -0.109}
+- {id: acton, name: "Acton", county: middlesex, lat: 51.508, lon: -0.271}
+- {id: southall, name: "Southall", county: middlesex, lat: 51.511, lon: -0.376}
+- {id: uxbridge, name: "Uxbridge", county: middlesex, lat: 51.546, lon: -0.479}
+- {id: finchley, name: "Finchley", county: middlesex, lat: 51.601, lon: -0.193}
+- {id: wembley, name: "Wembley", county: middlesex, lat: 51.556, lon: -0.304}
+- {id: twickenham, name: "Twickenham", county: middlesex, lat: 51.446, lon: -0.336}
+- {id: hounslow, name: "Hounslow", county: middlesex, lat: 51.468, lon: -0.361}
+# norfolk
+- {id: norwich, name: "Norwich", county: norfolk, lat: 52.631, lon: 1.297}
+- {id: great_yarmouth, name: "Great Yarmouth", county: norfolk, lat: 52.608, lon: 1.729, aliases: ["Yarmouth"]}
+- {id: kings_lynn, name: "King's Lynn", county: norfolk, lat: 52.754, lon: 0.396}
+- {id: cromer, name: "Cromer", county: norfolk, lat: 52.931, lon: 1.301}
+- {id: thetford, name: "Thetford", county: norfolk, lat: 52.413, lon: 0.749}
+- {id: dereham, name: "Dereham", county: norfolk, lat: 52.681, lon: 0.940}
+# northamptonshire
+- {id: northampton, name: "Northampton", county: northamptonshire, lat: 52.237, lon: -0.895}
+- {id: kettering, name: "Kettering", county: northamptonshire, lat: 52.398, lon: -0.726}
+- {id: wellingborough, name: "Wellingborough", county: northamptonshire, lat: 52.302, lon: -0.694}
+- {id: corby, name: "Corby", county: northamptonshire, lat: 52.488, lon: -0.701}
+- {id: peterborough, name: "Peterborough", county: northamptonshire, lat: 52.570, lon: -0.241}
+# northumberland
+- {id: newcastle_upon_tyne, name: "Newcastle upon Tyne", county: northumberland, lat: 54.978, lon: -1.618, aliases: ["Newcastle"]}
+- {id: tynemouth, name: "Tynemouth", county: northumberland, lat: 55.017, lon: -1.425}
+- {id: north_shields, name: "North Shields", county: northumberland, lat: 55.007, lon: -1.448}
+- {id: wallsend, name: "Wallsend", county: northumberland, lat: 54.991, lon: -1.534}
+- {id: blyth, name: "Blyth", county: northumberland, lat: 55.127, lon: -1.510}
+- {id: ashington, name: "Ashington", county: northumberland, lat: 55.181, lon: -1.568}
+- {id: morpeth, name: "Morpeth", county: northumberland, lat: 55.168, lon: -1.688}
+- {id: hexham, name: "Hexham", county: northumberland, lat: 54.971, lon: -2.101}
+- {id: berwick_upon_tweed, name: "Berwick-upon-Tweed", county: northumberland, lat: 55.771, lon: -2.007, aliases: ["Berwick"]}
+- {id: alnwick, name: "Alnwick", county: northumberland, lat: 55.413, lon: -1.706}
+# nottinghamshire
+- {id: nottingham, name: "Nottingham", county: nottinghamshire, lat: 52.954, lon: -1.158}
+- {id: mansfield, name: "Mansfield", county: nottinghamshire, lat: 53.143, lon: -1.198}
+- {id: newark_on_trent, name: "Newark-on-Trent", county: nottinghamshire, lat: 53.076, lon: -0.809, aliases: ["Newark"]}
+- {id: worksop, name: "Worksop", county: nottinghamshire, lat: 53.301, lon: -1.124}
+- {id: beeston, name: "Beeston", county: nottinghamshire, lat: 52.926, lon: -1.215}
+- {id: retford, name: "Retford", county: nottinghamshire, lat: 53.322, lon: -0.943}
+# oxfordshire
+- {id: oxford, name: "Oxford", county: oxfordshire, lat: 51.752, lon: -1.258}
+- {id: banbury, name: "Banbury", county: oxfordshire, lat: 52.060, lon: -1.340}
+- {id: witney, name: "Witney", county: oxfordshire, lat: 51.786, lon: -1.485}
+- {id: henley_on_thames, name: "Henley-on-Thames", county: oxfordshire, lat: 51.536, lon: -0.903, aliases: ["Henley"]}
+- {id: bicester, name: "Bicester", county: oxfordshire, lat: 51.900, lon: -1.153}
+# rutland
+- {id: oakham, name: "Oakham", county: rutland, lat: 52.670, lon: -0.728}
+- {id: uppingham, name: "Uppingham", county: rutland, lat: 52.587, lon: -0.723}
+# shropshire
+- {id: shrewsbury, name: "Shrewsbury", county: shropshire, lat: 52.708, lon: -2.754}
+- {id: wellington, name: "Wellington", county: shropshire, lat: 52.701, lon: -2.517}
+- {id: oswestry, name: "Oswestry", county: shropshire, lat: 52.861, lon: -3.054}
+- {id: ludlow, name: "Ludlow", county: shropshire, lat: 52.367, lon: -2.718}
+- {id: bridgnorth, name: "Bridgnorth", county: shropshire, lat: 52.535, lon: -2.419}
+- {id: whitchurch, name: "Whitchurch", county: shropshire, lat: 52.968, lon: -2.682}
+# somerset
+- {id: taunton, name: "Taunton", county: somerset, lat: 51.015, lon: -3.106}
+- {id: bath, name: "Bath", county: somerset, lat: 51.381, lon: -2.359}
+- {id: yeovil, name: "Yeovil", county: somerset, lat: 50.942, lon: -2.633}
+- {id: bridgwater, name: "Bridgwater", county: somerset, lat: 51.128, lon: -3.003}
+- {id: weston_super_mare, name: "Weston-super-Mare", county: somerset, lat: 51.346, lon: -2.977}
+- {id: frome, name: "Frome", county: somerset, lat: 51.228, lon: -2.320}
+- {id: wells, name: "Wells", county: somerset, lat: 51.209, lon: -2.645}
+- {id: minehead, name: "Minehead", county: somerset, lat: 51.205, lon: -3.479}
+# staffordshire
+- {id: stafford, name: "Stafford", county: staffordshire, lat: 52.807, lon: -2.117}
+- {id: stoke_on_trent, name: "Stoke-on-Trent", county: staffordshire, lat: 53.003, lon: -2.180, aliases: ["Stoke"]}
+- {id: wolverhampton, name: "Wolverhampton", county: staffordshire, lat: 52.587, lon: -2.129}
+- {id: walsall, name: "Walsall", county: staffordshire, lat: 52.586, lon: -1.982}
+- {id: west_bromwich, name: "West Bromwich", county: staffordshire, lat: 52.519, lon: -1.995}
+- {id: smethwick, name: "Smethwick", county: staffordshire, lat: 52.493, lon: -1.968}
+- {id: burton_upon_trent, name: "Burton upon Trent", county: staffordshire, lat: 52.802, lon: -1.637, aliases: ["Burton"]}
+- {id: newcastle_under_lyme, name: "Newcastle-under-Lyme", county: staffordshire, lat: 53.013, lon: -2.227}
+- {id: wednesbury, name: "Wednesbury", county: staffordshire, lat: 52.551, lon: -2.023}
+- {id: bilston, name: "Bilston", county: staffordshire, lat: 52.566, lon: -2.073}
+- {id: tamworth, name: "Tamworth", county: staffordshire, lat: 52.634, lon: -1.695}
+- {id: lichfield, name: "Lichfield", county: staffordshire, lat: 52.682, lon: -1.826}
+- {id: leek, name: "Leek", county: staffordshire, lat: 53.105, lon: -2.024}
+- {id: cannock, name: "Cannock", county: staffordshire, lat: 52.691, lon: -2.030}
+# suffolk
+- {id: ipswich, name: "Ipswich", county: suffolk, lat: 52.057, lon: 1.148}
+- {id: lowestoft, name: "Lowestoft", county: suffolk, lat: 52.475, lon: 1.751}
+- {id: bury_st_edmunds, name: "Bury St Edmunds", county: suffolk, lat: 52.246, lon: 0.711}
+- {id: felixstowe, name: "Felixstowe", county: suffolk, lat: 51.962, lon: 1.351}
+- {id: sudbury, name: "Sudbury", county: suffolk, lat: 52.039, lon: 0.731}
+- {id: newmarket, name: "Newmarket", county: suffolk, lat: 52.245, lon: 0.406}
+# surrey
+- {id: guildford, name: "Guildford", county: surrey, lat: 51.236, lon: -0.570}
+- {id: croydon, name: "Croydon", county: surrey, lat: 51.376, lon: -0.098}
+- {id: kingston_upon_thames, name: "Kingston upon Thames", county: surrey, lat: 51.412, lon: -0.300, aliases: ["Kingston"]}
+- {id: wimbledon, name: "Wimbledon", county: surrey, lat: 51.421, lon: -0.206}
+- {id: richmond, name: "Richmond", county: surrey, lat: 51.461, lon: -0.303}
+- {id: sutton, name: "Sutton", county: surrey, lat: 51.362, lon: -0.194}
+- {id: mitcham, name: "Mitcham", county: surrey, lat: 51.403, lon: -0.167}
+- {id: epsom, name: "Epsom", county: surrey, lat: 51.333, lon: -0.270}
+- {id: woking, name: "Woking", county: surrey, lat: 51.320, lon: -0.558}
+- {id: reigate, name: "Reigate", county: surrey, lat: 51.237, lon: -0.206}
+- {id: redhill, name: "Redhill", county: surrey, lat: 51.240, lon: -0.170}
+- {id: farnham, name: "Farnham", county: surrey, lat: 51.215, lon: -0.799}
+- {id: surbiton, name: "Surbiton", county: surrey, lat: 51.394, lon: -0.307}
+# sussex
+- {id: brighton, name: "Brighton", county: sussex, lat: 50.823, lon: -0.137}
+- {id: hove, name: "Hove", county: sussex, lat: 50.827, lon: -0.169}
+- {id: eastbourne, name: "Eastbourne", county: sussex, lat: 50.768, lon: 0.290}
+- {id: hastings, name: "Hastings", county: sussex, lat: 50.854, lon: 0.573}
+- {id: worthing, name: "Worthing", county: sussex, lat: 50.818, lon: -0.372}
+- {id: chichester, name: "Chichester", county: sussex, lat: 50.837, lon: -0.780}
+- {id: lewes, name: "Lewes", county: sussex, lat: 50.873, lon: 0.009}
+- {id: horsham, name: "Horsham", county: sussex, lat: 51.062, lon: -0.326}
+- {id: crawley, name: "Crawley", county: sussex, lat: 51.109, lon: -0.187}
+- {id: bognor_regis, name: "Bognor Regis", county: sussex, lat: 50.783, lon: -0.674, aliases: ["Bognor"]}
+- {id: bexhill, name: "Bexhill", county: sussex, lat: 50.840, lon: 0.476}
+- {id: littlehampton, name: "Littlehampton", county: sussex, lat: 50.811, lon: -0.540}
+# warwickshire
+- {id: birmingham, name: "Birmingham", county: warwickshire, lat: 52.486, lon: -1.890}
+- {id: coventry, name: "Coventry", county: warwickshire, lat: 52.407, lon: -1.520}
+- {id: warwick, name: "Warwick", county: warwickshire, lat: 52.282, lon: -1.585}
+- {id: leamington_spa, name: "Leamington Spa", county: warwickshire, lat: 52.292, lon: -1.536, aliases: ["Leamington"]}
+- {id: rugby, name: "Rugby", county: warwickshire, lat: 52.370, lon: -1.265}
+- {id: nuneaton, name: "Nuneaton", county: warwickshire, lat: 52.523, lon: -1.468}
+- {id: stratford_upon_avon, name: "Stratford-upon-Avon", county: warwickshire, lat: 52.192, lon: -1.707, aliases: ["Stratford"]}
+- {id: sutton_coldfield, name: "Sutton Coldfield", county: warwickshire, lat: 52.563, lon: -1.822}
+- {id: solihull, name: "Solihull", county: warwickshire, lat: 52.412, lon: -1.778}
+# westmorland
+- {id: kendal, name: "Kendal", county: westmorland, lat: 54.328, lon: -2.746}
+- {id: appleby, name: "Appleby", county: westmorland, lat: 54.578, lon: -2.489}
+- {id: windermere, name: "Windermere", county: westmorland, lat: 54.380, lon: -2.907}
+# wiltshire
+- {id: salisbury, name: "Salisbury", county: wiltshire, lat: 51.069, lon: -1.795}
+- {id: swindon, name: "Swindon", county: wiltshire, lat: 51.558, lon: -1.781}
+- {id: trowbridge, name: "Trowbridge", county: wiltshire, lat: 51.320, lon: -2.208}
+- {id: chippenham, name: "Chippenham", county: wiltshire, lat: 51.458, lon: -2.115}
+- {id: devizes, name: "Devizes", county: wiltshire, lat: 51.351, lon: -1.994}
+- {id: marlborough, name: "Marlborough", county: wiltshire, lat: 51.420, lon: -1.729}
+- {id: warminster, name: "Warminster", county: wiltshire, lat: 51.205, lon: -2.181}
+# worcestershire
+- {id: worcester, name: "Worcester", county: worcestershire, lat: 52.192, lon: -2.220}
+- {id: kidderminster, name: "Kidderminster", county: worcestershire, lat: 52.388, lon: -2.250}
+- {id: dudley, name: "Dudley", county: worcestershire, lat: 52.512, lon: -2.081}
+- {id: stourbridge, name: "Stourbridge", county: worcestershire, lat: 52.457, lon: -2.148}
+- {id: redditch, name: "Redditch", county: worcestershire, lat: 52.307, lon: -1.940}
+- {id: malvern, name: "Malvern", county: worcestershire, lat: 52.111, lon: -2.326}
+- {id: evesham, name: "Evesham", county: worcestershire, lat: 52.092, lon: -1.948}
+- {id: oldbury, name: "Oldbury", county: worcestershire, lat: 52.505, lon: -2.016}
+- {id: halesowen, name: "Halesowen", county: worcestershire, lat: 52.449, lon: -2.050}
+- {id: bromsgrove, name: "Bromsgrove", county: worcestershire, lat: 52.335, lon: -2.061}
+# yorkshire_east
+- {id: kingston_upon_hull, name: "Kingston upon Hull", county: yorkshire_east, lat: 53.768, lon: -0.327, aliases: ["Hull"]}
+- {id: beverley, name: "Beverley", county: yorkshire_east, lat: 53.842, lon: -0.431}
+- {id: bridlington, name: "Bridlington", county: yorkshire_east, lat: 54.083, lon: -0.193}
+- {id: driffield, name: "Driffield", county: yorkshire_east, lat: 54.006, lon: -0.442}
+# yorkshire_north
+- {id: middlesbrough, name: "Middlesbrough", county: yorkshire_north, lat: 54.574, lon: -1.235}
+- {id: scarborough, name: "Scarborough", county: yorkshire_north, lat: 54.283, lon: -0.400}
+- {id: whitby, name: "Whitby", county: yorkshire_north, lat: 54.486, lon: -0.615}
+- {id: northallerton, name: "Northallerton", county: yorkshire_north, lat: 54.339, lon: -1.433}
+- {id: redcar, name: "Redcar", county: yorkshire_north, lat: 54.616, lon: -1.069}
+- {id: thornaby, name: "Thornaby", county: yorkshire_north, lat: 54.540, lon: -1.300}
+- {id: malton, name: "Malton", county: yorkshire_north, lat: 54.136, lon: -0.797}
+# yorkshire_west
+- {id: leeds, name: "Leeds", county: yorkshire_west, lat: 53.801, lon: -1.549}
+- {id: sheffield, name: "Sheffield", county: yorkshire_west, lat: 53.381, lon: -1.470}
+- {id: bradford, name: "Bradford", county: yorkshire_west, lat: 53.796, lon: -1.759}
+- {id: huddersfield, name: "Huddersfield", county: yorkshire_west, lat: 53.646, lon: -1.785}
+- {id: halifax, name: "Halifax", county: yorkshire_west, lat: 53.727, lon: -1.857}
+- {id: wakefield, name: "Wakefield", county: yorkshire_west, lat: 53.683, lon: -1.498}
+- {id: barnsley, name: "Barnsley", county: yorkshire_west, lat: 53.553, lon: -1.479}
+- {id: doncaster, name: "Doncaster", county: yorkshire_west, lat: 53.523, lon: -1.133}
+- {id: rotherham, name: "Rotherham", county: yorkshire_west, lat: 53.430, lon: -1.357}
+- {id: dewsbury, name: "Dewsbury", county: yorkshire_west, lat: 53.691, lon: -1.630}
+- {id: keighley, name: "Keighley", county: yorkshire_west, lat: 53.867, lon: -1.906}
+- {id: harrogate, name: "Harrogate", county: yorkshire_west, lat: 53.992, lon: -1.541}
+- {id: pontefract, name: "Pontefract", county: yorkshire_west, lat: 53.692, lon: -1.312}
+- {id: castleford, name: "Castleford", county: yorkshire_west, lat: 53.726, lon: -1.356}
+- {id: batley, name: "Batley", county: yorkshire_west, lat: 53.704, lon: -1.633}
+- {id: skipton, name: "Skipton", county: yorkshire_west, lat: 53.962, lon: -2.017}
+- {id: selby, name: "Selby", county: yorkshire_west, lat: 53.784, lon: -1.067}
+- {id: ripon, name: "Ripon", county: yorkshire_west, lat: 54.138, lon: -1.524}
+- {id: goole, name: "Goole", county: yorkshire_west, lat: 53.703, lon: -0.876}
+- {id: york, name: "York", county: yorkshire_west, lat: 53.960, lon: -1.087}
+- {id: otley, name: "Otley", county: yorkshire_west, lat: 53.905, lon: -1.691}
+- {id: ilkley, name: "Ilkley", county: yorkshire_west, lat: 53.925, lon: -1.822}
+# anglesey
+- {id: holyhead, name: "Holyhead", county: anglesey, lat: 53.309, lon: -4.633, aliases: ["Caergybi"]}
+- {id: llangefni, name: "Llangefni", county: anglesey, lat: 53.256, lon: -4.311}
+- {id: beaumaris, name: "Beaumaris", county: anglesey, lat: 53.264, lon: -4.091}
+# breconshire
+- {id: brecon, name: "Brecon", county: breconshire, lat: 51.946, lon: -3.391, aliases: ["Aberhonddu"]}
+- {id: builth_wells, name: "Builth Wells", county: breconshire, lat: 52.150, lon: -3.403}
+- {id: brynmawr, name: "Brynmawr", county: breconshire, lat: 51.796, lon: -3.176}
+# caernarvonshire
+- {id: caernarfon, name: "Caernarfon", county: caernarvonshire, lat: 53.139, lon: -4.276, aliases: ["Caernarvon"]}
+- {id: bangor, name: "Bangor", county: caernarvonshire, lat: 53.228, lon: -4.129}
+- {id: llandudno, name: "Llandudno", county: caernarvonshire, lat: 53.324, lon: -3.828}
+- {id: pwllheli, name: "Pwllheli", county: caernarvonshire, lat: 52.888, lon: -4.415}
+- {id: conwy, name: "Conwy", county: caernarvonshire, lat: 53.280, lon: -3.829, aliases: ["Conway"]}
+# cardiganshire
+- {id: aberystwyth, name: "Aberystwyth", county: cardiganshire, lat: 52.415, lon: -4.082}
+- {id: cardigan, name: "Cardigan", county: cardiganshire, lat: 52.083, lon: -4.661, aliases: ["Aberteifi"]}
+- {id: lampeter, name: "Lampeter", county: cardiganshire, lat: 52.112, lon: -4.080}
+# carmarthenshire
+- {id: carmarthen, name: "Carmarthen", county: carmarthenshire, lat: 51.857, lon: -4.312, aliases: ["Caerfyrddin"]}
+- {id: llanelli, name: "Llanelli", county: carmarthenshire, lat: 51.682, lon: -4.162, aliases: ["Llanelly"]}
+- {id: ammanford, name: "Ammanford", county: carmarthenshire, lat: 51.794, lon: -3.988}
+- {id: llandovery, name: "Llandovery", county: carmarthenshire, lat: 51.995, lon: -3.797}
+- {id: burry_port, name: "Burry Port", county: carmarthenshire, lat: 51.686, lon: -4.247}
+# denbighshire
+- {id: wrexham, name: "Wrexham", county: denbighshire, lat: 53.046, lon: -2.993, aliases: ["Wrecsam"]}
+- {id: denbigh, name: "Denbigh", county: denbighshire, lat: 53.184, lon: -3.420}
+- {id: ruthin, name: "Ruthin", county: denbighshire, lat: 53.115, lon: -3.311}
+- {id: colwyn_bay, name: "Colwyn Bay", county: denbighshire, lat: 53.296, lon: -3.727}
+- {id: llangollen, name: "Llangollen", county: denbighshire, lat: 52.970, lon: -3.171}
+# flintshire
+- {id: flint, name: "Flint", county: flintshire, lat: 53.245, lon: -3.134}
+- {id: mold, name: "Mold", county: flintshire, lat: 53.168, lon: -3.142}
+- {id: rhyl, name: "Rhyl", county: flintshire, lat: 53.319, lon: -3.491}
+- {id: holywell, name: "Holywell", county: flintshire, lat: 53.274, lon: -3.223}
+- {id: prestatyn, name: "Prestatyn", county: flintshire, lat: 53.337, lon: -3.407}
+# glamorgan
+- {id: cardiff, name: "Cardiff", county: glamorgan, lat: 51.482, lon: -3.179, aliases: ["Caerdydd"]}
+- {id: swansea, name: "Swansea", county: glamorgan, lat: 51.621, lon: -3.944, aliases: ["Abertawe"]}
+- {id: merthyr_tydfil, name: "Merthyr Tydfil", county: glamorgan, lat: 51.748, lon: -3.378, aliases: ["Merthyr"]}
+- {id: pontypridd, name: "Pontypridd", county: glamorgan, lat: 51.602, lon: -3.342}
+- {id: tonypandy, name: "Tonypandy", county: glamorgan, lat: 51.622, lon: -3.452, aliases: ["Rhondda"]}
+- {id: treorchy, name: "Treorchy", county: glamorgan, lat: 51.658, lon: -3.505}
+- {id: aberdare, name: "Aberdare", county: glamorgan, lat: 51.714, lon: -3.445}
+- {id: barry, name: "Barry", county: glamorgan, lat: 51.399, lon: -3.284}
+- {id: bridgend, name: "Bridgend", county: glamorgan, lat: 51.505, lon: -3.577}
+- {id: neath, name: "Neath", county: glamorgan, lat: 51.663, lon: -3.807}
+- {id: port_talbot, name: "Port Talbot", county: glamorgan, lat: 51.592, lon: -3.780}
+- {id: caerphilly, name: "Caerphilly", county: glamorgan, lat: 51.574, lon: -3.218}
+- {id: penarth, name: "Penarth", county: glamorgan, lat: 51.434, lon: -3.174}
+- {id: maesteg, name: "Maesteg", county: glamorgan, lat: 51.609, lon: -3.658}
+- {id: mountain_ash, name: "Mountain Ash", county: glamorgan, lat: 51.681, lon: -3.376}
+- {id: bargoed, name: "Bargoed", county: glamorgan, lat: 51.690, lon: -3.233}
+# merionethshire
+- {id: dolgellau, name: "Dolgellau", county: merionethshire, lat: 52.743, lon: -3.885, aliases: ["Dolgelley"]}
+- {id: barmouth, name: "Barmouth", county: merionethshire, lat: 52.723, lon: -4.056}
+- {id: bala, name: "Bala", county: merionethshire, lat: 52.910, lon: -3.597}
+- {id: blaenau_ffestiniog, name: "Blaenau Ffestiniog", county: merionethshire, lat: 52.994, lon: -3.939}
+# montgomeryshire
+- {id: welshpool, name: "Welshpool", county: montgomeryshire, lat: 52.660, lon: -3.147}
+- {id: newtown, name: "Newtown", county: montgomeryshire, lat: 52.513, lon: -3.313}
+- {id: machynlleth, name: "Machynlleth", county: montgomeryshire, lat: 52.590, lon: -3.851}
+- {id: llanidloes, name: "Llanidloes", county: montgomeryshire, lat: 52.449, lon: -3.540}
+# pembrokeshire
+- {id: haverfordwest, name: "Haverfordwest", county: pembrokeshire, lat: 51.801, lon: -4.970}
+- {id: pembroke_dock, name: "Pembroke Dock", county: pembrokeshire, lat: 51.693, lon: -4.946}
+- {id: milford_haven, name: "Milford Haven", county: pembrokeshire, lat: 51.714, lon: -5.042}
+- {id: tenby, name: "Tenby", county: pembrokeshire, lat: 51.673, lon: -4.703}
+- {id: fishguard, name: "Fishguard", county: pembrokeshire, lat: 51.993, lon: -4.976}
+# radnorshire
+- {id: llandrindod_wells, name: "Llandrindod Wells", county: radnorshire, lat: 52.242, lon: -3.378}
+- {id: presteigne, name: "Presteigne", county: radnorshire, lat: 52.273, lon: -3.006}
+- {id: knighton, name: "Knighton", county: radnorshire, lat: 52.344, lon: -3.048}
+# aberdeenshire
+- {id: aberdeen, name: "Aberdeen", county: aberdeenshire, lat: 57.150, lon: -2.094}
+- {id: peterhead, name: "Peterhead", county: aberdeenshire, lat: 57.506, lon: -1.798}
+- {id: fraserburgh, name: "Fraserburgh", county: aberdeenshire, lat: 57.693, lon: -2.005}
+- {id: inverurie, name: "Inverurie", county: aberdeenshire, lat: 57.284, lon: -2.374}
+- {id: huntly, name: "Huntly", county: aberdeenshire, lat: 57.446, lon: -2.789}
+# angus
+- {id: dundee, name: "Dundee", county: angus, lat: 56.462, lon: -2.971}
+- {id: arbroath, name: "Arbroath", county: angus, lat: 56.559, lon: -2.583}
+- {id: forfar, name: "Forfar", county: angus, lat: 56.644, lon: -2.889}
+- {id: montrose, name: "Montrose", county: angus, lat: 56.708, lon: -2.467}
+- {id: brechin, name: "Brechin", county: angus, lat: 56.730, lon: -2.657}
+# argyll
+- {id: oban, name: "Oban", county: argyll, lat: 56.415, lon: -5.472}
+- {id: campbeltown, name: "Campbeltown", county: argyll, lat: 55.425, lon: -5.605}
+- {id: dunoon, name: "Dunoon", county: argyll, lat: 55.950, lon: -4.926}
+- {id: inveraray, name: "Inveraray", county: argyll, lat: 56.232, lon: -5.073}
+# ayrshire
+- {id: ayr, name: "Ayr", county: ayrshire, lat: 55.458, lon: -4.629}
+- {id: kilmarnock, name: "Kilmarnock", county: ayrshire, lat: 55.611, lon: -4.496}
+- {id: irvine, name: "Irvine", county: ayrshire, lat: 55.612, lon: -4.669}
+- {id: saltcoats, name: "Saltcoats", county: ayrshire, lat: 55.636, lon: -4.785}
+- {id: ardrossan, name: "Ardrossan", county: ayrshire, lat: 55.639, lon: -4.812}
+- {id: cumnock, name: "Cumnock", county: ayrshire, lat: 55.452, lon: -4.264}
+- {id: largs, name: "Largs", county: ayrshire, lat: 55.795, lon: -4.868}
+- {id: troon, name: "Troon", county: ayrshire, lat: 55.543, lon: -4.664}
+# banffshire
+- {id: banff, name: "Banff", county: banffshire, lat: 57.665, lon: -2.523}
+- {id: buckie, name: "Buckie", county: banffshire, lat: 57.676, lon: -2.966}
+- {id: keith, name: "Keith", county: banffshire, lat: 57.543, lon: -2.952}
+# berwickshire
+- {id: duns, name: "Duns", county: berwickshire, lat: 55.777, lon: -2.344}
+- {id: eyemouth, name: "Eyemouth", county: berwickshire, lat: 55.869, lon: -2.090}
+- {id: coldstream, name: "Coldstream", county: berwickshire, lat: 55.649, lon: -2.252}
+# bute
+- {id: rothesay, name: "Rothesay", county: bute, lat: 55.836, lon: -5.055}
+- {id: millport, name: "Millport", county: bute, lat: 55.753, lon: -4.928}
+# caithness
+- {id: wick, name: "Wick", county: caithness, lat: 58.439, lon: -3.093}
+- {id: thurso, name: "Thurso", county: caithness, lat: 58.594, lon: -3.522}
+# clackmannanshire
+- {id: alloa, name: "Alloa", county: clackmannanshire, lat: 56.116, lon: -3.793}
+- {id: tillicoultry, name: "Tillicoultry", county: clackmannanshire, lat: 56.153, lon: -3.738}
+# dumfriesshire
+- {id: dumfries, name: "Dumfries", county: dumfriesshire, lat: 55.070, lon: -3.605}
+- {id: annan, name: "Annan", county: dumfriesshire, lat: 54.988, lon: -3.262}
+- {id: lockerbie, name: "Lockerbie", county: dumfriesshire, lat: 55.121, lon: -3.355}
+- {id: langholm, name: "Langholm", county: dumfriesshire, lat: 55.151, lon: -2.999}
+# dunbartonshire
+- {id: clydebank, name: "Clydebank", county: dunbartonshire, lat: 55.902, lon: -4.406}
+- {id: dumbarton, name: "Dumbarton", county: dunbartonshire, lat: 55.944, lon: -4.567}
+- {id: helensburgh, name: "Helensburgh", county: dunbartonshire, lat: 56.004, lon: -4.733}
+- {id: kirkintilloch, name: "Kirkintilloch", county: dunbartonshire, lat: 55.939, lon: -4.154}
+- {id: milngavie, name: "Milngavie", county: dunbartonshire, lat: 55.941, lon: -4.318}
+# east_lothian
+- {id: haddington, name: "Haddington", county: east_lothian, lat: 55.956, lon: -2.782}
+- {id: dunbar, name: "Dunbar", county: east_lothian, lat: 56.002, lon: -2.515}
+- {id: north_berwick, name: "North Berwick", county: east_lothian, lat: 56.058, lon: -2.718}
+- {id: prestonpans, name: "Prestonpans", county: east_lothian, lat: 55.959, lon: -2.979}
+- {id: tranent, name: "Tranent", county: east_lothian, lat: 55.944, lon: -2.957}
+# fife
+- {id: kirkcaldy, name: "Kirkcaldy", county: fife, lat: 56.112, lon: -3.159}
+- {id: dunfermline, name: "Dunfermline", county: fife, lat: 56.072, lon: -3.452}
+- {id: st_andrews, name: "St Andrews", county: fife, lat: 56.340, lon: -2.796}
+- {id: cupar, name: "Cupar", county: fife, lat: 56.320, lon: -3.010}
+- {id: methil, name: "Methil", county: fife, lat: 56.184, lon: -3.016}
+- {id: cowdenbeath, name: "Cowdenbeath", county: fife, lat: 56.111, lon: -3.343}
+- {id: leven, name: "Leven", county: fife, lat: 56.195, lon: -2.993}
+- {id: rosyth, name: "Rosyth", county: fife, lat: 56.045, lon: -3.428}
+- {id: burntisland, name: "Burntisland", county: fife, lat: 56.060, lon: -3.234}
+# inverness_shire
+- {id: inverness, name: "Inverness", county: inverness_shire, lat: 57.478, lon: -4.225}
+- {id: fort_william, name: "Fort William", county: inverness_shire, lat: 56.819, lon: -5.105}
+- {id: kingussie, name: "Kingussie", county: inverness_shire, lat: 57.080, lon: -4.052}
+- {id: portree, name: "Portree", county: inverness_shire, lat: 57.413, lon: -6.196}
+# kincardineshire
+- {id: stonehaven, name: "Stonehaven", county: kincardineshire, lat: 56.963, lon: -2.211}
+- {id: laurencekirk, name: "Laurencekirk", county: kincardineshire, lat: 56.833, lon: -2.465}
+- {id: banchory, name: "Banchory", county: kincardineshire, lat: 57.051, lon: -2.490}
+# kinross_shire
+- {id: kinross, name: "Kinross", county: kinross_shire, lat: 56.205, lon: -3.423}
+# kirkcudbrightshire
+- {id: kirkcudbright, name: "Kirkcudbright", county: kirkcudbrightshire, lat: 54.838, lon: -4.050}
+- {id: castle_douglas, name: "Castle Douglas", county: kirkcudbrightshire, lat: 54.941, lon: -3.929}
+- {id: dalbeattie, name: "Dalbeattie", county: kirkcudbrightshire, lat: 54.931, lon: -3.822}
+# lanarkshire
+- {id: glasgow, name: "Glasgow", county: lanarkshire, lat: 55.864, lon: -4.252}
+- {id: motherwell, name: "Motherwell", county: lanarkshire, lat: 55.789, lon: -3.992}
+- {id: hamilton, name: "Hamilton", county: lanarkshire, lat: 55.777, lon: -4.039}
+- {id: airdrie, name: "Airdrie", county: lanarkshire, lat: 55.866, lon: -3.981}
+- {id: coatbridge, name: "Coatbridge", county: lanarkshire, lat: 55.862, lon: -4.027}
+- {id: lanark, name: "Lanark", county: lanarkshire, lat: 55.673, lon: -3.782}
+- {id: rutherglen, name: "Rutherglen", county: lanarkshire, lat: 55.828, lon: -4.214}
+- {id: wishaw, name: "Wishaw", county: lanarkshire, lat: 55.775, lon: -3.920}
+- {id: east_kilbride, name: "East Kilbride", county: lanarkshire, lat: 55.764, lon: -4.177}
+- {id: bellshill, name: "Bellshill", county: lanarkshire, lat: 55.816, lon: -4.026}
+- {id: cambuslang, name: "Cambuslang", county: lanarkshire, lat: 55.810, lon: -4.163}
+- {id: carluke, name: "Carluke", county: lanarkshire, lat: 55.734, lon: -3.836}
+- {id: shotts, name: "Shotts", county: lanarkshire, lat: 55.818, lon: -3.799}
+# midlothian
+- {id: edinburgh, name: "Edinburgh", county: midlothian, lat: 55.953, lon: -3.189}
+- {id: leith, name: "Leith", county: midlothian, lat: 55.976, lon: -3.170}
+- {id: dalkeith, name: "Dalkeith", county: midlothian, lat: 55.894, lon: -3.067}
+- {id: musselburgh, name: "Musselburgh", county: midlothian, lat: 55.942, lon: -3.054}
+- {id: penicuik, name: "Penicuik", county: midlothian, lat: 55.832, lon: -3.226}
+- {id: bonnyrigg, name: "Bonnyrigg", county: midlothian, lat: 55.874, lon: -3.105}
+- {id: portobello, name: "Portobello", county: midlothian, lat: 55.953, lon: -3.113}
+# moray
+- {id: elgin, name: "Elgin", county: moray, lat: 57.649, lon: -3.318}
+- {id: forres, name: "Forres", county: moray, lat: 57.609, lon: -3.620}
+- {id: lossiemouth, name: "Lossiemouth", county: moray, lat: 57.721, lon: -3.287}
+# nairnshire
+- {id: nairn, name: "Nairn", county: nairnshire, lat: 57.586, lon: -3.869}
+# orkney
+- {id: kirkwall, name: "Kirkwall", county: orkney, lat: 58.981, lon: -2.960}
+- {id: stromness, name: "Stromness", county: orkney, lat: 58.963, lon: -3.296}
+# peeblesshire
+- {id: peebles, name: "Peebles", county: peeblesshire, lat: 55.652, lon: -3.188}
+- {id: innerleithen, name: "Innerleithen", county: peeblesshire, lat: 55.620, lon: -3.062}
+# perthshire
+- {id: perth, name: "Perth", county: perthshire, lat: 56.396, lon: -3.437}
+- {id: crieff, name: "Crieff", county: perthshire, lat: 56.375, lon: -3.842}
+- {id: pitlochry, name: "Pitlochry", county: perthshire, lat: 56.704, lon: -3.729}
+- {id: blairgowrie, name: "Blairgowrie", county: perthshire, lat: 56.592, lon: -3.341}
+- {id: callander, name: "Callander", county: perthshire, lat: 56.244, lon: -4.215}
+- {id: aberfeldy, name: "Aberfeldy", county: perthshire, lat: 56.621, lon: -3.866}
+# renfrewshire
+- {id: paisley, name: "Paisley", county: renfrewshire, lat: 55.846, lon: -4.424}
+- {id: greenock, name: "Greenock", county: renfrewshire, lat: 55.948, lon: -4.765}
+- {id: port_glasgow, name: "Port Glasgow", county: renfrewshire, lat: 55.934, lon: -4.690}
+- {id: renfrew, name: "Renfrew", county: renfrewshire, lat: 55.874, lon: -4.392}
+- {id: johnstone, name: "Johnstone", county: renfrewshire, lat: 55.829, lon: -4.517}
+- {id: barrhead, name: "Barrhead", county: renfrewshire, lat: 55.799, lon: -4.392}
+- {id: gourock, name: "Gourock", county: renfrewshire, lat: 55.961, lon: -4.817}
+# ross_and_cromarty
+- {id: dingwall, name: "Dingwall", county: ross_and_cromarty, lat: 57.596, lon: -4.429}
+- {id: stornoway, name: "Stornoway", county: ross_and_cromarty, lat: 58.209, lon: -6.388}
+- {id: invergordon, name: "Invergordon", county: ross_and_cromarty, lat: 57.689, lon: -4.170}
+- {id: tain, name: "Tain", county: ross_and_cromarty, lat: 57.811, lon: -4.055}
+- {id: ullapool, name: "Ullapool", county: ross_and_cromarty, lat: 57.895, lon: -5.160}
+# roxburghshire
+- {id: hawick, name: "Hawick", county: roxburghshire, lat: 55.422, lon: -2.787}
+- {id: jedburgh, name: "Jedburgh", county: roxburghshire, lat: 55.478, lon: -2.553}
+- {id: kelso, name: "Kelso", county: roxburghshire, lat: 55.599, lon: -2.432}
+- {id: melrose, name: "Melrose", county: roxburghshire, lat: 55.598, lon: -2.719}
+# selkirkshire
+- {id: selkirk, name: "Selkirk", county: selkirkshire, lat: 55.548, lon: -2.840}
+- {id: galashiels, name: "Galashiels", county: selkirkshire, lat: 55.617, lon: -2.806}
+# shetland
+- {id: lerwick, name: "Lerwick", county: shetland, lat: 60.155, lon: -1.145}
+- {id: scalloway, name: "Scalloway", county: shetland, lat: 60.138, lon: -1.276}
+# stirlingshire
+- {id: stirling, name: "Stirling", county: stirlingshire, lat: 56.117, lon: -3.937}
+- {id: falkirk, name: "Falkirk", county: stirlingshire, lat: 56.002, lon: -3.784}
+- {id: grangemouth, name: "Grangemouth", county: stirlingshire, lat: 56.012, lon: -3.723}
+- {id: denny, name: "Denny", county: stirlingshire, lat: 56.022, lon: -3.906}
+- {id: kilsyth, name: "Kilsyth", county: stirlingshire, lat: 55.978, lon: -4.059}
+# sutherland
+- {id: dornoch, name: "Dornoch", county: sutherland, lat: 57.880, lon: -4.029}
+- {id: golspie, name: "Golspie", county: sutherland, lat: 57.971, lon: -3.979}
+- {id: brora, name: "Brora", county: sutherland, lat: 58.010, lon: -3.851}
+# west_lothian
+- {id: linlithgow, name: "Linlithgow", county: west_lothian, lat: 55.977, lon: -3.601}
+- {id: bathgate, name: "Bathgate", county: west_lothian, lat: 55.902, lon: -3.643}
+- {id: boness, name: "Bo'ness", county: west_lothian, lat: 56.017, lon: -3.607}
+- {id: broxburn, name: "Broxburn", county: west_lothian, lat: 55.934, lon: -3.471}
+- {id: whitburn, name: "Whitburn", county: west_lothian, lat: 55.866, lon: -3.689}
+- {id: armadale, name: "Armadale", county: west_lothian, lat: 55.896, lon: -3.697}
+# wigtownshire
+- {id: stranraer, name: "Stranraer", county: wigtownshire, lat: 54.903, lon: -5.026}
+- {id: wigtown, name: "Wigtown", county: wigtownshire, lat: 54.868, lon: -4.443}
+- {id: newton_stewart, name: "Newton Stewart", county: wigtownshire, lat: 54.957, lon: -4.483}
+- {id: whithorn, name: "Whithorn", county: wigtownshire, lat: 54.734, lon: -4.415}
+# antrim
+- {id: belfast, name: "Belfast", county: antrim, lat: 54.597, lon: -5.930}
+- {id: lisburn, name: "Lisburn", county: antrim, lat: 54.512, lon: -6.043}
+- {id: ballymena, name: "Ballymena", county: antrim, lat: 54.864, lon: -6.276}
+- {id: larne, name: "Larne", county: antrim, lat: 54.858, lon: -5.823}
+- {id: carrickfergus, name: "Carrickfergus", county: antrim, lat: 54.716, lon: -5.806}
+- {id: antrim, name: "Antrim", county: antrim, lat: 54.716, lon: -6.208}
+- {id: ballymoney, name: "Ballymoney", county: antrim, lat: 55.070, lon: -6.508}
+- {id: portrush, name: "Portrush", county: antrim, lat: 55.205, lon: -6.652}
+# armagh
+- {id: armagh, name: "Armagh", county: armagh, lat: 54.350, lon: -6.654}
+- {id: lurgan, name: "Lurgan", county: armagh, lat: 54.464, lon: -6.334}
+- {id: portadown, name: "Portadown", county: armagh, lat: 54.423, lon: -6.444}
+- {id: keady, name: "Keady", county: armagh, lat: 54.255, lon: -6.701}
+# down
+- {id: newry, name: "Newry", county: down, lat: 54.176, lon: -6.338}
+- {id: bangor_county_down, name: "Bangor, County Down", county: down, lat: 54.660, lon: -5.668}
+- {id: newtownards, name: "Newtownards", county: down, lat: 54.592, lon: -5.692}
+- {id: downpatrick, name: "Downpatrick", county: down, lat: 54.326, lon: -5.715}
+- {id: holywood, name: "Holywood", county: down, lat: 54.638, lon: -5.825}
+- {id: banbridge, name: "Banbridge", county: down, lat: 54.349, lon: -6.270}
+- {id: dromore, name: "Dromore", county: down, lat: 54.414, lon: -6.150}
+- {id: kilkeel, name: "Kilkeel", county: down, lat: 54.063, lon: -5.995}
+# fermanagh
+- {id: enniskillen, name: "Enniskillen", county: fermanagh, lat: 54.344, lon: -7.632}
+- {id: lisnaskea, name: "Lisnaskea", county: fermanagh, lat: 54.252, lon: -7.443}
+- {id: irvinestown, name: "Irvinestown", county: fermanagh, lat: 54.473, lon: -7.630}
+# londonderry
+- {id: londonderry, name: "Londonderry", county: londonderry, lat: 54.997, lon: -7.309, aliases: ["Derry"]}
+- {id: coleraine, name: "Coleraine", county: londonderry, lat: 55.133, lon: -6.669}
+- {id: limavady, name: "Limavady", county: londonderry, lat: 55.051, lon: -6.951}
+- {id: magherafelt, name: "Magherafelt", county: londonderry, lat: 54.756, lon: -6.608}
+# tyrone
+- {id: omagh, name: "Omagh", county: tyrone, lat: 54.600, lon: -7.300}
+- {id: dungannon, name: "Dungannon", county: tyrone, lat: 54.503, lon: -6.767}
+- {id: strabane, name: "Strabane", county: tyrone, lat: 54.828, lon: -7.464}
+- {id: cookstown, name: "Cookstown", county: tyrone, lat: 54.643, lon: -6.745}

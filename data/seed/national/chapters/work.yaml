@@ -1,0 +1,51 @@
+# Chapters for war work and coal mining. at_work chapters use the workplace
+# nearest the reader's town, of the kinds the path lists. Placeholders: see
+# home.yaml.
+
+- id: work_start
+  title: War work
+  date: join
+  date_label: "{join_month}"
+  place_name: "{workplace_place}"
+  at_work: true
+  text: >-
+    In {join_month}, aged {age}, you started work at {workplace}, {workplace_what}.{workplace_far}
+  sources: [wp_rof_list]
+
+- id: uk_home_guard
+  title: In the Home Guard
+  date: 1941-01-01
+  until: 1944-12-03
+  date_label: 1941 to 1944
+  place_name: "{town}"
+  at_home: true
+  only_sex: m
+  text: >-
+    Like many men in war work, you joined the Home Guard, training in the
+    evenings and at weekends after your shifts. You are {age}.
+  images: [img_home_guard]
+  sources: [wp_homeguard]
+
+- id: miner_reserved
+  title: A reserved occupation
+  date: 1939-09-03
+  date_label: September 1939
+  place_name: "{workplace_place}"
+  at_work: true
+  text: >-
+    You worked in {workplace}. Coal drove the factories, the railways and
+    the ships, and mining was a reserved occupation, so miners were kept in the
+    pits rather than called up. You are {age}.{workplace_far}
+  sources: [wp_coal, wp_bevin]
+
+- id: miner_bevin_boys
+  title: The Bevin Boys arrive
+  date: 1944-02-01
+  date_label: 1944
+  place_name: "{workplace_place}"
+  at_work: true
+  text: >-
+    Thousands of miners had gone into the forces, and coal was short. From the
+    end of 1943 young men chosen by ballot, the Bevin Boys, were sent to the
+    pits, and some came to work alongside you. You are {age}.
+  sources: [wp_bevin]

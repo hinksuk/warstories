@@ -27,8 +27,10 @@ OK_LICENCES = ("public domain", "pd-", "cc0", "cc by", "cc-by")
 
 def cmd_check(_: argparse.Namespace) -> int:
     kb = load_yaml()
-    print(json.dumps({"places": len(kb.places), "chapters": len(kb.chapters),
-                      "paths": len(kb.paths), "images": len(kb.images),
+    print(json.dumps({"places": len(kb.places), "counties": len(kb.counties),
+                      "areas": sorted(kb.areas), "chapters": len(kb.chapters),
+                      "paths": len(kb.paths), "raids": len(kb.raids),
+                      "workplaces": len(kb.workplaces), "images": len(kb.images),
                       "sources": len(kb.sources), "errors": kb.errors}, indent=2))
     return 1 if kb.errors else 0
 
@@ -87,7 +89,7 @@ def cmd_verify_images(args: argparse.Namespace) -> int:
     print(f"\n{len(results) - failures} of {len(results)} images confirmed.")
     if failures:
         print("Failed images still show in the story by linking to Commons; fix or replace "
-              "their entries in data/seed/newport/images.yaml.")
+              "their entries in the images.yaml under data/seed.")
     return 1 if failures else 0
 
 

@@ -87,6 +87,7 @@ button.chip:hover { background: #5d5444; }
 .kicker { font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--accent); margin: 0; }
 .why h1 { margin: 0.2rem 0 0.8rem; font-size: 2rem; line-height: 1.15; }
 .place-note { background: #fff4d6; padding: 0.5rem 0.75rem; border-left: 4px solid #c99a2e; font-family: var(--sans); font-size: 0.9rem; }
+.coverage-note { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
 .alternatives { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
 .alt { border: 1px solid var(--rule); background: #fffdf7; border-radius: 4px; padding: 0.25rem 0.6rem; font-size: 0.82rem; }
 .alt:hover { border-color: var(--khaki); }

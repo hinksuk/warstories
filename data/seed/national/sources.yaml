@@ -1,0 +1,415 @@
+# Every source a national chapter, raid, workplace or fork can cite.
+# "checked" is the date the page was read for this knowledge base. Facts are
+# written in our own words; nothing is copied, and nothing is fetched live.
+# ------------------------------------------------------------ air raids
+- id: wp_blitz
+  title: The Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/The_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_blitz_list
+  title: List of strategic bombing over the United Kingdom in World War II (Wikipedia)
+  url: https://en.wikipedia.org/wiki/List_of_strategic_bombing_over_the_United_Kingdom_in_World_War_II
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_coventry_blitz
+  title: Coventry Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Coventry_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_birmingham_blitz
+  title: Birmingham Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Birmingham_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_liverpool_blitz
+  title: Liverpool Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Liverpool_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_manchester_blitz
+  title: Manchester Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Manchester_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_sheffield_blitz
+  title: Sheffield Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Sheffield_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_bristol_blitz
+  title: Bristol Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Bristol_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_plymouth_blitz
+  title: Plymouth Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Plymouth_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_portsmouth_blitz
+  title: Portsmouth Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Portsmouth_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_southampton_blitz
+  title: Southampton Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Southampton_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_hull_blitz
+  title: Hull Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Hull_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_cardiff_blitz
+  title: Cardiff Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Cardiff_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_belfast_blitz
+  title: Belfast Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Belfast_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_clydebank_blitz
+  title: Clydebank Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Clydebank_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_baedeker
+  title: Baedeker Blitz (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Baedeker_Blitz
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_v1
+  title: V-1 flying bomb (Wikipedia)
+  url: https://en.wikipedia.org/wiki/V-1_flying_bomb
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: nrs_clydebank
+  title: National Records of Scotland, The Clydebank Blitz, 13-15 March 1941
+  url: https://nrscotland.gov.uk/learning-and-events/the-clydebank-blitz-13-15-march-1941
+  licence: Facts only
+  checked: 2026-12-12
+- id: vob_1931
+  title: Vision of Britain, 1931 Census of England and Wales, General Report, Table 22 (towns over 50,000)
+  url: https://visionofbritain.org.uk/census/table/EW1931GEN_M22
+  licence: Facts only
+  checked: 2026-12-12
+
+- id: wp_glasgow
+  title: Glasgow (population history) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Glasgow
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_belfast
+  title: Belfast (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Belfast
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+# ------------------------------------------------------------- the Army
+- id: wp_53div
+  title: 53rd (Welsh) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/53rd_(Welsh)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_greenline
+  title: Second Battle of the Odon (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Greenline
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_bluecoat
+  title: Operation Bluecoat (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Bluecoat
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_veritable
+  title: Operation Veritable (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Veritable
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_ats
+  title: Auxiliary Territorial Service (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Auxiliary_Territorial_Service
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: wp_nsa1939
+  title: National Service (Armed Forces) Act 1939 (Wikipedia)
+  url: https://en.wikipedia.org/wiki/National_Service_(Armed_Forces)_Act_1939
+  licence: CC BY-SA 4.0
+  checked: 2026-12-11
+- id: bmh_infdiv
+  title: British Military History, War Establishment of the Infantry Division 1944-45 (PDF)
+  url: https://www.britishmilitaryhistory.co.uk/wp-content/uploads/sites/124/2017/10/War-Establishment-The-Infantry-Division-1944-1945.pdf
+  licence: Facts only
+  checked: 2026-12-11
+
+- id: wp_dunkirk
+  title: Dunkirk evacuation (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Dunkirk_evacuation
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_alamein
+  title: Second Battle of El Alamein (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_normandy
+  title: Normandy landings (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Normandy_landings
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_italy
+  title: Allied invasion of Italy (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Allied_invasion_of_Italy
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_jupiter
+  title: Operation Jupiter (1944) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Jupiter_(1944)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_singapore
+  title: Battle of Singapore (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Battle_of_Singapore
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_burma_rly
+  title: Burma Railway (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Burma_Railway
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_kohima
+  title: Battle of Kohima (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Battle_of_Kohima
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_2div
+  title: 2nd Infantry Division (United Kingdom) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/2nd_Infantry_Division_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_3div
+  title: 3rd Infantry Division (United Kingdom) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/3rd_Infantry_Division_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_15div
+  title: 15th (Scottish) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/15th_(Scottish)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_18div
+  title: 18th Infantry Division (United Kingdom) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/18th_Infantry_Division_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_42div
+  title: 42nd (East Lancashire) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/42nd_(East_Lancashire)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_43div
+  title: 43rd (Wessex) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/43rd_(Wessex)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_46div
+  title: 46th Infantry Division (United Kingdom) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/46th_Infantry_Division_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_49div
+  title: 49th (West Riding) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/49th_(West_Riding)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_50div
+  title: 50th (Northumbrian) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/50th_(Northumbrian)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_51div
+  title: 51st (Highland) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/51st_(Highland)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_52div
+  title: 52nd (Lowland) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/52nd_(Lowland)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_56div
+  title: 56th (London) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/56th_(London)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_59div
+  title: 59th (Staffordshire) Infantry Division (Wikipedia)
+  url: https://en.wikipedia.org/wiki/59th_(Staffordshire)_Infantry_Division
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_131bde
+  title: 131st Infantry Brigade (United Kingdom) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/131st_Infantry_Brigade_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_38bde
+  title: 38th (Irish) Brigade (Wikipedia)
+  url: https://en.wikipedia.org/wiki/38th_(Irish)_Brigade
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_demob
+  title: Demobilisation of the British Armed Forces after the Second World War (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Demobilisation_of_the_British_Armed_Forces_after_the_Second_World_War
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+# --------------------------------------------------- RAF, Navy, women's services
+- id: wp_bomber
+  title: RAF Bomber Command (Wikipedia)
+  url: https://en.wikipedia.org/wiki/RAF_Bomber_Command
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_atlantic
+  title: Battle of the Atlantic (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Battle_of_the_Atlantic
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: nh_rn_cas
+  title: Naval-History.net, Royal Navy casualties, killed and died, 1939-1945
+  url: https://www.naval-history.net/xDKCas1003-Intro.htm
+  licence: Facts only
+  checked: 2026-12-12
+- id: cwgc_rn
+  title: CWGC Foundation, We'll tell their stories, Royal Navy casualties
+  url: https://foundation.cwgc.org/blog/well-tell-their-stories-royal-navy-casualties
+  licence: Facts only
+  checked: 2026-12-12
+
+- id: wp_waaf
+  title: Women's Auxiliary Air Force (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Women%27s_Auxiliary_Air_Force
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_wrns
+  title: Women's Royal Naval Service (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Women%27s_Royal_Naval_Service
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_wla
+  title: Women's Land Army (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Women%27s_Land_Army
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_bevin
+  title: Bevin Boys (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Bevin_Boys
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_coal
+  title: Coal mining in the United Kingdom (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Coal_mining_in_the_United_Kingdom
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+# ------------------------------------------------------------ home front
+- id: wp_homeguard
+  title: Home Guard (United Kingdom) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Home_Guard_(United_Kingdom)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_piedpiper
+  title: Operation Pied Piper (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Operation_Pied_Piper
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_rationing
+  title: Rationing in the United Kingdom (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_conscription
+  title: Conscription in the United Kingdom (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Conscription_in_the_United_Kingdom
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: wp_rof_list
+  title: List of Royal Ordnance Factories (Wikipedia)
+  url: https://en.wikipedia.org/wiki/List_of_Royal_Ordnance_Factories
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+
+- id: iwm_ni
+  title: IWM, Northern Ireland in the Second World War
+  url: https://www.iwm.org.uk/learning/resources/northern-ireland-in-the-second-world-war
+  licence: Facts only
+  checked: 2026-12-12
+- id: wp_bef
+  title: British Expeditionary Force (World War II) (Wikipedia)
+  url: https://en.wikipedia.org/wiki/British_Expeditionary_Force_(World_War_II)
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+- id: wp_ve
+  title: Victory in Europe Day (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Victory_in_Europe_Day
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12
+- id: wp_vj
+  title: Victory over Japan Day (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Victory_over_Japan_Day
+  licence: CC BY-SA 4.0
+  checked: 2026-12-12

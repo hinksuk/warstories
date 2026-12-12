@@ -99,10 +99,13 @@ def test_unknown_path_falls_back_to_default(kb):
     assert s["path"]["id"] == "mons2"
 
 
-def test_resolve_gazetteer_and_outside_pilot(kb):
+def test_resolve_gazetteer_and_postcodes(kb):
     assert geo.resolve(kb, "pontypool")["place"]["id"] == "pontypool"
-    far = geo.resolve(kb, "SW1A 1AA", lookup=lambda q: (51.501, -0.142, "SW1A 1AA"))
-    assert far["outside_pilot"] and far["place"]["id"] == "newport"
+    assert geo.resolve(kb, "Derry")["place"]["county"] == "londonderry"
+    london = geo.resolve(kb, "SW1A 1AA", lookup=lambda q: (51.501, -0.142, "SW1A 1AA"))
+    assert not london["outside"] and london["place"]["county"] in ("london", "middlesex")
+    abroad = geo.resolve(kb, "Paris", lookup=lambda q: (48.86, 2.35, "Paris"))
+    assert abroad["outside"] and abroad["note"]
     near = geo.resolve(kb, "NP4 5XX", lookup=lambda q: (51.70, -3.04, "NP4 5XX"))
     assert near["place"]["id"] == "pontypool"
     missing = geo.resolve(kb, "Nowhere", lookup=lambda q: None)
@@ -136,3 +139,65 @@ def test_api_story_and_images(monkeypatch):
     assert redirect.status_code == 302 and "commons.wikimedia.org" in redirect.headers["location"]
     assert client.get("/api/story", params={"age": 300, "sex": "m"}).status_code == 422
     assert client.get("/").status_code == 200
+
+
+# ------------------------------------------------------------- the whole UK
+def test_every_county_has_a_town_and_an_army_path(kb):
+    counties_with_towns = {p.get("county") for p in kb.places.values()}
+    for cid, county in kb.counties.items():
+        assert cid in counties_with_towns, f"no towns in {cid}"
+        assert county["army"] in kb.paths, cid
+
+
+def test_leeds_man_follows_the_west_riding_division(kb):
+    s = build_story(kb, kb.places["leeds"], 19, "m")
+    assert s["path"]["id"] == "div49"
+    assert s["profile"]["nation"] == "England"
+    assert {"raf_bomber", "navy", "war_work"} <= {a["id"] for a in s["alternatives"]}
+    assert all("{" not in a["title"] for a in s["alternatives"])
+
+
+def test_northern_ireland_has_no_conscription(kb):
+    s = build_story(kb, kb.places["belfast"], 19, "m")
+    assert s["path"]["id"] == "war_work"
+    assert "Harland" in s["path"]["title"]
+    assert "no conscription" in s["path"]["why"]
+    assert "irish38" in [a["id"] for a in s["alternatives"]]
+    assert "uk_ldv" not in ids(s) and "ni_ldv" in ids(s)
+
+
+def test_clydebank_raid_is_a_fork_in_clydebank(kb):
+    s = build_story(kb, kb.places["clydebank"], 50, "f")
+    assert s["pending_fork"]["event"].lower().startswith("the clydebank")
+
+
+def test_late_joiner_switches_when_his_division_is_gone(kb):
+    s = build_story(kb, kb.places["manchester"], 13, "m", "div42", ["unharmed"] + ["survived"] * 4)
+    assert s["path"]["title"].endswith(", then 53rd (Welsh) Division")
+    assert "d53_hamburg" in ids(s) and "d42_armour" not in ids(s)
+
+
+def test_far_east_prisoner_and_the_railway(kb):
+    s = build_story(kb, kb.places["norwich"], 22, "m")
+    assert s["pending_fork"]["chapter"] == "d18_singapore"
+    assert "survived" not in [o["id"] for o in s["pending_fork"]["outcomes"]]
+    s = build_story(kb, kb.places["norwich"], 22, "m", None, ["prisoner", "killed"])
+    assert ids(s)[-1] == "out_captivity_died" and s["ended"] == "killed"
+
+
+def test_bomber_command_too_late_for_operations(kb):
+    s = build_story(kb, kb.places["lincoln"], 13, "m", "raf_bomber")
+    assert "raf_too_late" in ids(s) and "raf_ops" not in ids(s)
+
+
+def test_bevin_boy_goes_to_the_nearest_coalfield(kb):
+    s = build_story(kb, kb.places["barnsley"], 14, "m", "bevin_boys")
+    assert s["complete"] and "bb_pit" in ids(s)
+    assert "Yorkshire" in s["chapters"][ids(s).index("bb_pit")]["place_name"]
+    assert "ballot" in s["path"]["why"]
+
+
+def test_miners_only_in_coalfield_counties(kb):
+    paths = lambda pid: {a["id"] for a in build_story(kb, kb.places[pid], 30, "m")["alternatives"]}
+    assert "miner" in paths("barnsley")
+    assert "miner" not in paths("norwich")

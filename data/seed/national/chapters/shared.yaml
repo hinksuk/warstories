@@ -1,0 +1,137 @@
+# Chapters shared by every path: the ATS, demob and the outcome of a fork.
+# Placeholders: see data/seed/national/chapters/home.yaml.
+# An outcome chapter either "continues" the story or "ends_with" the chapters
+# listed ("@ve" and "@after" are the reader's town's VE Day and afterwards).
+
+- id: ats_join
+  title: Joining the ATS
+  date: 1941-12-18
+  date_label: "{join_month}"
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    In December 1941 the National Service Act made unmarried women aged 20 to
+    30 liable to be called up into one of the women's services or war work.
+    You joined the Auxiliary Territorial Service, the women's branch of the
+    Army. It had 65,000 women in September 1941 and would have over 190,000 by
+    VE Day. You are {age}.
+  sources: [wp_ats]
+
+- id: ats_aa
+  title: On the gun site
+  date: 1942-06-01
+  until: 1944-12-31
+  date_label: 1942 to 1944
+  place_name: Anti-aircraft gun site, Britain
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    The first mixed anti-aircraft battery, where women of the ATS served
+    alongside men of the Royal Artillery, formed in June 1941. By 1943 three
+    quarters of the heavy batteries in Anti-Aircraft Command were mixed. Women
+    worked the predictors, rangefinders and radar that aimed the guns. The pin
+    on the map is only an example site.
+  images: [img_ats_aa]
+  sources: [wp_ats]
+
+- id: ats_1945
+  title: The end in Europe
+  date: 1945-05-08
+  date_label: May 1945
+  place_name: Britain
+  lat: 51.4545
+  lon: -2.5879
+  text: >-
+    By VE Day over 190,000 women were serving in the ATS. You are {age}.
+  images: [img_ve_day]
+  sources: [wp_ats]
+
+- id: end_demob
+  title: Home again
+  date: 1945-05-08
+  date_label: 1945 to 1946
+  place_name: "{town}"
+  at_home: true
+  text: >-
+    The war in Europe ended on 8 May 1945. Release from the forces began on 18
+    June 1945, in an order set by each person's age and length of service, and
+    everyone released was given a set of civilian clothes, the "demob suit". At
+    some point in 1945 or 1946 you came home to {town}, aged about {age}.
+  sources: [wp_demob, wp_ve]
+
+# -------------------------------------------------------- outcome chapters
+- id: out_battle_wounded
+  title: Wounded
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were wounded in {event}. Wounded men went back from the front through
+    first aid posts and field hospitals, and the worst cases were taken home to
+    hospitals in Britain. For you, the fighting was over. This story ends with
+    you back in Britain.
+  ends_with: ["@ve", "@after"]
+
+- id: out_battle_pow
+  title: Taken prisoner
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were posted missing in {event}. Many missing men had been taken
+    prisoner, and were moved into prisoner of war camps in Germany. The sources
+    used here do not name the camps where men of your unit were held. Camps
+    were freed as the Allied armies advanced in spring 1945, and prisoners were
+    flown or shipped home.
+  ends_with: [end_demob, "@after"]
+
+- id: out_battle_killed
+  title: Killed in action
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were killed in {event}, aged {age}. {remembered} Your name would be on
+    a war memorial in or near {town}. Your story ends here.
+  ends_with: []
+
+- id: out_raid_injured
+  title: Injured in the raid
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were injured in {event}. Air raid wardens and rescue parties dug people
+    out and first aid parties treated them, and the badly hurt went to
+    hospital. You recovered, and life went on.
+  continues: true
+
+- id: out_raid_bombed_out
+  title: Bombed out
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You came through {event} unhurt, but your home did not. People who were
+    bombed out went first to a rest centre, then were found somewhere to live
+    while houses were patched up or rebuilt. You started again.
+  continues: true
+
+- id: out_raid_killed
+  title: Killed in the raid
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You were killed in {event}, aged {age}. {remembered} Your story ends here.
+  ends_with: []
+
+- id: out_captivity_died
+  title: Died in captivity
+  date: fork
+  date_label: "{fork_date}"
+  place_name: "{fork_place}"
+  text: >-
+    You died as a prisoner, working on {event}, aged {age}. {remembered} Your
+    name would be on a war memorial in or near {town}. Your story ends here.
+  ends_with: []

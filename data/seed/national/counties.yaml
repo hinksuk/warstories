@@ -1,0 +1,108 @@
+# The counties of 1939 (historic counties, with Yorkshire's three ridings and
+# the County of London). For each one:
+#   army      the Army path a man of service age from here follows by default:
+#             a division that recruited from the county or, where the county's
+#             own Territorial division was broken up, one its men were sent to
+#             (the path's "why" says which)
+#   coalfield true where the county had working coal mines, which offers the
+#             miners' path (a reserved occupation)
+# A town's county is set in places.yaml.
+# england
+- {id: bedfordshire, name: "Bedfordshire", nation: england, army: div18}
+- {id: berkshire, name: "Berkshire", nation: england, army: div3}
+- {id: buckinghamshire, name: "Buckinghamshire", nation: england, army: div3}
+- {id: cambridgeshire, name: "Cambridgeshire", nation: england, army: div18}
+- {id: cheshire, name: "Cheshire", nation: england, army: div42}
+- {id: cornwall, name: "Cornwall", nation: england, army: div43}
+- {id: cumberland, name: "Cumberland", nation: england, army: div42, coalfield: true}
+- {id: derbyshire, name: "Derbyshire", nation: england, army: div46, coalfield: true}
+- {id: devon, name: "Devon", nation: england, army: div43}
+- {id: dorset, name: "Dorset", nation: england, army: div43}
+- {id: durham, name: "County Durham", nation: england, army: div50, coalfield: true}
+- {id: essex, name: "Essex", nation: england, army: div18}
+- {id: gloucestershire, name: "Gloucestershire", nation: england, army: div43}
+- {id: hampshire, name: "Hampshire", nation: england, army: div43}
+- {id: herefordshire, name: "Herefordshire", nation: england, army: div53}
+- {id: hertfordshire, name: "Hertfordshire", nation: england, army: div18}
+- {id: huntingdonshire, name: "Huntingdonshire", nation: england, army: div18}
+- {id: isle_of_wight, name: "the Isle of Wight", nation: england, army: div43}
+- {id: kent, name: "Kent", nation: england, army: queens131, coalfield: true}
+- {id: lancashire, name: "Lancashire", nation: england, army: div42, coalfield: true}
+- {id: leicestershire, name: "Leicestershire", nation: england, army: div46, coalfield: true}
+- {id: lincolnshire, name: "Lincolnshire", nation: england, army: div46}
+- {id: london, name: "the County of London", nation: england, army: div56}
+- {id: middlesex, name: "Middlesex", nation: england, army: div56}
+- {id: norfolk, name: "Norfolk", nation: england, army: div18}
+- {id: northamptonshire, name: "Northamptonshire", nation: england, army: div3}
+- {id: northumberland, name: "Northumberland", nation: england, army: div50, coalfield: true}
+- {id: nottinghamshire, name: "Nottinghamshire", nation: england, army: div46, coalfield: true}
+- {id: oxfordshire, name: "Oxfordshire", nation: england, army: div3}
+- {id: rutland, name: "Rutland", nation: england, army: div46}
+- {id: shropshire, name: "Shropshire", nation: england, army: div3}
+- {id: somerset, name: "Somerset", nation: england, army: div43}
+- {id: staffordshire, name: "Staffordshire", nation: england, army: div59, coalfield: true}
+- {id: suffolk, name: "Suffolk", nation: england, army: div18}
+- {id: surrey, name: "Surrey", nation: england, army: queens131}
+- {id: sussex, name: "Sussex", nation: england, army: queens131}
+- {id: warwickshire, name: "Warwickshire", nation: england, army: div3, coalfield: true}
+- {id: westmorland, name: "Westmorland", nation: england, army: div42}
+- {id: wiltshire, name: "Wiltshire", nation: england, army: div43}
+- {id: worcestershire, name: "Worcestershire", nation: england, army: div3}
+- {id: yorkshire_east, name: "the East Riding of Yorkshire", nation: england, army: div50}
+- {id: yorkshire_north, name: "the North Riding of Yorkshire", nation: england, army: div50}
+- {id: yorkshire_west, name: "the West Riding of Yorkshire", nation: england, army: div49, coalfield: true}
+# wales
+- {id: anglesey, name: "Anglesey", nation: wales, army: div53}
+- {id: breconshire, name: "Breconshire", nation: wales, army: div53}
+- {id: caernarvonshire, name: "Caernarvonshire", nation: wales, army: div53}
+- {id: cardiganshire, name: "Cardiganshire", nation: wales, army: div53}
+- {id: carmarthenshire, name: "Carmarthenshire", nation: wales, army: div53, coalfield: true}
+- {id: denbighshire, name: "Denbighshire", nation: wales, army: div53, coalfield: true}
+- {id: flintshire, name: "Flintshire", nation: wales, army: div53, coalfield: true}
+- {id: glamorgan, name: "Glamorgan", nation: wales, army: div53, coalfield: true}
+- {id: merionethshire, name: "Merionethshire", nation: wales, army: div53}
+- {id: monmouthshire, name: "Monmouthshire", nation: wales, army: mons2, coalfield: true}
+- {id: montgomeryshire, name: "Montgomeryshire", nation: wales, army: div53}
+- {id: pembrokeshire, name: "Pembrokeshire", nation: wales, army: div53}
+- {id: radnorshire, name: "Radnorshire", nation: wales, army: div53}
+# scotland
+- {id: aberdeenshire, name: "Aberdeenshire", nation: scotland, army: div51}
+- {id: angus, name: "Angus", nation: scotland, army: div51}
+- {id: argyll, name: "Argyll", nation: scotland, army: div51}
+- {id: ayrshire, name: "Ayrshire", nation: scotland, army: div15, coalfield: true}
+- {id: banffshire, name: "Banffshire", nation: scotland, army: div51}
+- {id: berwickshire, name: "Berwickshire", nation: scotland, army: div52}
+- {id: bute, name: "Bute", nation: scotland, army: div15}
+- {id: caithness, name: "Caithness", nation: scotland, army: div51}
+- {id: clackmannanshire, name: "Clackmannanshire", nation: scotland, army: div51, coalfield: true}
+- {id: dumfriesshire, name: "Dumfriesshire", nation: scotland, army: div52}
+- {id: dunbartonshire, name: "Dunbartonshire", nation: scotland, army: div15}
+- {id: east_lothian, name: "East Lothian", nation: scotland, army: div52, coalfield: true}
+- {id: fife, name: "Fife", nation: scotland, army: div51, coalfield: true}
+- {id: inverness_shire, name: "Inverness-shire", nation: scotland, army: div51}
+- {id: kincardineshire, name: "Kincardineshire", nation: scotland, army: div51}
+- {id: kinross_shire, name: "Kinross-shire", nation: scotland, army: div51}
+- {id: kirkcudbrightshire, name: "Kirkcudbrightshire", nation: scotland, army: div52}
+- {id: lanarkshire, name: "Lanarkshire", nation: scotland, army: div15, coalfield: true}
+- {id: midlothian, name: "Midlothian", nation: scotland, army: div52, coalfield: true}
+- {id: moray, name: "Moray", nation: scotland, army: div51}
+- {id: nairnshire, name: "Nairnshire", nation: scotland, army: div51}
+- {id: orkney, name: "Orkney", nation: scotland, army: div51}
+- {id: peeblesshire, name: "Peeblesshire", nation: scotland, army: div52}
+- {id: perthshire, name: "Perthshire", nation: scotland, army: div51}
+- {id: renfrewshire, name: "Renfrewshire", nation: scotland, army: div15}
+- {id: ross_and_cromarty, name: "Ross and Cromarty", nation: scotland, army: div51}
+- {id: roxburghshire, name: "Roxburghshire", nation: scotland, army: div52}
+- {id: selkirkshire, name: "Selkirkshire", nation: scotland, army: div52}
+- {id: shetland, name: "Shetland", nation: scotland, army: div51}
+- {id: stirlingshire, name: "Stirlingshire", nation: scotland, army: div15, coalfield: true}
+- {id: sutherland, name: "Sutherland", nation: scotland, army: div51}
+- {id: west_lothian, name: "West Lothian", nation: scotland, army: div52, coalfield: true}
+- {id: wigtownshire, name: "Wigtownshire", nation: scotland, army: div52}
+# northern ireland
+- {id: antrim, name: "County Antrim", nation: northern_ireland, army: irish38}
+- {id: armagh, name: "County Armagh", nation: northern_ireland, army: irish38}
+- {id: down, name: "County Down", nation: northern_ireland, army: irish38}
+- {id: fermanagh, name: "County Fermanagh", nation: northern_ireland, army: irish38}
+- {id: londonderry, name: "County Londonderry", nation: northern_ireland, army: irish38}
+- {id: tyrone, name: "County Tyrone", nation: northern_ireland, army: irish38}

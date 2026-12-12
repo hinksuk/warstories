@@ -1,4 +1,4 @@
-"""Turn what the reader typed (a town or a postcode) into a pilot place."""
+"""Turn what the reader typed (a town or a postcode) into a town in the gazetteer."""
 
 from __future__ import annotations
 
@@ -7,8 +7,7 @@ from typing import Any, Callable
 
 import httpx
 
-from .kb import KB
-from .story import distance_km
+from .kb import KB, distance_km
 
 POSTCODE = re.compile(r"^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$", re.I)
 OUTWARD = re.compile(r"^[A-Z]{1,2}\d[A-Z\d]?$", re.I)
@@ -43,36 +42,45 @@ def lookup_point(query: str, timeout: float = 4.0) -> tuple[float, float, str] |
     return None
 
 
+OUTSIDE_KM = 60
+
+
+def default_place(kb: KB) -> dict[str, Any]:
+    """The place used when nothing was typed: the first area's centre, else London."""
+    for area in kb.areas.values():
+        return kb.places[area["centre"]]
+    return kb.places.get("london") or next(iter(kb.places.values()))
+
+
 def resolve(kb: KB, query: str,
             nearest: Callable[[float, float], tuple[str, float]] | None = None,
             lookup: Callable[[str], tuple[float, float, str] | None] = lookup_point,
             ) -> dict[str, Any]:
-    """Return {place, note, outside_pilot}. Never fails: falls back to the pilot centre."""
-    centre = kb.places[kb.pilot["centre"]]
+    """Return {place, note, outside}. Never fails: falls back to the nearest town we cover."""
+    fallback = default_place(kb)
     q = (query or "").strip()
     if not q:
-        return {"place": centre, "note": None, "outside_pilot": False}
+        return {"place": fallback, "note": None, "outside": False}
     key = _clean(q)
     for place in kb.places.values():
         names = [place["name"], *place.get("aliases", [])]
         if key in (_clean(n) for n in names):
-            return {"place": place, "note": None, "outside_pilot": False}
+            return {"place": place, "note": None, "outside": False}
 
     found = lookup(q)
     if not found:
-        return {"place": centre, "outside_pilot": True,
-                "note": f"We could not find \"{q}\", so this is the story for {centre['name']}."}
+        return {"place": fallback, "outside": True,
+                "note": f"We could not find \"{q}\", so this is the story for {fallback['name']}."}
     lat, lon, label = found
     if nearest:
         pid, km = nearest(lat, lon)
     else:
         pid, km = min(((p["id"], distance_km(lat, lon, p["lat"], p["lon"])) for p in kb.places.values()),
                       key=lambda pair: pair[1])
-    if km > kb.pilot["radius_km"]:
-        return {"place": centre, "outside_pilot": True,
-                "note": (f"{label} is outside the pilot area ({kb.pilot['name']}). Other parts of "
-                         f"the UK come in a later phase, so for now this is the story for "
-                         f"{centre['name']}.")}
     place = kb.places[pid]
+    if km > OUTSIDE_KM:
+        return {"place": place, "outside": True,
+                "note": (f"{label} looks to be outside the United Kingdom of 1939, so this is the "
+                         f"story for {place['name']}, the nearest town we cover.")}
     note = None if km < 3 else f"{label} is about {km:.0f} km from {place['name']}, the nearest town we cover."
-    return {"place": place, "note": note, "outside_pilot": False}
+    return {"place": place, "note": note, "outside": False}
